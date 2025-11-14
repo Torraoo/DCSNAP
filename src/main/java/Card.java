@@ -1,14 +1,17 @@
 public class Card {
-    private int basePower;
-    private int baseCost;
+    private final int basePower;
+    private final int baseCost;
     private int power;
     private int cost;
+    private Ability ability;
+    private final String description;
 
-    public Card(int power,int cost){
+    public Card(int power,int cost,Ability ability,String description){
         this.power = power;
         this.cost = cost;
         this.basePower = power;
         this.baseCost = cost;
+        this.description = description;
     }
 
 
@@ -26,5 +29,13 @@ public class Card {
 
     public int getPower() {
         return power;
+    }
+
+    public Ability getAbility() {
+        return ability;
+    }
+
+    public String getDescription(){
+        return description;
     }
 }
