@@ -11,6 +11,7 @@ public class Card {
         this.cost = cost;
         this.basePower = power;
         this.baseCost = cost;
+        this.ability = ability;
         this.description = description;
     }
 
