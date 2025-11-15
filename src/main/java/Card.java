@@ -1,4 +1,5 @@
 public class Card {
+    private final String name;
     private final int basePower;
     private final int baseCost;
     private int power;
@@ -6,7 +7,8 @@ public class Card {
     private Ability ability;
     private final String description;
 
-    public Card(int power,int cost,Ability ability,String description){
+    public Card(String name,int power,int cost,Ability ability,String description){
+        this.name = name;
         this.power = power;
         this.cost = cost;
         this.basePower = power;
@@ -15,6 +17,9 @@ public class Card {
         this.description = description;
     }
 
+
+
+    public String getName(){return name;}
 
     public int getBaseCost() {
         return baseCost;

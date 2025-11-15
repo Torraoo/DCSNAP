@@ -8,8 +8,8 @@ public class CardTest {
     void cardInitializesValuesCorrectly() {
         Ability ability = Mockito.mock(Ability.class);
 
-        Card card = new Card(5, 3,ability,"description");
-
+        Card card = new Card("Batman",5, 3,ability,"description");
+        assertEquals("Batman",card.getName());
         assertEquals(5, card.getBasePower());
         assertEquals(3, card.getBaseCost());
         assertEquals(5, card.getPower());
