@@ -1,2 +1,3 @@
-public class ChangeType {
+enum ChangeType{
+    ADD,SET,MULTIPLY
 }
