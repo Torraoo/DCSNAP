@@ -14,7 +14,6 @@ public class CardTest {
         assertEquals(3, card.getBaseCost());
         assertEquals(5, card.getPower());
         assertEquals(3, card.getCost());
-        assertEquals("description",card.getDescription());
 
     }
 }

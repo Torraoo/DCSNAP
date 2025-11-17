@@ -5,16 +5,14 @@ public class Card {
     private int power;
     private int cost;
     private Ability ability;
-    private final String description;
 
-    public Card(String name,int power,int cost,Ability ability,String description){
+    public Card(String name,int power,int cost,Ability ability){
         this.name = name;
         this.power = power;
         this.cost = cost;
         this.basePower = power;
         this.baseCost = cost;
         this.ability = ability;
-        this.description = description;
     }
 
 
@@ -41,7 +39,4 @@ public class Card {
         return ability;
     }
 
-    public String getDescription(){
-        return description;
-    }
 }
