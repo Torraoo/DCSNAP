@@ -1,11 +1,24 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Player {
     private final String name;
-    //need to add hand and deck, only did the player to be able to use the hashmap
-
-
+    List<Card> hand;
+    List<Card> deck;
+    private static final int MAX_HAND = 7;
 
     public Player(String name) {
         this.name = name;
+        this.hand = new ArrayList<>(MAX_HAND);
+        this.deck = new ArrayList<>();
+    }
+
+    public List<Card> getDeck() {
+        return deck;
+    }
+
+    public List<Card> getHand() {
+        return hand;
     }
 
     @Override
