@@ -41,10 +41,10 @@ class ChangeCostEffectTest{
     @Test
     void setCostEffect() {
         Card card = mock(Card.class);
-        ChangePowerEffect effect = new ChangePowerEffect(ChangeType.SET, -10);
+        Effect effect = new ChangeCostEffect(ChangeType.SET, -10);
 
         effect.activate(card);
 
-        verify(card).setPower(0);
+        verify(card).setCost(0);
     }
 }
