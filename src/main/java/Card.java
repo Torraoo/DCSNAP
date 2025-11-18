@@ -48,6 +48,7 @@ public class Card {
     }
 
     public void setAbility(Ability ability) {
+
         this.ability = ability;
     }
 
@@ -55,5 +56,7 @@ public class Card {
         this.power = power;
     }
 
-
+    public void activate(Game game){
+        ability.activate(game,this);
+    }
 }
