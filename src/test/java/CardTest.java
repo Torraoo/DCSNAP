@@ -46,7 +46,7 @@ class CardTest {
         assertEquals(2, card.getPower());        // updated value
         assertEquals(5, card.getBasePower());    // base value unchanged
     }
-
+    @Test
     void CardActivateTest(){
         Ability ability = Mockito.mock(Ability.class);
         Game game = Mockito.mock(Game.class);
@@ -57,7 +57,7 @@ class CardTest {
 
 
     }
-
+    @Test
     void CardActivateAbilityEffect(){
         Game game = Mockito.mock(Game.class);
         Effect effect = new ChangePowerEffect(ChangeType.ADD,3);
