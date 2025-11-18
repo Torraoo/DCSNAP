@@ -17,13 +17,17 @@ public class Card {
 
 
 
-    public String getName(){return name;}
+    public String getName(){
+        return name;
+    }
 
     public int getBaseCost() {
+
         return baseCost;
     }
 
-    public int getBasePower() {
+    public int getBasePower()
+    {
         return basePower;
     }
 
@@ -38,5 +42,18 @@ public class Card {
     public Ability getAbility() {
         return ability;
     }
+
+    public void setCost(int cost) {
+        this.cost = cost;
+    }
+
+    public void setAbility(Ability ability) {
+        this.ability = ability;
+    }
+
+    public void setPower(int power) {
+        this.power = power;
+    }
+
 
 }

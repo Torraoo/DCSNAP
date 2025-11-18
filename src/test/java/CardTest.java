@@ -3,17 +3,46 @@ import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class CardTest {
-    @Test
-    void cardInitializesValuesCorrectly() {
-        Ability ability = Mockito.mock(Ability.class);
+class CardTest {
 
-        Card card = new Card("Batman",5, 3,ability,"description");
-        assertEquals("Batman",card.getName());
+    @Test
+    void cardStoresConstructorValues() {
+        Ability ability = Mockito.mock(Ability.class);
+        Card card = new Card("Batman", 5, 3, ability);
+
+        assertEquals("Batman", card.getName());
         assertEquals(5, card.getBasePower());
         assertEquals(3, card.getBaseCost());
+    }
+
+    @Test
+    void cardInitialPowerAndCostMatchBaseValues() {
+        Ability ability = Mockito.mock(Ability.class);
+        Card card = new Card("Batman", 5, 3, ability);
+
         assertEquals(5, card.getPower());
         assertEquals(3, card.getCost());
+    }
 
+    @Test
+    void cardCostCanBeUpdatedIndependentlyFromBaseCost() {
+        Ability ability = Mockito.mock(Ability.class);
+        Card card = new Card("Batman", 5, 3, ability);
+
+        card.setCost(2);
+
+        assertEquals(2, card.getCost());        // updated value
+        assertEquals(3, card.getBaseCost());    // base value unchanged
+    }
+
+    @Test
+    void cardPowerCanBeUpdatedIndependentlyFromBasePower() {
+        Ability ability = Mockito.mock(Ability.class);
+        Card card = new Card("Batman", 5, 3, ability);
+
+        card.setPower(2);
+
+        assertEquals(2, card.getPower());        // updated value
+        assertEquals(5, card.getBasePower());    // base value unchanged
     }
 }
