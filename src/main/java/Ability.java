@@ -4,6 +4,6 @@ public abstract class Ability {
     private List<Effect> effects;
     String description;
 
-    public abstract void activate();
+    public abstract void activate(Game game,Card card);
 
 }

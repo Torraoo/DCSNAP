@@ -1,8 +1,7 @@
-public class ChangeCostEffect implements Effect{
+public class ChangePowerEffect implements Effect{
     private ChangeType type;
     private int ammount;
-    private
-    ChangeCostEffect(ChangeType type,int ammount){
+    public ChangePowerEffect(ChangeType type, int ammount){
         this.type = type;
         this.ammount = ammount;
     }
