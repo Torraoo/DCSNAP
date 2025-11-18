@@ -7,6 +7,7 @@ public class Player {
     List<Card> deck;
     private static final int MAX_HAND = 7;
 
+
     public Player(String name) {
         this.name = name;
         this.hand = new ArrayList<>(MAX_HAND);

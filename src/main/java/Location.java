@@ -9,7 +9,7 @@ import java.util.Map;
 public class Location {
     private final String name;
     private final Map<Player,List<Card>> cards = new HashMap<>();
-    private static int MAX_CARDS = 4;
+    public static int MAX_CARDS = 4;
 
 
     public Location(String name,Player p1,Player p2) {
