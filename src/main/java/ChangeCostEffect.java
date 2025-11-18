@@ -7,14 +7,19 @@ public class ChangeCostEffect implements Effect {
     }
     @Override
     public void activate(Card card) {
-        int ammount = this.ammount >= 0 ? this.ammount : 0;
-        if (type == ChangeType.SET){
-            card.setCost(ammount);
-        } else if (type == ChangeType.ADD){
-            card.setCost(card.getCost()+ammount);
-        }else {
-            card.setCost(card.getCost()*ammount);
+        int newCost;
+
+        if (type == ChangeType.SET) {
+            newCost = ammount;
+        } else if (type == ChangeType.ADD) {
+            newCost = card.getCost() + ammount;
+        } else {
+            newCost = card.getCost() * ammount;
         }
+
+        newCost = Math.max(0, Math.min(6, newCost));
+
+        card.setCost(newCost);
     }
 }
 
