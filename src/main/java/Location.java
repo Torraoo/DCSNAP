@@ -7,7 +7,7 @@ import java.util.Map;
 
 
 public class Location {
-    private String name;
+    private final String name;
     private final Map<Player,List<Card>> cards = new HashMap<>();
     private static int MAX_CARDS = 4;
 
@@ -21,12 +21,18 @@ public class Location {
     public void playCard(Player player,Card card){
         List<Card>  pcards = cards.get(player);
         if (pcards.size() >= MAX_CARDS) return;
-
         pcards.add(card);
     }
 
+    public List<Card> getCards(Player player){
+        return cards.get(player);
+    }
 
+    public String getName(){
+        return name;
+    }
 
-
-
+    public Map<Player, List<Card>> getCards() {
+        return cards;
+    }
 }

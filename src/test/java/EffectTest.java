@@ -47,4 +47,6 @@ class ChangeCostEffectTest{
 
         verify(card).setCost(0);
     }
+
+
 }
