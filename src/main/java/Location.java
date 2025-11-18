@@ -1,3 +1,22 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+
+
+
 public class Location {
-    //Implementing...
+    private String name;
+    private final Map<Player,List<Card>> cards = new HashMap<>();
+    private static int MAX_CARDS = 4;
+
+
+    public Location(String name,Player p1,Player p2) {
+        this.name = name;
+        cards.put(p1, new ArrayList<>(MAX_CARDS));
+        cards.put(p2, new ArrayList<>(MAX_CARDS));
+    }
+
+
 }
