@@ -1,0 +1,2 @@
+public class ApplyToSideAbility {
+}
