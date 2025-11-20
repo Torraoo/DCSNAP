@@ -5,6 +5,7 @@ public class Player {
     private final String name;
     List<Card> hand;
     List<Card> deck;
+    int maxenergy;
     private static final int MAX_HAND = 7;
 
 
@@ -12,6 +13,7 @@ public class Player {
         this.name = name;
         this.hand = new ArrayList<>(MAX_HAND);
         this.deck = new ArrayList<>();
+        this.maxenergy = 1;
     }
 
     public List<Card> getDeck() {
