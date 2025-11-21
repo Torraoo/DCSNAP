@@ -5,6 +5,7 @@ public class Player {
     private final String name;
     List<Card> hand;
     List<Card> deck;
+    int currentenergy;
     int maxenergy;
     private static final int MAX_HAND = 7;
 
@@ -31,6 +32,31 @@ public class Player {
     public void incrementMaxenergy(){
         maxenergy++;
     }
+
+    public boolean addToHand(Card c){
+        if (hand.size()<MAX_HAND){
+            hand.add(c);
+            return true;
+        }
+        return false;
+    }
+
+    public void refillEnergy(){
+        this.currentenergy = maxenergy;
+    }
+
+    public boolean drawCard() {
+        if (deck.isEmpty()) return false;
+
+        Card top = deck.get(0);
+
+        if (addToHand(top)) {
+            deck.remove(0);
+            return true;
+        }
+        return false;
+    }
+
 
 
 

@@ -19,6 +19,12 @@ public class TurnManager {
     }
 
     public void nextTurn(){
-        player1
+        player1.incrementMaxenergy();
+        player2.incrementMaxenergy();
+        player1.refillEnergy();
+        player2.refillEnergy();
+        cardsPlayedThisRound.clear();
+        roundNumber++;
+        currentPlayer = player1;
     }
 }
