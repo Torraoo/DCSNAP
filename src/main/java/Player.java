@@ -24,6 +24,16 @@ public class Player {
         return hand;
     }
 
+    public int getMaxenergy(){
+        return maxenergy;
+    }
+
+    public void incrementMaxenergy(){
+        maxenergy++;
+    }
+
+
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

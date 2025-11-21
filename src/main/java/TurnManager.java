@@ -18,5 +18,7 @@ public class TurnManager {
         player2 = game.getPlayer2();
     }
 
-
+    public void nextTurn(){
+        player1
+    }
 }
