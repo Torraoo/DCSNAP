@@ -49,6 +49,7 @@ public class TurnManager {
     }
 
     private void startTurn(){
+        isPlayer1Turn = true;
         player1.refillEnergy();
         player2.refillEnergy();
         cardsPlayedThisRound.clear();

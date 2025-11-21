@@ -9,6 +9,12 @@ public class Game {
         turnManager = new TurnManager(this);
     }
 
+    public Game(Player p1,Player p2){
+        player1 = p1;
+        player2 = p2;
+        turnManager = new TurnManager(this);
+    }
+
     public Player getPlayer1() {
         return player1;
     }
