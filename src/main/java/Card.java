@@ -1,4 +1,4 @@
-public class Card {
+public class Card implements Target {
     private final String name;
     private final int basePower;
     private final int baseCost;

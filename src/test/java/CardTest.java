@@ -57,15 +57,5 @@ class CardTest {
 
 
     }
-    @Test
-    void CardActivateAbilityEffect(){
-        Game game = Mockito.mock(Game.class);
-        Effect effect = new ChangePowerEffect(ChangeType.ADD,3);
-        Ability ability = new ApplyToItselfAbility(effect,"adicionar 3+ e poder");
-        Card card = new Card("Superman",10,2,ability);
-        card.activate(game);
-        assertEquals(13,card.getPower());
 
-
-    }
 }

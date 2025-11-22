@@ -1,2 +1,3 @@
-public class Target {
+public interface Target{
+    // Nothing on purpose
 }
