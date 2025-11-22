@@ -1,13 +1,16 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Ability {
-    protected List<Effect> effects;
-    private String description;
+public class Ability {
+    private final List<Effect> effects;
+    private final String description;
+    private final TargetSelector targetSelector;
 
-    Ability(List<Effect> effects,String description){
+
+    Ability(List<Effect> effects,String description,TargetSelector targetSelector){
         this.effects = effects;
         this.description = description;
+        this.targetSelector = targetSelector;
     }
 
     Ability(Effect effects,String description){ // constructor used for simple abilities
@@ -24,6 +27,8 @@ public abstract class Ability {
         return effects;
     }
 
-    public abstract void activate(Game game, Card card);
+    public void activate(Game game, Card card){
+    // to implement...
+    }
 
 }
