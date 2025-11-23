@@ -13,10 +13,12 @@ public class Ability {
         this.targetSelector = targetSelector;
     }
 
-    Ability(Effect effects,String description){ // constructor used for simple abilities
+    Ability(Effect effects, String description, TargetSelector targetSelector){ // constructor used for simple abilities
+
         this.effects = new ArrayList<>();
         this.effects.add(effects);
         this.description = description;
+        this.targetSelector = targetSelector;
     }
 
     public String getDescription() {
