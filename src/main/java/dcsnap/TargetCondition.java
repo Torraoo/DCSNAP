@@ -1,5 +1,5 @@
 package dcsnap;
 
 public interface TargetCondition {
-    //Implementing...
+    boolean matches(Game game,Target source,Target target);
 }
