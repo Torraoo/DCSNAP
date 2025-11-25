@@ -24,5 +24,5 @@ test {
 
 pitest {
     testPlugin = 'junit5'
-    targetClasses = ['Card']
+    targetClasses = ['dcsnap.*']
 }
