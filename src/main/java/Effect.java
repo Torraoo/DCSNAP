@@ -1,3 +1,3 @@
 public interface Effect {
-    public abstract void activate(Card card);
+    public abstract void activate(Game game,Card card,Target target);
 }

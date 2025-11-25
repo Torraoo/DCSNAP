@@ -14,7 +14,6 @@ public class Ability {
     }
 
     Ability(Effect effects, String description, TargetSelector targetSelector){ // constructor used for simple abilities
-
         this.effects = new ArrayList<>();
         this.effects.add(effects);
         this.description = description;
@@ -30,7 +29,12 @@ public class Ability {
     }
 
     public void activate(Game game, Card card){
-    // to implement...
+    List<Target> targets = targetSelector.selectTargets(game,card);
+    for (Target target : targets){
+        for (Effect e : effects){
+            e.activate(target);
+        }
+    }
     }
 
 }
