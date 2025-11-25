@@ -32,7 +32,7 @@ public class Ability {
     List<Target> targets = targetSelector.selectTargets(game,card);
     for (Target target : targets){
         for (Effect e : effects){
-            e.activate(target);
+            e.activate(game,card,target);
         }
     }
     }
