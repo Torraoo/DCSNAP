@@ -6,7 +6,7 @@ public class ChangePowerEffect implements Effect{
         this.ammount = ammount;
     }
     @Override
-    public void activate(Card card) {
+    public void activate(Game game, Card card, Target target) {
         if (type == ChangeType.SET){
             card.setPower(ammount);
         } else if (type == ChangeType.ADD){

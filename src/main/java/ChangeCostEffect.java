@@ -5,8 +5,9 @@ public class ChangeCostEffect implements Effect {
         this.type = type;
         this.ammount = ammount;
     }
+
     @Override
-    public void activate(Card card) {
+    public void activate(Game game, Card card, Target target) {
         int newCost;
 
         if (type == ChangeType.SET) {
