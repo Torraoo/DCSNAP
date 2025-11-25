@@ -23,4 +23,7 @@ public class ChangePowerEffect implements Effect {
             t.setPower(t.getPower()*amount);
         }
     }
+
 }
+
+
