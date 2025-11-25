@@ -1,3 +1,5 @@
+package dcsnap;
+
 public class Card implements Target {
     private final String name;
     private final int basePower;

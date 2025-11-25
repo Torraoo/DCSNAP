@@ -1,3 +1,5 @@
+package dcsnap;
+
 import java.util.List;
 
 public interface TargetSelector {

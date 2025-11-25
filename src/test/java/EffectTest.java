@@ -1,3 +1,8 @@
+import dcsnap.ChangeCostEffect;
+import dcsnap.ChangePowerEffect;
+import dcsnap.ChangeType;
+import dcsnap.Effect;
+import dcsnap.Card;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 
@@ -8,7 +13,7 @@ class ChangePowerEffectTest {
         Card card = mock(Card.class);
         ChangePowerEffect effect = new ChangePowerEffect(ChangeType.SET, 10);
 
-        effect.activate(card);
+        effect.activate();
 
         verify(card).setPower(10);
     }

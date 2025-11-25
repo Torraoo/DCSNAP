@@ -1,3 +1,5 @@
+package dcsnap;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +9,7 @@ public class Ability {
     private final TargetSelector targetSelector;
 
 
-    Ability(List<Effect> effects,String description,TargetSelector targetSelector){
+    Ability(List<Effect> effects, String description, TargetSelector targetSelector){
         this.effects = effects;
         this.description = description;
         this.targetSelector = targetSelector;
