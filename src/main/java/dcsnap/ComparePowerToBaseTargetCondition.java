@@ -1,0 +1,31 @@
+package dcsnap;
+
+public class ComparePowerToBaseTargetCondition implements TargetCondition{
+
+        private ComparisonType type;
+
+        ComparePowerToBaseTargetCondition(ComparisonType type){
+            this.type = type;
+        }
+
+
+
+        @Override
+        public boolean matches(Game game, Target source, Target target) {
+            if (!(target instanceof Card c)) return false;
+            int current = c.getPower();
+            int base = c.getBasePower();
+            switch (type){
+                case LESS:
+                    return current<base;
+                case MORE:
+                    return current>base;
+                case EQUAL:
+                    return current == base;
+                default:
+                    return false;
+            }
+        }
+    }
+
+
