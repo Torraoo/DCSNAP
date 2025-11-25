@@ -1,3 +1,5 @@
+package dcsnap;
+
 public class ChangePowerEffect implements Effect{
     private ChangeType type;
     private int ammount;

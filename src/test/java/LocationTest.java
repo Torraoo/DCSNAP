@@ -1,3 +1,7 @@
+import dcsnap.Card;
+import dcsnap.Game;
+import dcsnap.Location;
+import dcsnap.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,10 +30,10 @@ class LocationTest {
     void testInitialization(){
         assertEquals("Stark Tower", location.getName());
 
-        assertNotNull(location.getCards(p1), "Player 1 Card list shouldn´t be NULL");
-        assertNotNull(location.getCards(p2), "Player 2 Card list shouldn´t be NULL");
-        assertTrue(location.getCards(p1).isEmpty(), "Player 1 should start with 0 cards");
-        assertTrue(location.getCards(p2).isEmpty(), "Player 2 should start with 0 cards");
+        assertNotNull(location.getCards(p1), "dcsnap.Player 1 dcsnap.Card list shouldn´t be NULL");
+        assertNotNull(location.getCards(p2), "dcsnap.Player 2 dcsnap.Card list shouldn´t be NULL");
+        assertTrue(location.getCards(p1).isEmpty(), "dcsnap.Player 1 should start with 0 cards");
+        assertTrue(location.getCards(p2).isEmpty(), "dcsnap.Player 2 should start with 0 cards");
         //verifica se o nome está correto e se as cartas de cada jogador não são nulas e/ou se ambos começam com 0 cartas;
 
     }
@@ -71,7 +75,7 @@ class LocationTest {
 
         location.playCard(p1, card, game);
         assertEquals(1, location.getCards(p1).size());
-        assertTrue(location.getCards(p2).isEmpty(), "Player 2 list should remain empty");
+        assertTrue(location.getCards(p2).isEmpty(), "dcsnap.Player 2 list should remain empty");
         //Testa se o p1 jogou a carta e se as cartas jogadas de p2 continuam a ser 0 após ter sido jogada a carta de p1
     }
 }

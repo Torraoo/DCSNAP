@@ -1,3 +1,5 @@
+package dcsnap;
+
 public class Card {
     private final String name;
     private final int basePower;

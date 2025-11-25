@@ -1,3 +1,5 @@
+package dcsnap;
+
 public class ChangeCostEffect implements Effect {
     private ChangeType type;
     private int ammount;
