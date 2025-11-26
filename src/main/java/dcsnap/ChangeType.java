@@ -1,5 +1,5 @@
 package dcsnap;
 
-enum ChangeType{
+public enum ChangeType{
     ADD,SET,MULTIPLY
 }

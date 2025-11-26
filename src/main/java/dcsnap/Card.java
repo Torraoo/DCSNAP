@@ -1,6 +1,6 @@
 package dcsnap;
 
-public class Card {
+public class Card implements Target {
     private final String name;
     private final int basePower;
     private final int baseCost;
@@ -16,8 +16,6 @@ public class Card {
         this.baseCost = cost;
         this.ability = ability;
     }
-
-
 
     public String getName(){
         return name;

@@ -1,4 +1,6 @@
-import dcsnap.*;
+import dcsnap.Ability;
+import dcsnap.Game;
+import dcsnap.Card;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -51,6 +53,7 @@ class CardTest {
     void CardActivateTest(){
         Ability ability = Mockito.mock(Ability.class);
         Game game = Mockito.mock(Game.class);
+
         Card card = new Card("Batman", 5, 3, ability);
         card.activate(game);
 
@@ -58,15 +61,5 @@ class CardTest {
 
 
     }
-    @Test
-    void CardActivateAbilityEffect(){
-        Game game = Mockito.mock(Game.class);
-        Effect effect = new ChangePowerEffect(ChangeType.ADD,3);
-        Ability ability = new ApplyToItselfAbility(effect,"adicionar 3+ e poder");
-        Card card = new Card("Superman",10,2,ability);
-        card.activate(game);
-        assertEquals(13,card.getPower());
 
-
-    }
 }

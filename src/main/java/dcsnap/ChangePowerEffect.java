@@ -1,20 +1,29 @@
 package dcsnap;
 
-public class ChangePowerEffect implements Effect{
-    private ChangeType type;
-    private int ammount;
+public class ChangePowerEffect implements Effect {
+    private final ChangeType type;
+    private final int amount;
     public ChangePowerEffect(ChangeType type, int ammount){
         this.type = type;
-        this.ammount = ammount;
+        this.amount = ammount;
     }
+
     @Override
-    public void activate(Card card) {
+    public void activate(Game game, Card card, Target target) {
+
+        if (!(target instanceof Card t)) {
+            return;
+        }
+
         if (type == ChangeType.SET){
-            card.setPower(ammount);
+            t.setPower(amount);
         } else if (type == ChangeType.ADD){
-            card.setPower(card.getPower()+ammount);
+            t.setPower(t.getPower()+amount);
         }else {
-            card.setPower(card.getPower()*ammount);
+            t.setPower(t.getPower()*amount);
         }
     }
+
 }
+
+

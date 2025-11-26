@@ -1,27 +1,32 @@
 package dcsnap;
 
 public class ChangeCostEffect implements Effect {
-    private ChangeType type;
-    private int ammount;
+    private final ChangeType type;
+    private final int amount;
     public ChangeCostEffect(ChangeType type, int ammount){
         this.type = type;
-        this.ammount = ammount;
+        this.amount = ammount;
     }
+
     @Override
-    public void activate(Card card) {
+    public void activate(Game game, Card card, Target target) {
         int newCost;
 
+        if (!(target instanceof Card t)) {
+            return;
+        }
+
         if (type == ChangeType.SET) {
-            newCost = ammount;
+            newCost = amount;
         } else if (type == ChangeType.ADD) {
-            newCost = card.getCost() + ammount;
+            newCost = t.getCost() + amount;
         } else {
-            newCost = card.getCost() * ammount;
+            newCost = t.getCost() * amount;
         }
 
         newCost = Math.max(0, Math.min(6, newCost));
 
-        card.setCost(newCost);
+        t.setCost(newCost);
     }
 }
 
