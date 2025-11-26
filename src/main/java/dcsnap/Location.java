@@ -37,4 +37,14 @@ public class Location {
     public Map<Player, List<Card>> getCards() {
         return cards;
     }
+
+    public List<Card> getAllCards() {
+        List<Card> all = new ArrayList<>();
+
+        for (List<Card> list : cards.values()) {
+            all.addAll(list);
+        }
+
+        return all;
+    }
 }
