@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
-    private Location left;
-    private Location middle;
-    private Location right;
+    private final Location left;
+    private final Location middle;
+    private final Location right;
 
-    Board(Location left,Location middle,Location right){
+    public Board(Location left,Location middle,Location right){
         this.left = left;
         this.middle = middle;
         this.right = right;
