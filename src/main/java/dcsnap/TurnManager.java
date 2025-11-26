@@ -15,7 +15,7 @@ public class TurnManager {
 
     private boolean isPlayer1Turn = true;
 
-    TurnManager(Game game){
+    public TurnManager(Game game){
         this.game = game;
         player1 = game.getPlayer1();
         player2 = game.getPlayer2();
