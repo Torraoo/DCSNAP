@@ -3,7 +3,7 @@ package dcsnap;
 public class Game {
     private final Player player1;
     private final Player player2;
-    //  Board (To-add)
+    Board board;
     TurnManager turnManager;
     public Game(){
         player1 = new Player("Player1");

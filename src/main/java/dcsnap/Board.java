@@ -32,13 +32,20 @@ public class Board {
     }
 
 
+    public List<Card> getCards(Player p1){
+        List<Card> cards = new ArrayList<>();
+        cards.addAll(left.getCards(p1));
+        cards.addAll(middle.getCards(p1));
+        cards.addAll(right.getCards(p1));
+        return cards;
+    }
+
     public List<Card> getAllCards(){
         List<Card> all = new ArrayList<>();
 
         all.addAll(left.getAllCards());
         all.addAll(middle.getAllCards());
         all.addAll(right.getAllCards());
-
         return all;
     }
 }
