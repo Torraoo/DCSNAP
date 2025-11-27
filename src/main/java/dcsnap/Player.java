@@ -19,6 +19,10 @@ public class Player implements Target{
         this.maxenergy = 1;
     }
 
+    public String getName(){
+        return name;
+    }
+
     public List<Card> getDeck() {
         return deck;
     }
