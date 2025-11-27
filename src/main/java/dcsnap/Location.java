@@ -47,4 +47,9 @@ public class Location {
 
         return all;
     }
+
+    public void removeCard(Card card){
+        List<Card> cards = getAllCards();
+        cards.remove(card);
+    }
 }
