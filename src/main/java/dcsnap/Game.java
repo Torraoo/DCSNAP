@@ -14,12 +14,17 @@ public class Game {
         this.board = new Board(new Location("left",player1,player2),
                 new Location("middle",player1,player2),
                 new Location("right",player1,player2));
+        turnManager.startGame();
     }
 
     public Game(Player p1,Player p2){
         player1 = p1;
         player2 = p2;
         turnManager = new TurnManager(this);
+        this.board = new Board(new Location("left",player1,player2),
+                new Location("middle",player1,player2),
+                new Location("right",player1,player2));
+        turnManager.startGame();
     }
 
     public Board getBoard(){
@@ -29,6 +34,7 @@ public class Game {
     public TurnManager getTurnManager(){
         return turnManager;
     }
+
 
     public Player getOwnerof(Card card) {
 
