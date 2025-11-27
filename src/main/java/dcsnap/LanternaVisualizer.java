@@ -4,7 +4,7 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
--
+
 import java.io.IOException;
 
 public class LanternaVisualizer implements GameVisualizer {
@@ -25,9 +25,9 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
 
-        // Exemplo: desenhar 3 cartas “fake” só para ver o layout
-        drawCard(g, 2, 2, "Iron Man", 5, 5);
-        drawCard(g, 25, 2, "Hulk", 12, 6);
+        // Example cards
+        drawCard(g, 2, 2, "Wonder Woman", 8, 4);
+        drawCard(g, 25, 2, "Green Lantern", 7, 3);
         drawCard(g, 48, 2, "Spider-Man", 3, 2);
 
         try {
@@ -37,54 +37,78 @@ public class LanternaVisualizer implements GameVisualizer {
         }
     }
 
-    // Por agora ainda não tratamos input – mais tarde ligamos isto a UserAction
     @Override
     public UserAction pollInput(Game game) {
-        return null;
+        return null; // no input for now
     }
 
     @Override
     public void close() throws IOException {
-        if (screen != null) {
-            screen.stopScreen();
-        }
+        if (screen != null) screen.stopScreen();
+    }
+
+    private void drawCard(TextGraphics g, int x, int y, String name, int power, int cost) {
+        int width = 10; // inner card width
+
+        String topBottom = "+" + "-".repeat(width) + "+";
+        String emptyLine = "|" + " ".repeat(width) + "|";
+
+        // --- Split name into two centered word lines ---
+        String[] nameLines = splitIntoTwoLines(name, width);
+
+        String line1 = "|" + center(nameLines[0], width) + "|";
+        String line2 = "|" + center(nameLines[1], width) + "|";
+
+        // --- Stats centered ---
+        String stats = "P:" + power + " C:" + cost;
+        String statsLine = "|" + center(stats, width) + "|";
+
+        // ----- DRAW -----
+        int row = y;
+
+        g.putString(x, row++, topBottom);
+        g.putString(x, row++, line1);
+        g.putString(x, row++, line2);
+        g.putString(x, row++, emptyLine);
+        g.putString(x, row++, statsLine);
+        g.putString(x, row,   topBottom);
     }
 
     /**
-     * Desenha uma carta simples em ASCII:
+     * Splits a name into 2 centered word lines.
+     * Example:
      *
-     * +----------------+
-     * | Iron Man       |
-     * | P: 5      C: 5 |
-     * +----------------+
+     *  "Wonder Woman"  →  ["Wonder", "Woman"]
+     *  "Green Lantern" →  ["Green", "Lantern"]
+     *  "Hulk"          →  ["Hulk", ""]
      */
-    private void drawCard(TextGraphics g, int x, int y, String name, int power, int cost) {
-        int width = 18;  // largura total da carta
-        int innerWidth = width - 2;
+    private String[] splitIntoTwoLines(String name, int width) {
+        String[] result = new String[2];
 
-        String topBottom = "+" + "-".repeat(innerWidth) + "+";
+        String[] words = name.split(" ");
 
-        // cortar o nome se for demasiado grande
-        String trimmedName = name;
-        if (trimmedName.length() > innerWidth) {
-            trimmedName = trimmedName.substring(0, innerWidth);
+        if (words.length == 1) {
+            // only one word → line1=word, line2 empty
+            result[0] = words[0];
+            result[1] = "";
+            return result;
         }
 
-        String nameLine = "|" + padRight(trimmedName, innerWidth) + "|";
+        // multiple words → first goes to line1, last goes to line2
+        // (Marvel Snap–style stacking)
+        result[0] = words[0];
+        result[1] = words[1];
 
-        String stats = "P:" + power + "  C:" + cost;
-        String statsLine = "|" + padRight(stats, innerWidth) + "|";
-
-        g.putString(x, y, topBottom);
-        g.putString(x, y + 1, nameLine);
-        g.putString(x, y + 2, statsLine);
-        g.putString(x, y + 3, topBottom);
+        return result;
     }
 
-    private String padRight(String s, int size) {
-        if (s.length() >= size) return s;
-        StringBuilder sb = new StringBuilder(s);
-        while (sb.length() < size) sb.append(' ');
-        return sb.toString();
+    /** Centers a string inside a field of given width */
+    private String center(String s, int width) {
+        if (s.length() >= width) return s.substring(0, width);
+
+        int left = (width - s.length()) / 2;
+        int right = width - s.length() - left;
+
+        return " ".repeat(left) + s + " ".repeat(right);
     }
 }

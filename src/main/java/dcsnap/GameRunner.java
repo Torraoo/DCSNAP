@@ -17,7 +17,7 @@ public class GameRunner {
 
         boolean running = true;
 
-        while (running && !game.isFinished()) {
+        while (running) { // To-add !game.isFinished()
 
             visualizer.render(game);
 
@@ -25,9 +25,8 @@ public class GameRunner {
             if (action == null) continue;
 
             switch (action.getType()) {
-
                 case PLAY_CARD ->
-                        game.playCardFromHand(
+                        game.get(
                                 action.getHandIndex(),
                                 action.getLocationIndex()
                         );
