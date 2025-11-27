@@ -67,6 +67,49 @@ public class Game {
         return player2;
     }
 
+    public void finishPlaying() {
+        turnManager.finishPlaying(turnManager.getCurrentPlayer());
+    }
+
+    public void playCardFromHand(int handIndex, int locationIndex) {
+
+        Player current = turnManager.getCurrentPlayer();
+        Location location = board.getLocation(locationIndex);
+
+        // Check if hand index is valid
+        if (handIndex < 0 || handIndex >= current.getHand().size()) {
+            System.out.println("Invalid hand index.");
+            return;
+        }
+
+        Card card = current.getHand().get(handIndex);
+
+        // Check energy
+        if (current.getCurrentenergy() < card.getCost()) {
+            System.out.println("Not enough energy to play this card.");
+            return;
+        }
+
+        // Try to play card at the location
+        boolean played = location.playCard(current, card);
+
+        if (!played) {
+            System.out.println("Location is full.");
+            return;
+        }
+
+        current.getHand().remove(handIndex);
+
+        // Pay energy
+        current.currentenergy -= card.getCost();
+
+        // Register card to reveal at end of round
+        turnManager.cardPlayed(card);
+
+        System.out.println("Card played successfully.");
+    }
+
+
 
 
 }

@@ -3,7 +3,7 @@ package dcsnap;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player {
+public class Player implements Target{
     private final String name;
     List<Card> hand;
     List<Card> deck;
@@ -59,7 +59,17 @@ public class Player {
         return false;
     }
 
-
+    public boolean playCard(int handIndex,Location location){
+        if (handIndex < 0 || handIndex >= hand.size()) {
+            return false;
+        }
+        Card c = hand.get(handIndex);
+        if (location.playCard(this,c)){
+            hand.remove(c);
+            return true;
+        }
+        return false;
+    }
 
 
     @Override
@@ -73,5 +83,9 @@ public class Player {
     @Override
     public int hashCode() {
         return name.hashCode();
+    }
+
+    public int getCurrentenergy() {
+        return currentenergy;
     }
 }

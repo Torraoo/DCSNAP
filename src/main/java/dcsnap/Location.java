@@ -20,10 +20,10 @@ public class Location {
         cards.put(p2, new ArrayList<>(MAX_CARDS));
     }
 
-    public void playCard(Player player,Card card,Game game){
+    public boolean playCard(Player player,Card card){
         List<Card>  pcards = cards.get(player);
-        if (pcards.size() >= MAX_CARDS) return;
-        pcards.add(card);
+        if (pcards.size() >= MAX_CARDS) return false;
+        return pcards.add(card);
     }
 
     public List<Card> getCards(Player player){
