@@ -30,11 +30,32 @@ public class Game {
         return turnManager;
     }
 
-    public Player getOwnerof(Card card){
-        List<Card> cardsp1 =  getBoard().getCards(player1);
-        List<Card> cardsp2 = getBoard().getCards(player2);
-        if (cardsp1.contains(card)) return player1;
-        if (cardsp2.contains(card)) return player2;
+    public Player getOwnerof(Card card) {
+
+        //  BOARD
+        if (board != null) {
+            for (Player p : List.of(player1, player2)) {
+                List<Card> cardsOnBoard = board.getCards(p);
+                if (cardsOnBoard != null && cardsOnBoard.contains(card)) {
+                    return p;
+                }
+            }
+        }
+
+        // HAND
+        for (Player p : List.of(player1, player2)) {
+            if (p.getHand().contains(card)) {
+                return p;
+            }
+        }
+
+        // DECK
+        for (Player p : List.of(player1, player2)) {
+            if (p.getDeck().contains(card)) {
+                return p;
+            }
+        }
+
         return null;
     }
 
