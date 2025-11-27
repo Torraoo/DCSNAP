@@ -8,10 +8,13 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
 import java.io.IOException;
+import java.util.List;
 
 public class LanternaVisualizer implements GameVisualizer {
 
     private Screen screen;
+    private int selectedHandIndex = 0;
+    private int selectedLocationIndex = 0;
 
     @Override
     public void init() throws IOException {
@@ -57,14 +60,48 @@ public class LanternaVisualizer implements GameVisualizer {
             KeyStroke key = screen.pollInput();
             if (key == null) return null;
 
+            if (key.getKeyType() == KeyType.EOF) return UserAction.quit();
+
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
                 if (c == 'q' || c == 'Q') {
                     return UserAction.quit();
                 }
+                if (c == 'e' || c == 'E') {
+                    return UserAction.endTurn();
+                }
             }
-            if (key.getKeyType() == KeyType.EOF) {
-                return UserAction.quit();
+
+            Player current = game.getTurnManager().getCurrentPlayer();
+            List<Card> hand = current.getHand();
+
+            switch (key.getKeyType()) {
+
+                case ArrowLeft:
+                    if (!hand.isEmpty())
+                        selectedHandIndex = (selectedHandIndex - 1 + hand.size()) % hand.size();
+                    break;
+
+                case ArrowRight:
+                    if (!hand.isEmpty())
+                        selectedHandIndex = (selectedHandIndex + 1) % hand.size();
+                    break;
+
+                case ArrowUp:
+                    selectedLocationIndex = (selectedLocationIndex + 2) % 3; // 0→2, 1→0, 2→1
+                    break;
+
+                case ArrowDown:
+                    selectedLocationIndex = (selectedLocationIndex + 1) % 3; // ciclo 0→1→2→0
+                    break;
+
+                case Enter:
+                    if (!hand.isEmpty()) {
+                        if (selectedHandIndex >= hand.size())
+                            selectedHandIndex = hand.size() - 1;
+                        return UserAction.playCard(selectedHandIndex, selectedLocationIndex);
+                    }
+                    break;
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
