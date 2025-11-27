@@ -3,7 +3,7 @@ package dcsnap;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player {
+public class Player implements Target{
     private final String name;
     List<Card> hand;
     List<Card> deck;
@@ -61,7 +61,6 @@ public class Player {
 
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -73,5 +72,9 @@ public class Player {
     @Override
     public int hashCode() {
         return name.hashCode();
+    }
+
+    public int getCurrentenergy() {
+        return currentenergy;
     }
 }

@@ -41,7 +41,7 @@ class LocationTest {
     @Test
     void testPlayCardSuccess (){
         Card card = mock(Card.class);
-        location.playCard(p1, card, game);
+        location.playCard(p1, card);
 
         List<Card> p1Cards = location.getCards(p1);
         assertEquals(1, p1Cards.size());
@@ -57,13 +57,13 @@ class LocationTest {
         Card c4 = mock(Card.class);
         Card c5 = mock(Card.class);
 
-        location.playCard(p1, c1, game);
-        location.playCard(p1, c2, game);
-        location.playCard(p1, c3, game);
-        location.playCard(p1, c4, game);
+        location.playCard(p1, c1);
+        location.playCard(p1, c2);
+        location.playCard(p1, c3);
+        location.playCard(p1, c4);
 
         assertEquals(4, location.getCards(p1).size());
-        location.playCard(p1, c5, game);
+        location.playCard(p1, c5);
         assertEquals(4, location.getCards(p1).size());
         assertFalse(location.getCards(p1).contains(c5));
         // Após adicionar 4 cartas a uma localização verifica se ao adicionar a 5ta carta a adição é ignorada
@@ -73,7 +73,7 @@ class LocationTest {
     void testPlayerIsolation(){
         Card card = mock(Card.class);
 
-        location.playCard(p1, card, game);
+        location.playCard(p1, card);
         assertEquals(1, location.getCards(p1).size());
         assertTrue(location.getCards(p2).isEmpty(), "dcsnap.Player 2 list should remain empty");
         //Testa se o p1 jogou a carta e se as cartas jogadas de p2 continuam a ser 0 após ter sido jogada a carta de p1
