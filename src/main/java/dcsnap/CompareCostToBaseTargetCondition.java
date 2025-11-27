@@ -3,7 +3,7 @@ package dcsnap;
 public class CompareCostToBaseTargetCondition implements TargetCondition {
    private ComparisonType type;
 
-   CompareCostToBaseTargetCondition(ComparisonType type){
+   public CompareCostToBaseTargetCondition(ComparisonType type){
        this.type = type;
    }
 
