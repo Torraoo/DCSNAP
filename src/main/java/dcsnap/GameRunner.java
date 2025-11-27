@@ -10,12 +10,21 @@ public class GameRunner {
     }
 
     public void run() throws Exception {
-        boolean start = StartScreen.show();
-        if (!start) {
+
+        GameMode mode = StartScreen.show();
+        if (mode == null) {
             return;
         }
 
-        this.game = new Game();
+        switch (mode) {
+            case PVP_LOCAL:
+                this.game = new Game();
+                break;
+
+            case VS_BOT:
+                this.game = new Game(); // por agora
+                break;
+        }
 
         visualizer.init();
 
@@ -24,11 +33,9 @@ public class GameRunner {
         while (running && !game.isFinished()) {
 
             visualizer.render(game);
-            UserAction action = visualizer.pollInput(game);
 
-            if (action == null) {
-                continue;
-            }
+            UserAction action = visualizer.pollInput(game);
+            if (action == null) continue;
 
             switch (action.getType()) {
                 case PLAY_CARD:
