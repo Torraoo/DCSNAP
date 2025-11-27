@@ -18,7 +18,7 @@ public class StartScreen {
 
         try {
             // vertical-ish terminal
-            factory.setInitialTerminalSize(new TerminalSize(40, 40));
+            factory.setInitialTerminalSize(new TerminalSize(90, 40));
             screen = factory.createScreen();
             screen.startScreen();
             screen.setCursorPosition(null);
@@ -37,6 +37,11 @@ public class StartScreen {
                 // Title
                 String title = "DC SNAP";
                 g.putString(centerX - title.length() / 2, centerY - 4, title);
+
+                String option1 = "[1] Player Vs BOT";
+                String option2 = "[2] 1 vs 1 (2 Players)";
+                g.putString(centerX - option1.length() / 2, centerY - 1, option1);
+                g.putString(centerX - option2.length() / 2, centerY + 1, option2);
 
                 // play "button"
                 String play = "[ PLAY ]";
