@@ -9,7 +9,6 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
 import java.io.IOException;
 
-
 public class StartScreen {
 
 
@@ -18,7 +17,7 @@ public class StartScreen {
         Screen screen = null;
 
         try {
-            // vertical terminal.
+            // vertical-ish terminal
             factory.setInitialTerminalSize(new TerminalSize(40, 40));
             screen = factory.createScreen();
             screen.startScreen();
@@ -35,7 +34,7 @@ public class StartScreen {
                 int centerX = size.getColumns() / 2;
                 int centerY = size.getRows() / 2;
 
-                //title
+                // Title
                 String title = "DC SNAP";
                 g.putString(centerX - title.length() / 2, centerY - 4, title);
 
@@ -44,12 +43,12 @@ public class StartScreen {
                 g.putString(centerX - play.length() / 2, centerY, play);
 
                 // hint text
-                String hint = "Press ENTER to start  |  Q to quit";
+                String hint = "Press ENTER to play  |  ESC to exit";
                 g.putString(centerX - hint.length() / 2, centerY + 4, hint);
 
                 screen.refresh();
 
-                // wait for a key
+                // wait for key
                 KeyStroke key = screen.readInput();
                 if (key == null) continue;
 
@@ -60,12 +59,10 @@ public class StartScreen {
                     // start game
                     startGame = true;
                     running = false;
-                } else if (key.getKeyType() == KeyType.Character) {
-                    char c = key.getCharacter();
-                    if (c == 'q' || c == 'Q') {
-                        startGame = false;
-                        running = false;
-                    }
+                } else if (key.getKeyType() == KeyType.Escape) {
+                    // exit
+                    startGame = false;
+                    running = false;
                 }
             }
 
