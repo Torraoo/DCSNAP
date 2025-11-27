@@ -17,7 +17,7 @@ public class LanternaVisualizer implements GameVisualizer {
     public void init() throws IOException {
         DefaultTerminalFactory factory = new DefaultTerminalFactory();
         // more vertical feeling
-        factory.setInitialTerminalSize(new TerminalSize(40, 40));
+        factory.setInitialTerminalSize(new TerminalSize(90, 40));
         screen = factory.createScreen();
         screen.startScreen();
         screen.setCursorPosition(null);
@@ -28,10 +28,21 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
 
-        // Example cards just to see the layout
-        drawCard(g, 2,  2, "Wonder Woman", 8, 4);
-        drawCard(g, 18, 2, "Green Lantern", 7, 3);
-        drawCard(g, 34, 2, "Batman", 6, 2);
+        TerminalSize size = screen.getTerminalSize();
+        int width = size.getColumns();
+
+        TurnManager tm = game.getTurnManager();
+        Player current = tm.getCurrentPlayer();
+
+        String header = "Round: " + tm.getRoundNumber() + " | Vez de: " + current.getName() + " | Energy: " + current.getCurrentenergy() + "/" + current.getMaxenergy();
+        g.putString(0, 0, header.substring(0, Math.min(header.length(), width)));
+
+        drawBoard(g, game, 2);
+
+        drawHand(g, current, 25, width);
+
+        String help = "[←/→] carta   [↑/↓] lane   [ENTER] jogar   [E] end turn   [Q] quit";
+        g.putString(0, size.getRows() - 1, help.substring(0, Math.min(help.length(), width)));
 
         try {
             screen.refresh();

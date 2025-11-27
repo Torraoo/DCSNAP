@@ -1,26 +1,28 @@
 package dcsnap;
 
 public class GameRunner {
+
     private final GameVisualizer visualizer;
     private Game game;
 
     public GameRunner(GameVisualizer visualizer) {
-
         this.visualizer = visualizer;
     }
 
     public void run() throws Exception {
         boolean start = StartScreen.show();
-
         if (!start) {
             return;
         }
 
         this.game = new Game();
+
         visualizer.init();
+
         boolean running = true;
 
         while (running && !game.isFinished()) {
+
             visualizer.render(game);
             UserAction action = visualizer.pollInput(game);
 
