@@ -1,5 +1,7 @@
 package dcsnap;
 
+import java.util.List;
+
 public class Game {
     private final Player player1;
     private final Player player2;
@@ -24,8 +26,16 @@ public class Game {
         return board;
     }
 
-    public TurnManager turnManager(){
+    public TurnManager getTurnManager(){
         return turnManager;
+    }
+
+    public Player getOwnerof(Card card){
+        List<Card> cardsp1 =  getBoard().getCards(player1);
+        List<Card> cardsp2 = getBoard().getCards(player2);
+        if (cardsp1.contains(card)) return player1;
+        if (cardsp2.contains(card)) return player2;
+        return null;
     }
 
     public Player getPlayer1() {
