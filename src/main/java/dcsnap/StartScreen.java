@@ -24,6 +24,7 @@ public class StartScreen {
             screen.setCursorPosition(null);
 
             boolean running = true;
+            boolean inModeMenu = false;
             GameMode chosenMode = null;
 
             while (running) {
@@ -34,19 +35,31 @@ public class StartScreen {
                 int centerX = size.getColumns() / 2;
                 int centerY = size.getRows() / 2;
 
-                // Title
-                String title = "DC SNAP";
-                g.putString(centerX - title.length() / 2, centerY - 4, title);
+                if (!inModeMenu){
 
-                String option1 = "[1] Player Vs BOT";
-                String option2 = "[2] 1 vs 1 (2 Players)";
-                g.putString(centerX - option1.length() / 2, centerY - 1, option1);
-                g.putString(centerX - option2.length() / 2, centerY + 1, option2);
+                    // Title
+                    String title = "DC SNAP";
+                    g.putString(centerX - title.length() / 2, centerY - 4, title);
 
+                    String play = "[ PLAY ]";
+                    g.putString(centerX - play.length() / 2, centerY, play);
 
-                // hint text
-                String hint = "Press 1 or 2 to play  |  ESC to exit";
-                g.putString(centerX - hint.length() / 2, centerY + 4, hint);
+                    String hint = "Press ENTER to play  |  ESC to exit";
+                    g.putString(centerX - hint.length() / 2, centerY + 4, hint);
+
+                } else {
+
+                    String title = "CHOOSE GAME MODE";
+                    g.putString(centerX - title.length() / 2, centerY - 4, title);
+
+                    String opt1 = "[1] Play vs BOT";
+                    String opt2 = "[2] 1 vs 1 (Local)";
+                    g.putString(centerX - opt1.length() / 2, centerY - 1, opt1);
+                    g.putString(centerX - opt2.length() / 2, centerY + 1, opt2);
+
+                    String hint = "Press 1 or 2 to choose  |  ESC to exit";
+                    g.putString(centerX - hint.length() / 2, centerY + 5, hint);
+                }
 
                 screen.refresh();
 
@@ -57,10 +70,15 @@ public class StartScreen {
                 if (key.getKeyType() == KeyType.EOF) {
                     chosenMode = null;
                     running = false;
+
                 } else if (key.getKeyType() == KeyType.Escape) {
                     chosenMode = null;
                     running = false;
-                } else if (key.getKeyType() == KeyType.Character) {
+
+                } else if (!inModeMenu && key.getKeyType() == KeyType.Enter) {
+                    inModeMenu = true;
+
+                }else if (key.getKeyType() == KeyType.Character) {
                     char c = key.getCharacter();
                     if (c == '1') {
                         chosenMode = GameMode.VS_BOT;
