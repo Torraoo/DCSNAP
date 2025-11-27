@@ -59,17 +59,6 @@ public class Player implements Target{
         return false;
     }
 
-    public boolean playCard(int handIndex,Location location){
-        if (handIndex < 0 || handIndex >= hand.size()) {
-            return false;
-        }
-        Card c = hand.get(handIndex);
-        if (location.playCard(this,c)){
-            hand.remove(c);
-            return true;
-        }
-        return false;
-    }
 
 
     @Override
