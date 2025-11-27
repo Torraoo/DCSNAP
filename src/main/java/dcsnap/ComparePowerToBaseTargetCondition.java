@@ -4,7 +4,7 @@ public class ComparePowerToBaseTargetCondition implements TargetCondition{
 
         private ComparisonType type;
 
-        ComparePowerToBaseTargetCondition(ComparisonType type){
+        public ComparePowerToBaseTargetCondition(ComparisonType type){
             this.type = type;
         }
 

@@ -48,4 +48,10 @@ public class Board {
         all.addAll(right.getAllCards());
         return all;
     }
+
+    public void removeCard(Card card){
+        left.removeCard(card);
+        middle.removeCard(card);
+        right.removeCard(card);
+    }
 }

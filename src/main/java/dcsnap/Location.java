@@ -47,4 +47,20 @@ public class Location {
 
         return all;
     }
+
+    public void removeCard(Card card){
+        List<Card> cards = getAllCards();
+        cards.remove(card);
+    }
+
+    public boolean contains(Card card){
+        List<Card> cards = getAllCards();
+
+        for (Card c : cards){
+            if (c == card){
+                return true;
+            }
+        }
+        return false;
+    }
 }
