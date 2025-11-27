@@ -12,7 +12,7 @@ import java.io.IOException;
 public class StartScreen {
 
 
-    public static boolean show() {
+    public static GameMode show() {
         DefaultTerminalFactory factory = new DefaultTerminalFactory();
         Screen screen = null;
 
@@ -24,7 +24,7 @@ public class StartScreen {
             screen.setCursorPosition(null);
 
             boolean running = true;
-            boolean startGame = false;
+            GameMode chosenMode = null;
 
             while (running) {
                 screen.clear();
@@ -43,12 +43,9 @@ public class StartScreen {
                 g.putString(centerX - option1.length() / 2, centerY - 1, option1);
                 g.putString(centerX - option2.length() / 2, centerY + 1, option2);
 
-                // play "button"
-                String play = "[ PLAY ]";
-                g.putString(centerX - play.length() / 2, centerY, play);
 
                 // hint text
-                String hint = "Press ENTER to play  |  ESC to exit";
+                String hint = "Press 1 or 2 to play  |  ESC to exit";
                 g.putString(centerX - hint.length() / 2, centerY + 4, hint);
 
                 screen.refresh();
@@ -58,24 +55,30 @@ public class StartScreen {
                 if (key == null) continue;
 
                 if (key.getKeyType() == KeyType.EOF) {
-                    startGame = false;
-                    running = false;
-                } else if (key.getKeyType() == KeyType.Enter) {
-                    // start game
-                    startGame = true;
+                    chosenMode = null;
                     running = false;
                 } else if (key.getKeyType() == KeyType.Escape) {
-                    // exit
-                    startGame = false;
+                    chosenMode = null;
                     running = false;
+                } else if (key.getKeyType() == KeyType.Character) {
+                    char c = key.getCharacter();
+                    if (c == '1') {
+                        chosenMode = GameMode.VS_BOT;
+                        running = false;
+                    } else if (c == '2') {
+                        chosenMode = GameMode.PVP_LOCAL;
+                        running = false;
+                    }
                 }
             }
 
-            return startGame;
+            return chosenMode;
 
         } catch (IOException e) {
             throw new RuntimeException(e);
+
         } finally {
+
             if (screen != null) {
                 try {
                     screen.stopScreen();
