@@ -53,17 +53,17 @@ public class LanternaVisualizer implements GameVisualizer {
         String topBottom = "+" + "-".repeat(width) + "+";
         String emptyLine = "|" + " ".repeat(width) + "|";
 
-        // --- Split name into two centered word lines ---
+        // split name into two centered word lines
         String[] nameLines = splitIntoTwoLines(name, width);
 
         String line1 = "|" + center(nameLines[0], width) + "|";
         String line2 = "|" + center(nameLines[1], width) + "|";
 
-        // --- Stats centered ---
+        // stats centered
         String stats = "P:" + power + " C:" + cost;
         String statsLine = "|" + center(stats, width) + "|";
 
-        // ----- DRAW -----
+        // draw
         int row = y;
 
         g.putString(x, row++, topBottom);
@@ -74,35 +74,25 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(x, row,   topBottom);
     }
 
-    /**
-     * Splits a name into 2 centered word lines.
-     * Example:
-     *
-     *  "Wonder Woman"  →  ["Wonder", "Woman"]
-     *  "Green Lantern" →  ["Green", "Lantern"]
-     *  "Hulk"          →  ["Hulk", ""]
-     */
     private String[] splitIntoTwoLines(String name, int width) {
         String[] result = new String[2];
 
         String[] words = name.split(" ");
 
         if (words.length == 1) {
-            // only one word → line1=word, line2 empty
+            // only one word -> line1 = word, line2 empty
             result[0] = words[0];
             result[1] = "";
             return result;
         }
 
-        // multiple words → first goes to line1, last goes to line2
-        // (Marvel Snap–style stacking)
+        // multiple words -> first goes to line1, last goes to line2
         result[0] = words[0];
         result[1] = words[1];
 
         return result;
     }
 
-    /** Centers a string inside a field of given width */
     private String center(String s, int width) {
         if (s.length() >= width) return s.substring(0, width);
 

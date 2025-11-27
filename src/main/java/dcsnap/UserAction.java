@@ -20,6 +20,11 @@ public class UserAction {
         return new UserAction(UserActionType.END_TURN, -1,-1);
     }
 
+    public static UserAction quit() {
+        return new UserAction(UserActionType.QUIT, -1,-1);
+    }
+
+
     public UserActionType getType() {
         return type;
     }
