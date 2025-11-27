@@ -3,7 +3,7 @@ package dcsnap;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player {
+public class Player implements Target{
     private final String name;
     List<Card> hand;
     List<Card> deck;
