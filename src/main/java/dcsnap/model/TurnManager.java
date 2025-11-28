@@ -10,6 +10,7 @@ public class TurnManager {
     private Player player1;
     private Player player2;
     private int roundNumber = 1;
+    private int maxround = 6;
 
 
     private final List<Card> cardsPlayedThisRound = new ArrayList<>();
@@ -33,6 +34,14 @@ public class TurnManager {
 
     public Player getCurrentPlayer() {
         return isPlayer1Turn ? player1 : player2;
+    }
+
+    public int getMaxround(){
+        return maxround;
+    }
+
+    public void setMaxround(int round){
+        this.maxround = round;
     }
 
     public int getRoundNumber() {
@@ -78,6 +87,8 @@ public class TurnManager {
         isPlayer1Turn = true;
         player1.refillEnergy();
         player2.refillEnergy();
+        player1.drawCard();
+        player2.drawCard();
         cardsPlayedThisRound.clear();
         roundNumber++;
     }

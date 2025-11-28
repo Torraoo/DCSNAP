@@ -67,7 +67,6 @@ public class Player implements Target {
     }
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
