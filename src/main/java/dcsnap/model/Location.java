@@ -75,4 +75,10 @@ public class Location {
          if (getPower(p1) == getPower(p2)) return null;
          return (getPower(p1)>getPower(p2)) ? p1 : p2;
     }
+
+    public boolean hasSpace(Player p) {
+        return cards.get(p).size() < MAX_CARDS;
+    }
+
+
 }
