@@ -33,19 +33,30 @@ public class LanternaVisualizer implements GameVisualizer {
 
         TerminalSize size = screen.getTerminalSize();
         int width = size.getColumns();
+        int rows  = size.getRows();
 
         TurnManager tm = game.getTurnManager();
         Player current = tm.getCurrentPlayer();
 
-        String header = "Round: " + tm.getRoundNumber() + " | Vez de: " + current.getName() + " | Energy: " + current.getCurrentenergy() + "/" + current.getMaxenergy();
-        g.putString(0, 0, header.substring(0, Math.min(header.length(), width)));
+        String header = "Round " + tm.getRoundNumber()
+                + "  |  Current player: " + current.getName();
+        g.putString(Math.max(0, (width - header.length()) / 2), 1, header);
 
-        drawBoard(g, game, 2);
+        int boardHeight = 14;
+        int boardTop = rows / 2 - boardHeight / 2;
+        if (boardTop < 3) boardTop = 3;
 
-        drawHand(g, current, 25, width);
+        drawBoard(g, game, boardTop);
 
-        String help = "[←/→] carta   [↑/↓] lane   [ENTER] jogar   [E] end turn   [Q] quit";
-        g.putString(0, size.getRows() - 1, help.substring(0, Math.min(help.length(), width)));
+        int handRow = boardTop + boardHeight + 1;
+        if (handRow + 6 > rows - 1) handRow = rows - 8;
+        drawHand(g, current, handRow, width);
+
+        String elixir = "Elixir: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
+        g.putString(Math.max(0, (width - elixir.length()) / 2), handRow + 5, elixir);
+
+        String help = "[←/→] select card   [↑/↓] select location   [ENTER] play   [E] end turn   [Q] quit";
+        g.putString(0, rows - 1, help.substring(0, Math.min(help.length(), width)));
 
         try {
             screen.refresh();
@@ -53,6 +64,7 @@ public class LanternaVisualizer implements GameVisualizer {
             throw new RuntimeException(e);
         }
     }
+
 
     @Override
     public UserAction pollInput(Game game) {
@@ -124,65 +136,64 @@ public class LanternaVisualizer implements GameVisualizer {
         Board board = game.getBoard();
         List<Location> locations = board.getLocations();
 
-        int colWidth = 30;
-        int x = 0;
-        int row = startRow;
+        int colWidth = 26;
+        int xStart = 4;
+        int rowTop = startRow;
 
         for (int i = 0; i < 3; i++) {
-
             Location loc = locations.get(i);
+            int x = xStart + i * colWidth;
 
-            String title = "[" + loc.getName().toUpperCase() + "]";
-            if (i == selectedLocationIndex)
-                title = ">" + title + "<";
+            String marker = (i == selectedLocationIndex) ? "  ^  " : "     ";
+            g.putString(x + (colWidth - marker.length()) / 2, rowTop, marker);
 
-            g.putString(x, row, title);
+            int row = rowTop + 1;
 
-            int y = row + 2;
-
-            // Player 1
-            g.putString(x, y++, "P1:");
-            for (Card c : loc.getCards(game.getPlayer1())) {
-                String text = "- " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
-                g.putString(x, y++, shorten(text, colWidth));
-            }
-
-            y++; // espaço
-
-            // Player 2
-            g.putString(x, y++, "P2:");
+            g.putString(x, row++, "P2:");
             for (Card c : loc.getCards(game.getPlayer2())) {
-                String text = "- " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
-                g.putString(x, y++, shorten(text, colWidth));
+                String line = " - " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
+                g.putString(x, row++, shorten(line, colWidth));
             }
 
-            x += colWidth;
+            row++;
+
+            String name = "[" + loc.getName().toUpperCase() + "]";
+            g.putString(x + (colWidth - name.length()) / 2, row++, name);
+
+            row++;
+
+            g.putString(x, row++, "P1:");
+            for (Card c : loc.getCards(game.getPlayer1())) {
+                String line = " - " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
+                g.putString(x, row++, shorten(line, colWidth));
+            }
         }
     }
 
     private void drawHand(TextGraphics g, Player player, int row, int screenWidth) {
         List<Card> hand = player.getHand();
 
-        g.putString(0, row, "HAND:");
+        String title = "HAND (" + player.getName() + ")";
+        g.putString(Math.max(0, (screenWidth - title.length()) / 2), row, title);
 
-        int x = 0;
+        int x = 2;
         int cardWidth = 22;
 
         for (int i = 0; i < hand.size(); i++) {
             Card c = hand.get(i);
             boolean selected = (i == selectedHandIndex);
 
-            String header = selected ? "[* " + i + " *]" : "[ " + i + " ]";
-            g.putString(x, row + 1, header);
+            String idxLabel = selected ? "[* " + i + " *]" : "[ " + i + " ]";
+            g.putString(x, row + 1, idxLabel);
 
             g.putString(x, row + 2, shorten(c.getName(), cardWidth));
-            g.putString(x, row + 3,
-                    "P:" + c.getPower() + "  C:" + c.getCost()
-            );
+
+            String stats = "P:" + c.getPower() + "  C:" + c.getCost();
+            g.putString(x, row + 3, stats);
 
             x += cardWidth;
             if (x + cardWidth > screenWidth) {
-                x = 0;
+                x = 2;
                 row += 5;
             }
         }
