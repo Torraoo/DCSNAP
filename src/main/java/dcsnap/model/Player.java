@@ -1,9 +1,12 @@
-package dcsnap;
+package dcsnap.model;
+
+import dcsnap.Card;
+import dcsnap.Target;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player implements Target{
+public class Player implements Target {
     private final String name;
     List<Card> hand;
     List<Card> deck;

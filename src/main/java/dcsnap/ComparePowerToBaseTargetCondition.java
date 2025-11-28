@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 public class ComparePowerToBaseTargetCondition implements TargetCondition{
 
         private ComparisonType type;

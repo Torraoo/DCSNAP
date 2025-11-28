@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 public class CompareCostToBaseTargetCondition implements TargetCondition {
    private ComparisonType type;
 

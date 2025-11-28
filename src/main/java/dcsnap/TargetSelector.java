@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 import java.util.List;
 
 public interface TargetSelector {
