@@ -119,8 +119,7 @@ public class Game {
 
 
     public boolean isFinished() {
-        // TODO: real win condition later (e.g. after 6 rounds)
-        return false;
+        return turnManager.getRoundNumber()> turnManager.getMaxround();
     }
 
 
