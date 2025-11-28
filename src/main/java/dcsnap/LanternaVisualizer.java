@@ -52,8 +52,8 @@ public class LanternaVisualizer implements GameVisualizer {
         if (handRow + 6 > rows - 1) handRow = rows - 8;
         drawHand(g, current, handRow, width);
 
-        String elixir = "Elixir: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
-        g.putString(Math.max(0, (width - elixir.length()) / 2), handRow + 5, elixir);
+        String energy = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
+        g.putString(Math.max(0, (width - energy.length()) / 2), handRow + 5, energy);
 
         String help = "[←/→] select card   [↑/↓] select location   [ENTER] play   [E] end turn   [Q] quit";
         g.putString(0, rows - 1, help.substring(0, Math.min(help.length(), width)));
@@ -72,52 +72,63 @@ public class LanternaVisualizer implements GameVisualizer {
             KeyStroke key = screen.pollInput();
             if (key == null) return null;
 
-            if (key.getKeyType() == KeyType.EOF) return UserAction.quit();
+            if (key.getKeyType() == KeyType.EOF) {
+                return UserAction.quit();
+            }
 
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
-                if (c == 'q' || c == 'Q') {
-                    return UserAction.quit();
-                }
-                if (c == 'e' || c == 'E') {
-                    return UserAction.endTurn();
-                }
+                if (c == 'q' || c == 'Q') return UserAction.quit();
+                if (c == 'e' || c == 'E') return UserAction.endTurn();
             }
 
             Player current = game.getTurnManager().getCurrentPlayer();
             List<Card> hand = current.getHand();
+            int handSize = hand.size();
 
             switch (key.getKeyType()) {
 
                 case ArrowLeft:
-                    if (!hand.isEmpty())
-                        selectedHandIndex = (selectedHandIndex - 1 + hand.size()) % hand.size();
+                    if (selectedLocationIndex > 0) {
+                        selectedLocationIndex--;
+                    }
                     break;
 
                 case ArrowRight:
-                    if (!hand.isEmpty())
-                        selectedHandIndex = (selectedHandIndex + 1) % hand.size();
+                    if (selectedLocationIndex < 2) {
+                        selectedLocationIndex++;
+                    }
                     break;
 
                 case ArrowUp:
-                    selectedLocationIndex = (selectedLocationIndex + 2) % 3; // 0→2, 1→0, 2→1
+                    if (handSize > 0 && selectedHandIndex > 0) {
+                        selectedHandIndex--;
+                    }
                     break;
 
                 case ArrowDown:
-                    selectedLocationIndex = (selectedLocationIndex + 1) % 3; // ciclo 0→1→2→0
+                    if (handSize > 0 && selectedHandIndex < handSize - 1) {
+                        selectedHandIndex++;
+                    }
                     break;
 
                 case Enter:
-                    if (!hand.isEmpty()) {
-                        if (selectedHandIndex >= hand.size())
-                            selectedHandIndex = hand.size() - 1;
+                    if (handSize > 0) {
+                        if (selectedHandIndex >= handSize) {
+                            selectedHandIndex = handSize - 1;
+                        }
                         return UserAction.playCard(selectedHandIndex, selectedLocationIndex);
                     }
                     break;
+
+                default:
+                    break;
             }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
         return null;
     }
 
