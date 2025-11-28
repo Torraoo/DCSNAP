@@ -1,5 +1,4 @@
-import dcsnap.*;
-
+import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Player;
 import dcsnap.model.TurnManager;

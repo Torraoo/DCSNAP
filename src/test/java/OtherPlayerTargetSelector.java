@@ -1,4 +1,3 @@
-import dcsnap.*;
 import dcsnap.model.*;
 import dcsnap.ability.targeting.TargetSelector;
 

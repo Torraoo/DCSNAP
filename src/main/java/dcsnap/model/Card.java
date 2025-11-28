@@ -1,7 +1,6 @@
-package dcsnap;
+package dcsnap.model;
 
 import dcsnap.ability.Ability;
-import dcsnap.model.Game;
 
 public class Card implements Target {
     private final String name;

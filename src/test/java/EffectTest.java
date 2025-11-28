@@ -2,7 +2,7 @@
     import dcsnap.ability.effect.ChangePowerEffect;
     import dcsnap.ability.ChangeType;
     import dcsnap.ability.effect.Effect;
-    import dcsnap.Card;
+    import dcsnap.model.Card;
     import dcsnap.model.Game;
     import org.junit.jupiter.api.BeforeEach;
     import org.junit.jupiter.api.Test;

@@ -1,7 +1,5 @@
 package dcsnap.model;
 
-import dcsnap.Card;
-
 import java.util.List;
 
 public class Game {
@@ -121,8 +119,6 @@ public class Game {
     public boolean isFinished() {
         return turnManager.getRoundNumber()> turnManager.getMaxround();
     }
-
-
 
 
 }

@@ -1,7 +1,7 @@
 package dcsnap.ability.effect;
 
-import dcsnap.Card;
-import dcsnap.Target;
+import dcsnap.model.Card;
+import dcsnap.model.Target;
 import dcsnap.model.Game;
 
 public class DestroyEffect implements Effect{
