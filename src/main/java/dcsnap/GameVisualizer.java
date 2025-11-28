@@ -1,5 +1,5 @@
 package dcsnap;
-
+import dcsnap.model.*;
 public interface GameVisualizer {
 
     void init() throws Exception;

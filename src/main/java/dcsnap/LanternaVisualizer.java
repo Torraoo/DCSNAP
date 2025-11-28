@@ -1,5 +1,5 @@
 package dcsnap;
-
+import dcsnap.model.*;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;

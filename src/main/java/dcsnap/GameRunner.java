@@ -1,4 +1,5 @@
 package dcsnap;
+import dcsnap.model.*;
 
 public class GameRunner {
 
