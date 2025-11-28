@@ -1,4 +1,6 @@
-package dcsnap;
+package dcsnap.model;
+
+import dcsnap.Card;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,10 +22,10 @@ public class Location {
         cards.put(p2, new ArrayList<>(MAX_CARDS));
     }
 
-    public void playCard(Player player,Card card,Game game){
+    public boolean playCard(Player player,Card card){
         List<Card>  pcards = cards.get(player);
-        if (pcards.size() >= MAX_CARDS) return;
-        pcards.add(card);
+        if (pcards.size() >= MAX_CARDS) return false;
+        return pcards.add(card);
     }
 
     public List<Card> getCards(Player player){
@@ -49,8 +51,9 @@ public class Location {
     }
 
     public void removeCard(Card card){
-        List<Card> cards = getAllCards();
-        cards.remove(card);
+        for (List<Card> list : cards.values()) {
+            list.remove(card); // remove does nothing if card not present, so it’s safe
+        }
     }
 
     public boolean contains(Card card){
@@ -62,5 +65,11 @@ public class Location {
             }
         }
         return false;
+    }
+
+    public int getPower(Player p) {
+        return cards.get(p).stream()
+                .mapToInt(Card::getPower)
+                .sum();
     }
 }

@@ -1,5 +1,7 @@
-package dcsnap;
+package dcsnap.model;
 
+
+import dcsnap.Card;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,5 +55,14 @@ public class Board {
         left.removeCard(card);
         middle.removeCard(card);
         right.removeCard(card);
+    }
+
+    public Location getLocation(int index) {
+        return switch (index) {
+            case 0 -> left;
+            case 1 -> middle;
+            case 2 -> right;
+            default -> throw new IllegalArgumentException("Invalid lane index: " + index);
+        };
     }
 }

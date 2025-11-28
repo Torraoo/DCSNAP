@@ -1,9 +1,12 @@
-package dcsnap;
+package dcsnap.model;
+
+import dcsnap.Card;
+import dcsnap.Target;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player implements Target{
+public class Player implements Target {
     private final String name;
     List<Card> hand;
     List<Card> deck;
@@ -17,6 +20,10 @@ public class Player implements Target{
         this.hand = new ArrayList<>(MAX_HAND);
         this.deck = new ArrayList<>();
         this.maxenergy = 1;
+    }
+
+    public String getName(){
+        return name;
     }
 
     public List<Card> getDeck() {
@@ -61,7 +68,6 @@ public class Player implements Target{
 
 
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -73,5 +79,9 @@ public class Player implements Target{
     @Override
     public int hashCode() {
         return name.hashCode();
+    }
+
+    public int getCurrentenergy() {
+        return currentenergy;
     }
 }

@@ -1,4 +1,6 @@
-package dcsnap;
+package dcsnap.model;
+
+import dcsnap.Card;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,7 +9,6 @@ public class TurnManager {
     private Game game;
     private Player player1;
     private Player player2;
-    private Player currentPlayer;
     private int roundNumber = 1;
 
 
@@ -21,6 +22,19 @@ public class TurnManager {
         player2 = game.getPlayer2();
     }
 
+    public void startGame() {
+        roundNumber = 1;
+        isPlayer1Turn = true;
+        cardsPlayedThisRound.clear();
+
+        player1.refillEnergy();
+        player2.refillEnergy();
+    }
+
+    public Player getCurrentPlayer() {
+        return isPlayer1Turn ? player1 : player2;
+    }
+
     public int getRoundNumber() {
         return roundNumber;
     }
@@ -29,10 +43,20 @@ public class TurnManager {
         cardsPlayedThisRound.add(card);
     }
 
+
+    public boolean isPlayersTurn(Player p) {
+        return p == getCurrentPlayer();
+    }
+
+
     public void finishPlaying(Player p){
-        if (isPlayer1Turn && p == player1){
+        if (!isPlayersTurn(p)) {
+            return;
+        }
+
+        if (isPlayer1Turn) {
             isPlayer1Turn = false;
-        }else{
+        } else {
             nextTurn();
         }
     }
@@ -56,6 +80,5 @@ public class TurnManager {
         player2.refillEnergy();
         cardsPlayedThisRound.clear();
         roundNumber++;
-        currentPlayer = player1;
     }
 }

@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 import java.util.Collections;
 import java.util.List;
 

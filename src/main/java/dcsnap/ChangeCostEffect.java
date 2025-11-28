@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 public class ChangeCostEffect implements Effect {
     private final ChangeType type;
     private final int amount;

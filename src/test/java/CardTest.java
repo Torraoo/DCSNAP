@@ -1,5 +1,5 @@
 import dcsnap.Ability;
-import dcsnap.Game;
+import dcsnap.model.Game;
 import dcsnap.Card;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

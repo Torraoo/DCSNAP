@@ -1,5 +1,7 @@
 package dcsnap;
 
+import dcsnap.model.Game;
+
 public class DestroyEffect implements Effect{
 
     @Override

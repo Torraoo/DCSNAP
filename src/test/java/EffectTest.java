@@ -3,8 +3,7 @@
     import dcsnap.ChangeType;
     import dcsnap.Effect;
     import dcsnap.Card;
-    import dcsnap.Game;
-    import dcsnap.Target;
+    import dcsnap.model.Game;
     import org.junit.jupiter.api.BeforeEach;
     import org.junit.jupiter.api.Test;
     import static org.mockito.Mockito.*;
