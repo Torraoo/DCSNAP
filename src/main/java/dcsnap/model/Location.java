@@ -8,7 +8,7 @@ import java.util.Map;
 
 
 
-public class Location {
+public class Location implements Target {
     private final String name;
     private final Map<Player,List<Card>> cards = new HashMap<>();
     public static int MAX_CARDS = 4;
