@@ -70,4 +70,11 @@ public class Location {
                 .mapToInt(Card::getPower)
                 .sum();
     }
+
+    public Player getWinner(Game game){
+        Player p1 = game.getPlayer1();
+        Player p2 = game.getPlayer2();
+         if (getPower(p1) == getPower(p2)) return null;
+         return (getPower(p1)>getPower(p2)) ? p1 : p2;
+    }
 }

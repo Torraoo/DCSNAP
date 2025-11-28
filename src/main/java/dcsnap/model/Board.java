@@ -63,4 +63,9 @@ public class Board {
             default -> throw new IllegalArgumentException("Invalid lane index: " + index);
         };
     }
+
+    public Player getWinner(){
+
+
+    }
 }
