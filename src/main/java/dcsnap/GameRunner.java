@@ -19,27 +19,30 @@ public class GameRunner {
                 this.game = new Game();
                 break;
             case VS_BOT:
-                this.game = new Game(); // por agora
+                this.game = new Game();
                 break;
         }
 
         visualizer.init();
+        visualizer.resetSelectionForCurrentPlayer(game);
 
         boolean running = true;
 
         while (running && !game.isFinished()) {
-
             visualizer.render(game);
 
-            UserAction action = null;
-            while (action == null) {
-                action = visualizer.pollInput(game);
-                if (action == null) {
-                    Thread.sleep(30);
-                }
-            }
+            UserAction action = visualizer.pollInput(game);
+            if (action == null) continue;
 
             switch (action.getType()) {
+                case NAVIGATION:
+                    if (action.getNavigationType() == NavigationType.LOCATION) {
+                        visualizer.moveLocation(action.getDelta(), game);
+                    } else if (action.getNavigationType() == NavigationType.HAND) {
+                        visualizer.moveHand(action.getDelta(), game);
+                    }
+                    break;
+
                 case PLAY_CARD:
                     game.playCardFromHand(
                             action.getHandIndex(),
@@ -49,6 +52,7 @@ public class GameRunner {
 
                 case END_TURN:
                     game.finishPlaying();
+                    visualizer.resetSelectionForCurrentPlayer(game);
                     break;
 
                 case QUIT:

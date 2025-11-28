@@ -13,13 +13,13 @@ import java.util.List;
 public class LanternaVisualizer implements GameVisualizer {
 
     private Screen screen;
-    private int selectedHandIndex = 0;
+
     private int selectedLocationIndex = 0;
+    private int selectedHandIndex = 0;
 
     @Override
-    public void init() throws IOException {
+    public void init() throws Exception {
         DefaultTerminalFactory factory = new DefaultTerminalFactory();
-        // more vertical feeling
         factory.setInitialTerminalSize(new TerminalSize(90, 40));
         screen = factory.createScreen();
         screen.startScreen();
@@ -52,10 +52,10 @@ public class LanternaVisualizer implements GameVisualizer {
         if (handRow + 6 > rows - 1) handRow = rows - 8;
         drawHand(g, current, handRow, width);
 
-        String energy = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
-        g.putString(Math.max(0, (width - energy.length()) / 2), handRow + 5, energy);
+        String elixir = "Elixir: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
+        g.putString(Math.max(0, (width - elixir.length()) / 2), handRow + 5, elixir);
 
-        String help = "[↑/↓] select card   [←/→] select location   [ENTER] play   [E] end turn   [Q] quit";
+        String help = "[←/→] location   [↑/↓] card   [ENTER] play   [E] end turn   [Q] quit";
         g.putString(0, rows - 1, help.substring(0, Math.min(help.length(), width)));
 
         try {
@@ -65,16 +65,14 @@ public class LanternaVisualizer implements GameVisualizer {
         }
     }
 
-
     @Override
     public UserAction pollInput(Game game) {
         try {
-            KeyStroke key = screen.pollInput();
+            KeyStroke key = screen.readInput();
             if (key == null) return null;
 
-            if (key.getKeyType() == KeyType.EOF) {
+            if (key.getKeyType() == KeyType.EOF)
                 return UserAction.quit();
-            }
 
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
@@ -82,65 +80,75 @@ public class LanternaVisualizer implements GameVisualizer {
                 if (c == 'e' || c == 'E') return UserAction.endTurn();
             }
 
-            Player current = game.getTurnManager().getCurrentPlayer();
-            List<Card> hand = current.getHand();
-            int handSize = hand.size();
-
             switch (key.getKeyType()) {
-
                 case ArrowLeft:
-                    if (selectedLocationIndex > 0) {
-                        selectedLocationIndex--;
-                    }
-                    break;
-
+                    return UserAction.navigateLocation(-1);
                 case ArrowRight:
-                    if (selectedLocationIndex < 2) {
-                        selectedLocationIndex++;
-                    }
-                    break;
-
+                    return UserAction.navigateLocation(+1);
                 case ArrowUp:
-                    if (handSize > 0 && selectedHandIndex > 0) {
-                        selectedHandIndex--;
-                    }
-                    break;
-
+                    return UserAction.navigateHand(-1);
                 case ArrowDown:
-                    if (handSize > 0 && selectedHandIndex < handSize - 1) {
-                        selectedHandIndex++;
-                    }
-                    break;
-
-                case Enter:
-                    if (handSize > 0) {
-                        if (selectedHandIndex >= handSize) {
-                            selectedHandIndex = handSize - 1;
+                    return UserAction.navigateHand(+1);
+                case Enter: {
+                    Player current = game.getTurnManager().getCurrentPlayer();
+                    List<Card> hand = current.getHand();
+                    if (!hand.isEmpty()) {
+                        if (selectedHandIndex >= hand.size()) {
+                            selectedHandIndex = hand.size() - 1;
                         }
                         return UserAction.playCard(selectedHandIndex, selectedLocationIndex);
                     }
-                    break;
-
+                    return null;
+                }
                 default:
-                    break;
+                    return null;
             }
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
-        return null;
     }
 
     @Override
-    public void close() throws IOException {
-        if (screen != null) {
-            screen.stopScreen();
+    public void close() throws Exception {
+        if (screen != null) screen.stopScreen();
+    }
+
+    @Override
+    public void moveLocation(int delta, Game game) {
+        int newIndex = selectedLocationIndex + delta;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex > 2) newIndex = 2;
+        selectedLocationIndex = newIndex;
+    }
+
+    @Override
+    public void moveHand(int delta, Game game) {
+        Player current = game.getTurnManager().getCurrentPlayer();
+        List<Card> hand = current.getHand();
+        int size = hand.size();
+        if (size == 0) {
+            selectedHandIndex = 0;
+            return;
         }
+        int newIndex = selectedHandIndex + delta;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex > size - 1) newIndex = size - 1;
+        selectedHandIndex = newIndex;
+    }
+
+    @Override
+    public void resetSelectionForCurrentPlayer(Game game) {
+        selectedLocationIndex = 0;
+        Player current = game.getTurnManager().getCurrentPlayer();
+        int size = current.getHand().size();
+        selectedHandIndex = (size == 0) ? 0 : 0;
     }
 
     private String shorten(String s, int max) {
-        return s.length() <= max ? s : s.substring(0, max - 3) + "...";
+        if (s.length() <= max) return s;
+        if (max <= 3) return s.substring(0, max);
+        return s.substring(0, max - 3) + "...";
     }
 
     private void drawBoard(TextGraphics g, Game game, int startRow) {
@@ -163,11 +171,8 @@ public class LanternaVisualizer implements GameVisualizer {
             String bottomMarker = " ";
 
             if (i == selectedLocationIndex) {
-                if (current.equals(p2)) {
-                    topMarker = "^";
-                } else if (current.equals(p1)) {
-                    bottomMarker = "v";
-                }
+                if (current.equals(p2)) topMarker = "^";
+                if (current.equals(p1)) bottomMarker = "v";
             }
 
             g.putString(x + (colWidth - topMarker.length()) / 2, rowTop, topMarker);
@@ -225,4 +230,5 @@ public class LanternaVisualizer implements GameVisualizer {
             }
         }
     }
+
 }

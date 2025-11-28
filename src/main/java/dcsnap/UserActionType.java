@@ -4,6 +4,6 @@ public enum UserActionType {
     PLAY_CARD,
     END_TURN,
     QUIT,
-    NAVEGATION
+    NAVIGATION,
     //implement: MOVE_CARD, SNAP, RETREAT, (...)
 }

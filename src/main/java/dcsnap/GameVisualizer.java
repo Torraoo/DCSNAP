@@ -2,8 +2,12 @@ package dcsnap;
 
 public interface GameVisualizer {
 
-        void init() throws Exception;
-        void render(Game game);
-        UserAction pollInput(Game game);
-        void close() throws Exception;
+    void init() throws Exception;
+    void render(Game game);
+    UserAction pollInput(Game game);
+    void close() throws Exception;
+
+    void moveLocation(int delta, Game game);
+    void moveHand(int delta, Game game);
+    void resetSelectionForCurrentPlayer(Game game);
 }
