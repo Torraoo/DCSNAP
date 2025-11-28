@@ -1,6 +1,7 @@
 package dcsnap.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Player implements Target {
@@ -62,6 +63,12 @@ public class Player implements Target {
         }
         return false;
     }
+
+
+    public void shuffleDeck(){
+        Collections.shuffle(deck);
+    }
+
 
 
     @Override
