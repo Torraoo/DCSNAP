@@ -1,5 +1,8 @@
-package dcsnap;
+package dcsnap.ability.effect;
 
+import dcsnap.Card;
+import dcsnap.Target;
+import dcsnap.ability.ChangeType;
 import dcsnap.model.Game;
 
 public class ChangeCostEffect implements Effect {

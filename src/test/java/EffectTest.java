@@ -1,7 +1,7 @@
-    import dcsnap.ChangeCostEffect;
-    import dcsnap.ChangePowerEffect;
-    import dcsnap.ChangeType;
-    import dcsnap.Effect;
+    import dcsnap.ability.effect.ChangeCostEffect;
+    import dcsnap.ability.effect.ChangePowerEffect;
+    import dcsnap.ability.ChangeType;
+    import dcsnap.ability.effect.Effect;
     import dcsnap.Card;
     import dcsnap.model.Game;
     import org.junit.jupiter.api.BeforeEach;

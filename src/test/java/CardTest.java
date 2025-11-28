@@ -1,4 +1,4 @@
-import dcsnap.Ability;
+import dcsnap.ability.Ability;
 import dcsnap.model.Game;
 import dcsnap.Card;
 import org.junit.jupiter.api.Test;

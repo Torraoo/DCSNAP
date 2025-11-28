@@ -1,4 +1,7 @@
-package dcsnap;
+package dcsnap.ability.targeting;
+
+import dcsnap.Target;
+import dcsnap.model.*;
 
 import java.util.Random;
 
