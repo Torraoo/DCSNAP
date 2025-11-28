@@ -1,4 +1,9 @@
-package dcsnap;
+package dcsnap.ability.targeting;
+
+import dcsnap.Card;
+import dcsnap.Target;
+import dcsnap.ability.ComparisonType;
+import dcsnap.model.Game;
 
 public class ComparePowerToBaseTargetCondition implements TargetCondition{
 

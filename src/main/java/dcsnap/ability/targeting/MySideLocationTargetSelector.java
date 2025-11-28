@@ -1,4 +1,11 @@
-package dcsnap;
+package dcsnap.ability.targeting;
+
+import dcsnap.Card;
+import dcsnap.Target;
+import dcsnap.model.Board;
+import dcsnap.model.Game;
+import dcsnap.model.Location;
+import dcsnap.model.Player;
 
 import java.util.ArrayList;
 import java.util.List;

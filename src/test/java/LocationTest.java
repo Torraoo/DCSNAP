@@ -1,56 +1,49 @@
-import dcsnap.Card;
-import dcsnap.Game;
-import dcsnap.Location;
-import dcsnap.Player;
+package dcsnap;
+
+import dcsnap.model.Location;
+import dcsnap.model.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.*;
 
 class LocationTest {
 
     private Location location;
     private Player p1;
     private Player p2;
-    private Game game;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         p1 = mock(Player.class);
         p2 = mock(Player.class);
-        game = mock(Game.class);
         location = new Location("Stark Tower", p1, p2);
     }
 
     @Test
-    void testInitialization(){
+    void testInitialization() {
         assertEquals("Stark Tower", location.getName());
-
-        assertNotNull(location.getCards(p1), "dcsnap.Player 1 dcsnap.Card list shouldn´t be NULL");
-        assertNotNull(location.getCards(p2), "dcsnap.Player 2 dcsnap.Card list shouldn´t be NULL");
-        assertTrue(location.getCards(p1).isEmpty(), "dcsnap.Player 1 should start with 0 cards");
-        assertTrue(location.getCards(p2).isEmpty(), "dcsnap.Player 2 should start with 0 cards");
-        //verifica se o nome está correto e se as cartas de cada jogador não são nulas e/ou se ambos começam com 0 cartas;
-
+        assertNotNull(location.getCards(p1));
+        assertNotNull(location.getCards(p2));
+        assertTrue(location.getCards(p1).isEmpty());
+        assertTrue(location.getCards(p2).isEmpty());
     }
 
     @Test
-    void testPlayCardSuccess (){
+    void testPlayCardSuccess() {
         Card card = mock(Card.class);
         location.playCard(p1, card);
 
         List<Card> p1Cards = location.getCards(p1);
         assertEquals(1, p1Cards.size());
         assertEquals(card, p1Cards.get(0));
-        //Verifica se após jogar uma carta esta foi adicionada à devida localização
     }
 
     @Test
-    void testMaxCardsLimit(){
+    void testMaxCardsLimit() {
         Card c1 = mock(Card.class);
         Card c2 = mock(Card.class);
         Card c3 = mock(Card.class);
@@ -63,19 +56,61 @@ class LocationTest {
         location.playCard(p1, c4);
 
         assertEquals(4, location.getCards(p1).size());
-        location.playCard(p1, c5);
+
+        boolean added = location.playCard(p1, c5);
+        assertFalse(added);
         assertEquals(4, location.getCards(p1).size());
-        assertFalse(location.getCards(p1).contains(c5));
-        // Após adicionar 4 cartas a uma localização verifica se ao adicionar a 5ta carta a adição é ignorada
     }
 
     @Test
-    void testPlayerIsolation(){
+    void testPlayerIsolation() {
         Card card = mock(Card.class);
 
         location.playCard(p1, card);
         assertEquals(1, location.getCards(p1).size());
-        assertTrue(location.getCards(p2).isEmpty(), "dcsnap.Player 2 list should remain empty");
-        //Testa se o p1 jogou a carta e se as cartas jogadas de p2 continuam a ser 0 após ter sido jogada a carta de p1
+        assertTrue(location.getCards(p2).isEmpty());
+    }
+
+    @Test
+    void testContains() {
+        Card card = mock(Card.class);
+
+        assertFalse(location.contains(card));
+
+        location.playCard(p1, card);
+
+        assertTrue(location.contains(card));
+    }
+
+    @Test
+    void testRemoveCard() {
+        Card c1 = mock(Card.class);
+        Card c2 = mock(Card.class);
+
+        location.playCard(p1, c1);
+        location.playCard(p2, c2);
+
+        assertTrue(location.contains(c1));
+        assertTrue(location.contains(c2));
+
+        location.removeCard(c1);
+
+        assertFalse(location.contains(c1));
+        assertTrue(location.contains(c2));
+    }
+
+    @Test
+    void testGetPower() {
+        Card c1 = mock(Card.class);
+        Card c2 = mock(Card.class);
+
+        when(c1.getPower()).thenReturn(3);
+        when(c2.getPower()).thenReturn(5);
+
+        location.playCard(p1, c1);
+        location.playCard(p1, c2);
+
+        assertEquals(8, location.getPower(p1));
+        assertEquals(0, location.getPower(p2));
     }
 }

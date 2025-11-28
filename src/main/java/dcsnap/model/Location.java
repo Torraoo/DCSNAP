@@ -1,4 +1,6 @@
-package dcsnap;
+package dcsnap.model;
+
+import dcsnap.Card;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -63,5 +65,11 @@ public class Location {
             }
         }
         return false;
+    }
+
+    public int getPower(Player p) {
+        return cards.get(p).stream()
+                .mapToInt(Card::getPower)
+                .sum();
     }
 }

@@ -1,10 +1,9 @@
-    import dcsnap.ChangeCostEffect;
-    import dcsnap.ChangePowerEffect;
-    import dcsnap.ChangeType;
-    import dcsnap.Effect;
+    import dcsnap.ability.effect.ChangeCostEffect;
+    import dcsnap.ability.effect.ChangePowerEffect;
+    import dcsnap.ability.ChangeType;
+    import dcsnap.ability.effect.Effect;
     import dcsnap.Card;
-    import dcsnap.Game;
-    import dcsnap.Target;
+    import dcsnap.model.Game;
     import org.junit.jupiter.api.BeforeEach;
     import org.junit.jupiter.api.Test;
     import static org.mockito.Mockito.*;

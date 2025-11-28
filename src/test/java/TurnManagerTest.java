@@ -1,5 +1,8 @@
 import dcsnap.*;
 
+import dcsnap.model.Game;
+import dcsnap.model.Player;
+import dcsnap.model.TurnManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
