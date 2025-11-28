@@ -1,4 +1,5 @@
-package dcsnap;
+package dcsnap.ui;
+import dcsnap.input.UserAction;
 import dcsnap.model.*;
 public interface GameVisualizer {
 

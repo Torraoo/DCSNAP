@@ -1,7 +1,5 @@
 package dcsnap.model;
 
-import dcsnap.Card;
-
 import java.util.List;
 
 public class Game {

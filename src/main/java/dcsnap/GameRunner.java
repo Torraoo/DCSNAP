@@ -1,5 +1,9 @@
 package dcsnap;
+import dcsnap.input.NavigationType;
+import dcsnap.input.UserAction;
 import dcsnap.model.*;
+import dcsnap.ui.GameVisualizer;
+import dcsnap.ui.StartScreen;
 
 public class GameRunner {
 

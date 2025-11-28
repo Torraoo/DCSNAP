@@ -1,4 +1,4 @@
-package dcsnap;
+package dcsnap.model;
 
 public enum GameMode {
     VS_BOT,

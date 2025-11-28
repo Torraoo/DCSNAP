@@ -1,4 +1,6 @@
-package dcsnap;
+package dcsnap.ui;
+import dcsnap.model.Card;
+import dcsnap.input.UserAction;
 import dcsnap.model.*;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;

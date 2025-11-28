@@ -1,8 +1,5 @@
 package dcsnap.model;
 
-import dcsnap.Card;
-import dcsnap.Target;
-
 import java.util.ArrayList;
 import java.util.List;
 

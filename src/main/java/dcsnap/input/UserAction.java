@@ -1,4 +1,4 @@
-package dcsnap;
+package dcsnap.input;
 
 public class UserAction {
 

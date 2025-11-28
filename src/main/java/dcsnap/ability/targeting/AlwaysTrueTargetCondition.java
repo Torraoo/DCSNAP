@@ -1,6 +1,6 @@
 package dcsnap.ability.targeting;
 
-import dcsnap.Target;
+import dcsnap.model.Target;
 import dcsnap.model.Game;
 
 public class AlwaysTrueTargetCondition implements TargetCondition{

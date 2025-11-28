@@ -1,7 +1,7 @@
 package dcsnap.ability.effect;
 
-import dcsnap.Card;
-import dcsnap.Target;
+import dcsnap.model.Card;
+import dcsnap.model.Target;
 import dcsnap.ability.ChangeType;
 import dcsnap.model.Game;
 

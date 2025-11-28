@@ -1,7 +1,7 @@
 package dcsnap.ability.targeting;
 import dcsnap.model.*;
-import dcsnap.Card;
-import dcsnap.Target;
+import dcsnap.model.Card;
+import dcsnap.model.Target;
 
 import java.util.List;
 

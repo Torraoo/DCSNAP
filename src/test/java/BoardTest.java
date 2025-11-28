@@ -1,6 +1,5 @@
-import dcsnap.*;
-
 import dcsnap.model.Board;
+import dcsnap.model.Card;
 import dcsnap.model.Location;
 import dcsnap.model.Player;
 import org.junit.jupiter.api.BeforeEach;
