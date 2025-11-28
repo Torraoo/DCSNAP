@@ -22,6 +22,7 @@ public class GameRunner {
         switch (mode) {
             case PVP_LOCAL:
                 this.game = new Game();
+                game.setupGame();
                 break;
         }
 
