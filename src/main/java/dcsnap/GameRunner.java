@@ -9,7 +9,7 @@ import dcsnap.ui.StartScreen;
 public class GameRunner {
 
     private final GameVisualizer visualizer;
-    private final GameMode mode;    git
+    private final GameMode mode;
     private Game game;
 
     public GameRunner(GameVisualizer visualizer, GameMode mode) {
