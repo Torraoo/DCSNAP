@@ -64,4 +64,10 @@ public class Location {
         }
         return false;
     }
+
+    public int getPower(Player p) {
+        return cards.get(p).stream()
+                .mapToInt(Card::getPower)
+                .sum();
+    }
 }
