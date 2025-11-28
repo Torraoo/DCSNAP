@@ -1,13 +1,11 @@
 package dcsnap.ability;
 
-import dcsnap.model.Card;
-import dcsnap.model.Target;
-import dcsnap.ability.effect.Effect;
-import dcsnap.ability.targeting.TargetCondition;
-import dcsnap.ability.targeting.TargetSelector;
-import dcsnap.model.Game;
+import dcsnap.ability.effect.*;
+import dcsnap.ability.targeting.*;
+import dcsnap.model.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Ability {
@@ -50,5 +48,13 @@ public class Ability {
         }
     }
     }
+
+    public static final Ability NO_ABILITY =
+            new Ability(
+                    Collections.emptyList(),
+                    "No ability",
+                    new SelectSelf(),
+                    new AlwaysTrueTargetCondition()
+            );
 
 }

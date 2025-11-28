@@ -1,5 +1,6 @@
+package dcsnap.ability.targeting;
+
 import dcsnap.model.*;
-import dcsnap.ability.targeting.TargetSelector;
 
 import java.util.List;
 
