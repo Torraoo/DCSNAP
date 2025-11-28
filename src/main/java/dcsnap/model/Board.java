@@ -92,4 +92,14 @@ public class Board {
         return null;
     }
 
+    public Location getLocationOf(Card card) {
+        for (Location loc : getLocations()) {
+            if (loc.contains(card)) {
+                return loc;
+            }
+        }
+        return null;
+    }
+
+
 }
