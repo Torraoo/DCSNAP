@@ -1,6 +1,7 @@
 package dcsnap;
 import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
+import dcsnap.input.UserActionType;
 import dcsnap.model.*;
 import dcsnap.ui.GameVisualizer;
 import dcsnap.ui.StartScreen;
@@ -8,23 +9,20 @@ import dcsnap.ui.StartScreen;
 public class GameRunner {
 
     private final GameVisualizer visualizer;
+    private final GameMode mode;
     private Game game;
 
-    public GameRunner(GameVisualizer visualizer) {
+    public GameRunner(GameVisualizer visualizer, GameMode mode) {
         this.visualizer = visualizer;
+        this.mode = mode;
     }
 
     public void run() throws Exception {
 
-        GameMode mode = StartScreen.show();
-        if (mode == null) return;
-
         switch (mode) {
             case PVP_LOCAL:
                 this.game = new Game();
-                break;
-            case VS_BOT:
-                this.game = new Game();
+                game.setupGame();
                 break;
         }
 
@@ -43,6 +41,7 @@ public class GameRunner {
                 case NAVIGATION:
                     if (action.getNavigationType() == NavigationType.LOCATION) {
                         visualizer.moveLocation(action.getDelta(), game);
+
                     } else if (action.getNavigationType() == NavigationType.HAND) {
                         visualizer.moveHand(action.getDelta(), game);
                     }

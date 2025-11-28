@@ -5,25 +5,14 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import dcsnap.model.GameMode;
 
 import java.io.IOException;
 
 public class StartScreen {
 
-
-    public static GameMode show() {
-        DefaultTerminalFactory factory = new DefaultTerminalFactory();
-        Screen screen = null;
-
+    public static GameMode show(Screen screen) {
         try {
-            // vertical-ish terminal
-            factory.setInitialTerminalSize(new TerminalSize(90, 40));
-            screen = factory.createScreen();
-            screen.startScreen();
-            screen.setCursorPosition(null);
-
             boolean running = true;
             boolean inModeMenu = false;
             GameMode chosenMode = null;
@@ -33,38 +22,38 @@ public class StartScreen {
                 TextGraphics g = screen.newTextGraphics();
 
                 TerminalSize size = screen.getTerminalSize();
-                int centerX = size.getColumns() / 2;
-                int centerY = size.getRows() / 2;
+                int width  = size.getColumns();
+                int height = size.getRows();
+                int centerX = width / 2;
+                int centerY = height / 2;
 
-                if (!inModeMenu){
+                if (!inModeMenu) {
+                    int blockHeight = 3;
+                    int startRow = centerY - blockHeight / 2;
 
-                    // Title
                     String title = "DC SNAP";
-                    g.putString(centerX - title.length() / 2, centerY - 4, title);
+                    String play  = "[ PLAY ]";
+                    String hint  = "Press ENTER to play  |  ESC to exit";
 
-                    String play = "[ PLAY ]";
-                    g.putString(centerX - play.length() / 2, centerY, play);
-
-                    String hint = "Press ENTER to play  |  ESC to exit";
-                    g.putString(centerX - hint.length() / 2, centerY + 4, hint);
+                    g.putString(centerX - title.length() / 2, startRow,     title);
+                    g.putString(centerX - play.length()  / 2, startRow + 1, play);
+                    g.putString(centerX - hint.length()  / 2, startRow + 2, hint);
 
                 } else {
+                    int blockHeight = 4;
+                    int startRow = centerY - blockHeight / 2;
 
                     String title = "CHOOSE GAME MODE";
-                    g.putString(centerX - title.length() / 2, centerY - 4, title);
+                    String opt1  = "[1] 1 vs 1 (Local)";
+                    String hint  = "Press 1 to choose  |  ESC to exit";
 
-                    String opt1 = "[1] Play vs BOT";
-                    String opt2 = "[2] 1 vs 1 (Local)";
-                    g.putString(centerX - opt1.length() / 2, centerY - 1, opt1);
-                    g.putString(centerX - opt2.length() / 2, centerY + 1, opt2);
-
-                    String hint = "Press 1 or 2 to choose  |  ESC to exit";
-                    g.putString(centerX - hint.length() / 2, centerY + 5, hint);
+                    g.putString(centerX - title.length() / 2, startRow,     title);
+                    g.putString(centerX - opt1.length()  / 2, startRow + 1, opt1);
+                    g.putString(centerX - hint.length()  / 2, startRow + 3, hint);
                 }
 
                 screen.refresh();
 
-                // wait for key
                 KeyStroke key = screen.readInput();
                 if (key == null) continue;
 
@@ -79,12 +68,9 @@ public class StartScreen {
                 } else if (!inModeMenu && key.getKeyType() == KeyType.Enter) {
                     inModeMenu = true;
 
-                }else if (key.getKeyType() == KeyType.Character) {
+                } else if (key.getKeyType() == KeyType.Character) {
                     char c = key.getCharacter();
                     if (c == '1') {
-                        chosenMode = GameMode.VS_BOT;
-                        running = false;
-                    } else if (c == '2') {
                         chosenMode = GameMode.PVP_LOCAL;
                         running = false;
                     }
@@ -95,14 +81,6 @@ public class StartScreen {
 
         } catch (IOException e) {
             throw new RuntimeException(e);
-
-        } finally {
-
-            if (screen != null) {
-                try {
-                    screen.stopScreen();
-                } catch (IOException ignored) {}
-            }
         }
     }
 }
