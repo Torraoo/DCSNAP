@@ -31,10 +31,12 @@ public class GameRunner {
 
             visualizer.render(game);
 
-            UserAction action = visualizer.pollInput(game);
-
+            UserAction action = null;
             while (action == null) {
-                continue;
+                action = visualizer.pollInput(game);
+                if (action == null) {
+                    Thread.sleep(30);
+                }
             }
 
             switch (action.getType()) {
