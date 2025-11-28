@@ -9,7 +9,7 @@ import dcsnap.ui.StartScreen;
 public class GameRunner {
 
     private final GameVisualizer visualizer;
-    private final GameMode mode;
+    private final GameMode mode;    git
     private Game game;
 
     public GameRunner(GameVisualizer visualizer, GameMode mode) {
@@ -21,9 +21,6 @@ public class GameRunner {
 
         switch (mode) {
             case PVP_LOCAL:
-                this.game = new Game();
-                break;
-            case VS_BOT:
                 this.game = new Game();
                 break;
         }

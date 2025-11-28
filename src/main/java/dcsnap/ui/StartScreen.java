@@ -44,13 +44,11 @@ public class StartScreen {
                     int startRow = centerY - blockHeight / 2;
 
                     String title = "CHOOSE GAME MODE";
-                    String opt1  = "[1] Play vs BOT";
-                    String opt2  = "[2] 1 vs 1 (Local)";
-                    String hint  = "Press 1 or 2 to choose  |  ESC to exit";
+                    String opt1  = "[1] 1 vs 1 (Local)";
+                    String hint  = "Press 1 to choose  |  ESC to exit";
 
                     g.putString(centerX - title.length() / 2, startRow,     title);
                     g.putString(centerX - opt1.length()  / 2, startRow + 1, opt1);
-                    g.putString(centerX - opt2.length()  / 2, startRow + 2, opt2);
                     g.putString(centerX - hint.length()  / 2, startRow + 3, hint);
                 }
 
@@ -73,9 +71,6 @@ public class StartScreen {
                 } else if (key.getKeyType() == KeyType.Character) {
                     char c = key.getCharacter();
                     if (c == '1') {
-                        chosenMode = GameMode.VS_BOT;
-                        running = false;
-                    } else if (c == '2') {
                         chosenMode = GameMode.PVP_LOCAL;
                         running = false;
                     }
