@@ -64,8 +64,32 @@ public class Board {
         };
     }
 
-    public Player getWinner(){
+    public Player getWinner(Player pl1, Player pl2) {
+        int p1Wins = 0;
+        int p2Wins = 0;
+        int p1PowerTotal = 0;
+        int p2PowerTotal = 0;
 
+        for (Location l : getLocations()) {
+            Player lw = l.getWinner(pl1, pl2);
 
+            int p1Power = l.getPower(pl1);
+            int p2Power = l.getPower(pl2);
+
+            p1PowerTotal += p1Power;
+            p2PowerTotal += p2Power;
+
+            if (lw == pl1) p1Wins++;
+            else if (lw == pl2) p2Wins++;
+        }
+
+        if (p1Wins > p2Wins) return pl1;
+        if (p2Wins > p1Wins) return pl2;
+
+        if (p1PowerTotal > p2PowerTotal) return pl1;
+        if (p2PowerTotal > p1PowerTotal) return pl2;
+
+        return null;
     }
+
 }

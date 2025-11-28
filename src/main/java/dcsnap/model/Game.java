@@ -120,5 +120,8 @@ public class Game {
         return turnManager.getRoundNumber()> turnManager.getMaxround();
     }
 
+    public Player getWinner(){
+        return board.getWinner(player1,player2);
+    }
 
 }
