@@ -5,7 +5,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
 import dcsnap.model.*;
 
@@ -18,6 +17,11 @@ public class LanternaVisualizer implements GameVisualizer {
 
     private int selectedLocationIndex = 0;
     private int selectedHandIndex = 0;
+
+    // Constantes para o layout das cartas na mão
+    private static final int CARD_WIDTH = 18;
+    private static final int CARD_HEIGHT = 5;
+    private static final int CARD_SPACING = 3;
 
     public LanternaVisualizer(Screen screen) {
         this.screen = screen;
@@ -43,8 +47,8 @@ public class LanternaVisualizer implements GameVisualizer {
 
         int headerRow = 1;
         int helpRow   = rows - 1;
-        int handRow   = rows - 6;
-        int energyRow = handRow + 2;
+        int handRow   = rows - 8;          // um pouco mais acima para caber as cartas ASCII
+        int energyRow = handRow + 1;
 
         String header = "Round " + tm.getRoundNumber()
                 + "  |  Current player: " + current.getName();
@@ -151,8 +155,31 @@ public class LanternaVisualizer implements GameVisualizer {
 
     @Override
     public void close() {
-
+        // nada a fazer por agora
     }
+
+    // --- helpers genéricos ---
+
+    private String shorten(String s, int max) {
+        if (s.length() <= max) return s;
+        if (max <= 3) return s.substring(0, max);
+        return s.substring(0, max - 3) + "...";
+    }
+
+    private String padRight(String text, int width) {
+        if (text.length() >= width) return text;
+        return text + " ".repeat(width - text.length());
+    }
+
+    private String center(String text, int width) {
+        if (text.length() >= width) return text.substring(0, width);
+        int totalSpaces = width - text.length();
+        int left = totalSpaces / 2;
+        int right = totalSpaces - left;
+        return " ".repeat(left) + text + " ".repeat(right);
+    }
+
+    // --- desenho do board ---
 
     private void drawBoard(TextGraphics g, Game game,
                            int boardTop, int boardBottom,
@@ -225,39 +252,72 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
 
-
     private void drawHand(TextGraphics g, Player player, int row, int screenWidth) {
         List<Card> hand = player.getHand();
 
         String title = "HAND (" + player.getName() + ")";
         g.putString(Math.max(0, (screenWidth - title.length()) / 2), row, title);
 
-        int x = 2;
-        int cardWidth = 22;
+        if (hand.isEmpty()) {
+            String empty = "[no cards]";
+            g.putString(Math.max(0, (screenWidth - empty.length()) / 2), row + 2, empty);
+            return;
+        }
 
-        for (int i = 0; i < hand.size(); i++) {
-            Card c = hand.get(i);
-            boolean selected = (i == selectedHandIndex);
+        int n = hand.size();
 
-            String idxLabel = selected ? "[* " + i + " *]" : "[ " + i + " ]";
-            g.putString(x, row + 1, idxLabel);
+        int totalWidth = n * CARD_WIDTH + (n - 1) * CARD_SPACING;
+        if (totalWidth > screenWidth) {
+            totalWidth = screenWidth;
+        }
 
-            g.putString(x, row + 2, shorten(c.getName(), cardWidth));
+        int xStart = Math.max(0, (screenWidth - totalWidth) / 2);
+        int yStart = row + 1;
 
-            String stats = "P:" + c.getPower() + "  C:" + c.getCost();
-            g.putString(x, row + 3, stats);
+        for (int lineIdx = 0; lineIdx < CARD_HEIGHT; lineIdx++) {
+            for (int i = 0; i < n; i++) {
+                Card c = hand.get(i);
+                boolean selected = (i == selectedHandIndex);
 
-            x += cardWidth;
-            if (x + cardWidth > screenWidth) {
-                x = 2;
-                row += 5;
+                String line = renderCardLine(c, lineIdx, selected);
+                int x = xStart + i * (CARD_WIDTH + CARD_SPACING);
+
+                if (x < screenWidth) {
+                    if (line.length() > screenWidth - x) {
+                        line = line.substring(0, screenWidth - x);
+                    }
+                    g.putString(x, yStart + lineIdx, line);
+                }
             }
         }
     }
 
-    private String shorten(String s, int max) {
-        if (s.length() <= max) return s;
-        if (max <= 3) return s.substring(0, max);
-        return s.substring(0, max - 3) + "...";
+    private String renderCardLine(Card c, int lineIdx, boolean selected) {
+        String borderChar = selected ? "=" : "-";
+        String topBottom = "+" + borderChar.repeat(CARD_WIDTH - 2) + "+";
+
+        String name = shorten(c.getName(), CARD_WIDTH - 2);
+        String stats = "C:" + c.getCost() + " P:" + c.getPower();
+
+        String desc = "No ability";
+        if (c.getAbility() != null && c.getAbility().getDescription() != null) {
+            desc = c.getAbility().getDescription();
+        }
+        desc = shorten(desc, CARD_WIDTH - 2);
+
+        switch (lineIdx) {
+            case 0:
+                return topBottom;
+            case 1:
+                return "|" + center(name, CARD_WIDTH - 2) + "|";
+            case 2:
+                return "|" + padRight(stats, CARD_WIDTH - 2) + "|";
+            case 3:
+                return "|" + padRight(desc, CARD_WIDTH - 2) + "|";
+            case 4:
+                return topBottom;
+            default:
+                return " ".repeat(CARD_WIDTH);
+        }
     }
 }
