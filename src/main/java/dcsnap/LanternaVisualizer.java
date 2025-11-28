@@ -55,7 +55,7 @@ public class LanternaVisualizer implements GameVisualizer {
         String energy = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
         g.putString(Math.max(0, (width - energy.length()) / 2), handRow + 5, energy);
 
-        String help = "[←/→] select card   [↑/↓] select location   [ENTER] play   [E] end turn   [Q] quit";
+        String help = "[↑/↓] select card   [←/→] select location   [ENTER] play   [E] end turn   [Q] quit";
         g.putString(0, rows - 1, help.substring(0, Math.min(help.length(), width)));
 
         try {
@@ -147,6 +147,10 @@ public class LanternaVisualizer implements GameVisualizer {
         Board board = game.getBoard();
         List<Location> locations = board.getLocations();
 
+        Player current = game.getTurnManager().getCurrentPlayer();
+        Player p1 = game.getPlayer1();
+        Player p2 = game.getPlayer2();
+
         int colWidth = 26;
         int xStart = 4;
         int rowTop = startRow;
@@ -155,13 +159,23 @@ public class LanternaVisualizer implements GameVisualizer {
             Location loc = locations.get(i);
             int x = xStart + i * colWidth;
 
-            String marker = (i == selectedLocationIndex) ? "  ^  " : "     ";
-            g.putString(x + (colWidth - marker.length()) / 2, rowTop, marker);
+            String topMarker = " ";
+            String bottomMarker = " ";
+
+            if (i == selectedLocationIndex) {
+                if (current.equals(p2)) {
+                    topMarker = "^";
+                } else if (current.equals(p1)) {
+                    bottomMarker = "v";
+                }
+            }
+
+            g.putString(x + (colWidth - topMarker.length()) / 2, rowTop, topMarker);
 
             int row = rowTop + 1;
 
             g.putString(x, row++, "P2:");
-            for (Card c : loc.getCards(game.getPlayer2())) {
+            for (Card c : loc.getCards(p2)) {
                 String line = " - " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
                 g.putString(x, row++, shorten(line, colWidth));
             }
@@ -174,10 +188,12 @@ public class LanternaVisualizer implements GameVisualizer {
             row++;
 
             g.putString(x, row++, "P1:");
-            for (Card c : loc.getCards(game.getPlayer1())) {
+            for (Card c : loc.getCards(p1)) {
                 String line = " - " + c.getName() + " (P:" + c.getPower() + " C:" + c.getCost() + ")";
                 g.putString(x, row++, shorten(line, colWidth));
             }
+
+            g.putString(x + (colWidth - bottomMarker.length()) / 2, row, bottomMarker);
         }
     }
 
