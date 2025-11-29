@@ -24,7 +24,7 @@ public class SelectSelfTest {
     }
 
     @Test
-    void selectSourceCardInTargets(){
+    void selectSelfeCardInTargets(){
         List<Target> targets = selector.selectTargets(game, source);
 
         assertEquals(1, targets.size());
