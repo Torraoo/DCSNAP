@@ -1,15 +1,17 @@
 package dcsnap.ui;
 
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 import dcsnap.input.UserAction;
 import dcsnap.model.*;
-
 import java.io.IOException;
 import java.util.List;
+
 
 public class LanternaVisualizer implements GameVisualizer {
 
@@ -309,8 +311,14 @@ public class LanternaVisualizer implements GameVisualizer {
                 Card c = hand.get(i);
                 boolean selected = (i == selectedHandIndex);
 
-                String line = renderCardLine(c, lineIdx, selected);
                 int x = xStart + i * (CARD_WIDTH + CARD_SPACING);
+
+                if (lineIdx == 2) {
+                    drawColoredStatsLine(g, c, x, yStart + lineIdx);
+                    continue;
+                }
+
+                String line = renderCardLine(c, lineIdx, selected);
 
                 if (x < screenWidth) {
                     if (line.length() > screenWidth - x) {
@@ -321,6 +329,7 @@ public class LanternaVisualizer implements GameVisualizer {
             }
         }
     }
+
 
     private void drawInspectPopup(TextGraphics g, Card card) {
         TerminalSize size = screen.getTerminalSize();
@@ -375,6 +384,46 @@ public class LanternaVisualizer implements GameVisualizer {
 
         String hint = "[I] close";
         g.putString(x + 2, y + boxHeight - 2, hint);
+    }
+
+    private void drawColoredStatsLine(TextGraphics g, Card c, int x, int y) {
+        String leftBorder  = "|";
+        String rightBorder = "|";
+
+        String costStr  = "C:" + c.getCost();
+        String powerStr = "P:" + c.getPower();
+
+        String spacing = "   ";
+
+        TextColor costColor  = getCostColor(c);
+        TextColor powerColor = getPowerColor(c);
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(x, y, leftBorder);
+
+        int cursor = x + 1;
+
+        int maxInside = CARD_WIDTH - 2;
+        int used = costStr.length() + spacing.length() + powerStr.length();
+        int blanks = Math.max(0, maxInside - used);
+
+        g.setForegroundColor(costColor);
+        g.putString(cursor, y, costStr);
+        cursor += costStr.length();
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(cursor, y, spacing);
+        cursor += spacing.length();
+
+        g.setForegroundColor(powerColor);
+        g.putString(cursor, y, powerStr);
+        cursor += powerStr.length();
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(cursor, y, " ".repeat(blanks));
+        cursor += blanks;
+
+        g.putString(cursor, y, rightBorder);
     }
 
     private String renderCardLine(Card c, int lineIdx, boolean selected) {
@@ -486,6 +535,18 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.refresh();
         screen.readInput();
+    }
+
+    private TextColor getCostColor(Card c) {
+        if (c.getCost() > c.getBaseCost()) return TextColor.ANSI.RED;
+        if (c.getCost() < c.getBaseCost()) return TextColor.ANSI.GREEN;
+        return TextColor.ANSI.WHITE;
+    }
+
+    private TextColor getPowerColor(Card c) {
+        if (c.getPower() > c.getBasePower()) return TextColor.ANSI.GREEN;
+        if (c.getPower() < c.getBasePower()) return TextColor.ANSI.RED;
+        return TextColor.ANSI.WHITE;
     }
 
 
