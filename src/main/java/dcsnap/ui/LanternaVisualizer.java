@@ -5,13 +5,12 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
 import dcsnap.input.UserAction;
 import dcsnap.model.*;
+
 import java.io.IOException;
 import java.util.List;
-
 
 public class LanternaVisualizer implements GameVisualizer {
 
@@ -23,6 +22,10 @@ public class LanternaVisualizer implements GameVisualizer {
     private static final int CARD_WIDTH = 18;
     private static final int CARD_HEIGHT = 5;
     private static final int CARD_SPACING = 3;
+
+    private static final int BOARD_CARD_WIDTH = 14;
+    private static final int BOARD_CARD_HEIGHT = 4;
+    private static final int BOARD_CARD_SPACING = 2;
 
     private boolean inspecting = false;
     private Card inspectedCard = null;
@@ -64,7 +67,8 @@ public class LanternaVisualizer implements GameVisualizer {
         int margin = 2;
         int availableWidth = width - 2 * margin;
         int colWidth = availableWidth / 3;
-        if (colWidth < 14) colWidth = 14;
+        int minColWidth = 2 * BOARD_CARD_WIDTH + BOARD_CARD_SPACING;
+        if (colWidth < minColWidth) colWidth = minColWidth;
         int xStart = margin + (availableWidth - colWidth * 3) / 2;
         if (xStart < 0) xStart = 0;
 
@@ -106,7 +110,6 @@ public class LanternaVisualizer implements GameVisualizer {
                     List<Card> hand = current.getHand();
 
                     if (hand.isEmpty()) {
-
                         inspecting = false;
                         inspectedCard = null;
                     } else {
@@ -191,7 +194,6 @@ public class LanternaVisualizer implements GameVisualizer {
     @Override
     public void close() {}
 
-
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
         if (max <= 3) return s.substring(0, max);
@@ -211,11 +213,7 @@ public class LanternaVisualizer implements GameVisualizer {
         return " ".repeat(left) + text + " ".repeat(right);
     }
 
-    // --- desenho do board ---
-
-    private void drawBoard(TextGraphics g, Game game,
-                           int boardTop, int boardBottom,
-                           int colWidth, int xStart) {
+    private void drawBoard(TextGraphics g, Game game, int boardTop, int boardBottom, int colWidth, int xStart) {
 
         Board board = game.getBoard();
         List<Location> locations = board.getLocations();
@@ -233,14 +231,9 @@ public class LanternaVisualizer implements GameVisualizer {
         int topMarkerRow    = p2PowerRow - 1;
         int bottomMarkerRow = p1PowerRow + 1;
 
-        int p2CardsStartRow = boardTop;
-        int p2CardsEndRow   = topMarkerRow - 1;
-        int p1CardsStartRow = bottomMarkerRow + 1;
-        int p1CardsEndRow   = boardBottom;
-
         for (int i = 0; i < 3; i++) {
             Location loc = locations.get(i);
-            int x = xStart + i * colWidth;
+            int colX = xStart + i * colWidth;
 
             String topMarker = " ";
             String bottomMarker = " ";
@@ -250,39 +243,119 @@ public class LanternaVisualizer implements GameVisualizer {
                 if (current.equals(p1)) bottomMarker = "v";
             }
 
-            int row = p2CardsStartRow;
+            int p2NearRow = topMarkerRow - BOARD_CARD_HEIGHT - 1;
+            int p1NearRow = bottomMarkerRow + 1;
+
             List<Card> p2Cards = loc.getCards(p2);
-            for (int cIdx = 0; cIdx < p2Cards.size() && row <= p2CardsEndRow; cIdx++) {
-                Card c = p2Cards.get(cIdx);
-                String line = shorten(c.getName() + " (P:" + c.getPower() + ")", colWidth);
-                g.putString(x, row++, line);
-            }
+            drawBoardCardsInGrid(g, p2Cards, colX, p2NearRow, colWidth, true);
 
-            g.putString(x + (colWidth - topMarker.length()) / 2, topMarkerRow, topMarker);
+            g.putString(colX + (colWidth - topMarker.length()) / 2, topMarkerRow, topMarker);
 
-            int p2Power = loc.getPower(p2);
-            String p2PowerStr = String.valueOf(p2Power);
-            g.putString(x + (colWidth - p2PowerStr.length()) / 2, p2PowerRow, p2PowerStr);
+            String p2PowerStr = String.valueOf(loc.getPower(p2));
+            g.putString(colX + (colWidth - p2PowerStr.length()) / 2, p2PowerRow, p2PowerStr);
 
             String name = "[" + loc.getName().toUpperCase() + "]";
-            g.putString(x + (colWidth - name.length()) / 2, locNameRow, name);
+            g.putString(colX + (colWidth - name.length()) / 2, locNameRow, name);
 
-            int p1Power = loc.getPower(p1);
-            String p1PowerStr = String.valueOf(p1Power);
-            g.putString(x + (colWidth - p1PowerStr.length()) / 2, p1PowerRow, p1PowerStr);
+            String p1PowerStr = String.valueOf(loc.getPower(p1));
+            g.putString(colX + (colWidth - p1PowerStr.length()) / 2, p1PowerRow, p1PowerStr);
 
-            g.putString(x + (colWidth - bottomMarker.length()) / 2, bottomMarkerRow, bottomMarker);
+            g.putString(colX + (colWidth - bottomMarker.length()) / 2, bottomMarkerRow, bottomMarker);
 
-            row = p1CardsStartRow;
             List<Card> p1Cards = loc.getCards(p1);
-            for (int cIdx = 0; cIdx < p1Cards.size() && row <= p1CardsEndRow; cIdx++) {
-                Card c = p1Cards.get(cIdx);
-                String line = shorten(c.getName() + " (P:" + c.getPower() + ")", colWidth);
-                g.putString(x, row++, line);
-            }
+            drawBoardCardsInGrid(g, p1Cards, colX, p1NearRow, colWidth, false);
         }
     }
 
+
+    private void drawBoardCardsInGrid(TextGraphics g, List<Card> cards, int colX, int nearRow, int colWidth, boolean upside) {
+
+        if (cards.isEmpty()) return;
+
+        int farRow = upside ? nearRow - BOARD_CARD_HEIGHT - 1
+                : nearRow + BOARD_CARD_HEIGHT + 1;
+
+        int neededWidth = 2 * BOARD_CARD_WIDTH + BOARD_CARD_SPACING;
+        int offset = 0;
+        if (colWidth > neededWidth) {
+            offset = (colWidth - neededWidth) / 2;
+        }
+
+        int leftX  = colX + offset;
+        int rightX = leftX + BOARD_CARD_WIDTH + BOARD_CARD_SPACING;
+
+        Card c0 = getFromEnd(cards, 0);
+        Card c1 = getFromEnd(cards, 1);
+        Card c2 = getFromEnd(cards, 2);
+        Card c3 = getFromEnd(cards, 3);
+
+        if (c0 != null) drawBoardCard(g, c0, leftX,  nearRow);
+        if (c1 != null) drawBoardCard(g, c1, rightX, nearRow);
+        if (c2 != null) drawBoardCard(g, c2, leftX,  farRow);
+        if (c3 != null) drawBoardCard(g, c3, rightX, farRow);
+    }
+
+    private Card getFromEnd(List<Card> cards, int idxFromEnd) {
+        int i = cards.size() - 1 - idxFromEnd;
+        if (i < 0) return null;
+        return cards.get(i);
+    }
+
+    private void drawBoardCard(TextGraphics g, Card c, int x, int y) {
+        String top = "+" + "-".repeat(BOARD_CARD_WIDTH - 2) + "+";
+        String bottom = top;
+
+        String name = shorten(c.getName(), BOARD_CARD_WIDTH - 2);
+        String lineName = "|" + center(name, BOARD_CARD_WIDTH - 2) + "|";
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(x, y, top);
+        g.putString(x, y + 1, lineName);
+
+        drawColoredStatsLineSmall(g, c, x, y + 2);
+
+        g.putString(x, y + 3, bottom);
+    }
+
+    private void drawColoredStatsLineSmall(TextGraphics g, Card c, int x, int y) {
+        String left = "|";
+        String right = "|";
+
+        String cost = "C:" + c.getCost();
+        String pow  = "P:" + c.getPower();
+
+        TextColor costColor = getCostColor(c);
+        TextColor powColor  = getPowerColor(c);
+
+        int insideWidth = BOARD_CARD_WIDTH - 2;
+        String spacing = " ";
+        int blanks = insideWidth - (cost.length() + spacing.length() + pow.length());
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(x, y, left);
+
+        int cursor = x + 1;
+
+        g.setForegroundColor(costColor);
+        g.putString(cursor, y, cost);
+        cursor += cost.length();
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(cursor, y, spacing);
+        cursor += spacing.length();
+
+        g.setForegroundColor(powColor);
+        g.putString(cursor, y, pow);
+        cursor += pow.length();
+
+        if (blanks > 0) {
+            g.setForegroundColor(TextColor.ANSI.WHITE);
+            g.putString(cursor, y, " ".repeat(blanks));
+            cursor += blanks;
+        }
+
+        g.putString(cursor, y, right);
+    }
 
     private void drawHand(TextGraphics g, Player player, int row, int screenWidth) {
         List<Card> hand = player.getHand();
@@ -329,7 +402,6 @@ public class LanternaVisualizer implements GameVisualizer {
             }
         }
     }
-
 
     private void drawInspectPopup(TextGraphics g, Card card) {
         TerminalSize size = screen.getTerminalSize();
@@ -465,7 +537,6 @@ public class LanternaVisualizer implements GameVisualizer {
         Player winner = game.getWinner();
         String title;
 
-
         if (winner == null) {
             title = "DRAW!";
         } else {
@@ -495,8 +566,7 @@ public class LanternaVisualizer implements GameVisualizer {
         TurnManager tm = game.getTurnManager();
         Player current = tm.getCurrentPlayer();
 
-
-        String msg = "TURN " + current.getName().toUpperCase(); // ex: TURN PLAYER1
+        String msg = "TURN " + current.getName().toUpperCase();
         String prompt = "Press any key to show the board";
 
         int centerX = size.getColumns() / 2;
@@ -548,7 +618,4 @@ public class LanternaVisualizer implements GameVisualizer {
         if (c.getPower() < c.getBasePower()) return TextColor.ANSI.RED;
         return TextColor.ANSI.WHITE;
     }
-
-
 }
-
