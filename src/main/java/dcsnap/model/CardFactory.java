@@ -95,7 +95,6 @@ public class CardFactory {
     public static Card createFlash() {
         Effect destroy = new DestroyEffect();
 
-        // Condition: destroy cards with 10 or more power
         TargetCondition highPower =
                 new ComparePowerTargetCondition(ComparisonType.MORE, 9);
 
@@ -112,6 +111,59 @@ public class CardFactory {
                 List.of(ability)
         );
     }
+
+
+    public static Card createGreenArrow() {
+        Effect reduceCost = new ChangeCostEffect(ChangeType.ADD, -1);
+
+        Ability ability = new Ability(
+                reduceCost,
+                new MyHandTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Green Arrow",
+                "Reduce the cost of all cards in your hand by 1.",
+                3, 4,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createRobin() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Robin (Dick Grayson)",
+                "Gives +1 Power to all other allied cards here.",
+                2, 1,
+                List.of(ability)
+        );
+    }
+
+    public static Card createStarfire(){
+        Effect effect = new DestroyEffect();
+
+        Ability ability = new Ability(
+                effect,
+                new SelectSelf(),
+                new RandomizeTargetCondition(25)
+        );
+        return new Card(
+                "StarFire",
+                "Has a 25% Chance of destroying itself",
+                6, 1,
+                List.of(ability)
+        );
+    }
+
 
 
 
