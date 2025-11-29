@@ -357,8 +357,9 @@ public class LanternaVisualizer implements GameVisualizer {
         TextGraphics g = screen.newTextGraphics();
         TerminalSize size = screen.getTerminalSize();
 
+        TurnManager tm = game.getTurnManager();
+        Player current = tm.getCurrentPlayer();
 
-        Player current = game.getTurnManager().getCurrentPlayer();
 
         String msg = "TURN " + current.getName().toUpperCase(); // ex: TURN PLAYER1
         String prompt = "Press any key to show the board";

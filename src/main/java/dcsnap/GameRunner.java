@@ -37,6 +37,12 @@ public class GameRunner {
             if (game.isRevealing()) {
                 game.nextReveal();
                 visualizer.render(game);
+
+                if (!game.isRevealing() && !game.isFinished()) {
+                    visualizer.resetSelectionForCurrentPlayer(game);
+                    visualizer.showTurnScreen(game);
+                }
+
                 try { Thread.sleep(350); } catch (InterruptedException ignored) {}
                 continue;
             }
@@ -60,11 +66,19 @@ public class GameRunner {
                     break;
 
                 case END_TURN:
+                    boolean wasRevealing = game.isRevealing();
+
                     game.finishPlaying();
-                    if (!game.isFinished()) {
-                        visualizer.resetSelectionForCurrentPlayer(game);
-                        visualizer.showTurnScreen(game);
+
+                    if (game.isFinished()) {
+                        break;
                     }
+
+                    if (!wasRevealing && !game.isRevealing()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showTurnScreen(game);   // "TURN PLAYER 2"
+                    }
+
                     break;
 
                 case QUIT:
