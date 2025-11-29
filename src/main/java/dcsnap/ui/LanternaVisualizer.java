@@ -299,8 +299,8 @@ public class LanternaVisualizer implements GameVisualizer {
         String stats = "C:" + c.getCost() + " P:" + c.getPower();
 
         String desc = "No ability";
-        if (c.getAbility() != null && c.getAbility().getDescription() != null) {
-            desc = c.getAbility().getDescription();
+        if (!c.getAbilities().isEmpty() && c.getDescription() != null) {
+            desc = c.getDescription();
         }
         desc = shorten(desc, CARD_WIDTH - 2);
 
