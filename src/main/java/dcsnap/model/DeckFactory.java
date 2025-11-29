@@ -16,12 +16,10 @@ public final class DeckFactory {
         List<Card> deck = new ArrayList<>();
 
         deck.add(CardFactory.createJoker());
-
         deck.add(CardFactory.createSuperman());
         deck.add(CardFactory.createWonderWoman());
-
-        deck.add(new Card("Brute 3/5","No ability",   3, 1, Ability.NO_ABILITY));
-        deck.add(new Card("Brute 3/5", "No ability",  3, 1, Ability.NO_ABILITY));
+        deck.add(CardFactory.createBatman());
+        deck.add(CardFactory.createFlash());
 
         deck.add(new Card("Runner 1/3","No ability",  1, 2, Ability.NO_ABILITY));
         deck.add(new Card("Runner 1/3","No ability",  1, 2, Ability.NO_ABILITY));

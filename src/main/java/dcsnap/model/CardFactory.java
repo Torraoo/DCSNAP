@@ -20,7 +20,7 @@ public class CardFactory {
         Ability ability = new Ability(effect1, new MySideLocationTargetSelector(), new NotItselfTargetCondition());
         Ability ability1 = new Ability(effect2, new SelectSelf(),new AlwaysTrueTargetCondition());
         List<Ability> abilities = List.of(ability1,ability);
-        return new Card("Joker", "Destroy all cards here and double its power" ,4, 3, abilities);
+        return new Card("Joker", "Destroy all cards here and double its power" ,5, 3, abilities);
     }
 
 
@@ -77,7 +77,7 @@ public class CardFactory {
                 new NotItselfTargetCondition()
         );
         Ability ability2 = new Ability(
-                effect1,
+                effect2,
                 new SelectSelf(),
                 new AlwaysTrueTargetCondition()
         );
