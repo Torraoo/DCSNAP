@@ -28,8 +28,8 @@ public class UserAction {
         return new UserAction(UserActionType.END_TURN, null, 0, -1, -1);
     }
 
-    public static UserAction quit() {
-        return new UserAction(UserActionType.QUIT, null, 0, -1, -1);
+    public static UserAction surrender() {
+        return new UserAction(UserActionType.SURRENDER, null, 0, -1, -1);
     }
 
     public static UserAction navigateLocation(int delta) {

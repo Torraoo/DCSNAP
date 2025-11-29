@@ -1,50 +1,168 @@
 package dcsnap.model;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.List;
 
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
+import dcsnap.ability.ComparisonType;
 import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.*;
 
 public class CardFactory {
 
-    public static Card createSuperman() {
-        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
-        TargetSelector selector = new AllCardsTargetSelector();
-        TargetCondition condition = new AlwaysTrueTargetCondition();
-        Ability ability = new Ability(effect, "Increase power of all cards by 2", selector, condition);
-        return new Card("Superman", 1, 0, ability);
-    }
 
-    public static Card createHulk() {
-        Effect effect = new ChangePowerEffect(ChangeType.ADD, 6);
-        Ability ability = new Ability(effect, "Gains +6 power", new SelectSelf(), new AlwaysTrueTargetCondition());
-        return new Card("Hulk", 6, 12, ability);
-    }
-
-    public static Card createFlash() {
-        Effect effect = new ChangeCostEffect(ChangeType.ADD, -1);
-        Ability ability = new Ability(effect, "Reduce cost of your cards by 1", new MySideTargetSelector(), new AlwaysTrueTargetCondition());
-        return new Card("Flash", 2, 3, ability);
-    }
-
-    public static Card createBatman() {
-        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
-        Ability ability = new Ability(effect, "Give +2 power to allies here", new MySideLocationTargetSelector(), new AlwaysTrueTargetCondition());
-        return new Card("Batman", 3, 4, ability);
-    }
 
     public static Card createJoker() {
         Effect effect1 = new DestroyEffect();
-        Effect effect2 = new ChangePowerEffect(ChangeType.ADD,2);
-        Ability ability = new Ability(List.of(effect1,effect2), "Destroy a random enemy card", new MySideLocationTargetSelector(), new AlwaysTrueTargetCondition());
-        return new Card("Joker", 4, 3, ability);
+        Effect effect2 = new ChangePowerEffect(ChangeType.MULTIPLY,2);
+        Ability ability = new Ability(effect1, new MySideLocationTargetSelector(), new NotItselfTargetCondition());
+        Ability ability1 = new Ability(effect2, new SelectSelf(),new AlwaysTrueTargetCondition());
+        List<Ability> abilities = List.of(ability1,ability);
+        return new Card("Joker", "Destroy all cards here and double its power" ,5, 3, abilities);
     }
 
-    public static Card createWonderWoman() {
-        Ability ability = new Ability(new ChangePowerEffect(ChangeType.MULTIPLY,2), "Double ally power here", new MySideLocationTargetSelector(), new AlwaysTrueTargetCondition());
-        return new Card("Wonder Woman", 5, 5, ability);
+
+    public static Card createBatman() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Batman",
+                "Gives +2 Power to all other allied cards here.",
+                4, 3,
+                List.of(ability)
+        );
     }
+
+
+    public static Card createSuperman() {
+        Effect effect2 = new BounceEffect();
+        Effect effect1 = new ChangeCostEffect(ChangeType.ADD,-1);
+        Ability ability2 = new Ability(
+                effect2,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        Ability ability1 = new Ability(
+                effect1,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+         List<Ability> abilities = List.of(ability1,ability2);
+
+        return new Card(
+                "Superman",
+                "Return all Cards here to your hand with minus one cost",
+                3, 5,abilities
+
+        );
+    }
+
+
+    public static Card createWonderWoman() {
+        Effect effect1 = new ChangePowerEffect(ChangeType.ADD, 3);
+        Effect effect2 = new ChangePowerEffect(ChangeType.ADD,-5);
+        Ability ability1 = new Ability(
+                effect1,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+        Ability ability2 = new Ability(
+                effect2,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+        List<Ability> abilities = List.of(ability1,ability2);
+        return new Card(
+                "Wonder Woman",
+                "Other allied cards here gain +3 Power, -5 power",
+                5, 5,abilities
+
+        );
+    }
+
+
+
+    public static Card createFlash() {
+        Effect destroy = new DestroyEffect();
+
+        TargetCondition highPower =
+                new ComparePowerTargetCondition(ComparisonType.MORE, 9);
+
+        Ability ability = new Ability(
+                destroy,
+                new OpponentSideTargetSelector(),
+                highPower
+        );
+
+        return new Card(
+                "The Flash",
+                "Destroy all cards with 10 or more Power here.",
+                4, 2,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createGreenArrow() {
+        Effect reduceCost = new ChangeCostEffect(ChangeType.ADD, -1);
+
+        Ability ability = new Ability(
+                reduceCost,
+                new MyHandTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Green Arrow",
+                "Reduce the cost of all cards in your hand by 1.",
+                3, 4,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createRobin() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Robin (Dick Grayson)",
+                "Gives +1 Power to all other allied cards here.",
+                2, 1,
+                List.of(ability)
+        );
+    }
+
+    public static Card createStarfire(){
+        Effect effect = new DestroyEffect();
+
+        Ability ability = new Ability(
+                effect,
+                new SelectSelf(),
+                new RandomizeTargetCondition(25)
+        );
+        return new Card(
+                "StarFire",
+                "Has a 25% Chance of destroying itself",
+                6, 1,
+                List.of(ability)
+        );
+    }
+
 
 }

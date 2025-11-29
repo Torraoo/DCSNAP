@@ -18,6 +18,7 @@ public class StartScreen {
             GameMode chosenMode = null;
 
             while (running) {
+                screen.doResizeIfNecessary();
                 screen.clear();
                 TextGraphics g = screen.newTextGraphics();
 
