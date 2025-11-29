@@ -333,15 +333,13 @@ public class LanternaVisualizer implements GameVisualizer {
 
         if (winner == null) {
             title = "DRAW!";
-        } else if (winner == game.getPlayer1()) {
-            title = "PLAYER 1 WIN!";
         } else {
-            title = "PLAYER 2 WIN!";
+            title = game.getWinner().getName();
+            title += " WIN!";
         }
 
         int centerX = size.getColumns() / 2;
         int centerY = size.getRows() / 2;
-
         int titleX = centerX - title.length() / 2;
 
         g.putString(titleX, centerY - 1, title);
@@ -376,7 +374,7 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.refresh();
 
-        // Espera que o jogador carregue numa tecla
+
         screen.readInput();
     }
 

@@ -29,6 +29,8 @@ public class GameRunner {
         visualizer.init();
         visualizer.resetSelectionForCurrentPlayer(game);
 
+        visualizer.showTurnScreen(game);
+
         boolean running = true;
 
         while (running && !game.isFinished()) {
@@ -64,7 +66,10 @@ public class GameRunner {
 
                 case END_TURN:
                     game.finishPlaying();
-                    visualizer.resetSelectionForCurrentPlayer(game);
+                    if (!game.isFinished()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showTurnScreen(game);
+                    }
                     break;
 
                 case QUIT:
