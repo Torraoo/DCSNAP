@@ -96,6 +96,6 @@ public class OpponentSideLocationSelectorTest {
         assertTrue(targets.isEmpty());
         verify(mockLocation, never()).getCards(any());
     }
-    // Testa quando a carta NÃO TEM DONO
+    // Testa quando a carta NÃO TEM DONO (deve retornar a lista targets vazia)
 
 }
