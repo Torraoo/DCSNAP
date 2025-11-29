@@ -66,10 +66,17 @@ public class Location implements Target{
     }
 
     public int getPower(Player p) {
-        return cards.get(p).stream()
-                .mapToInt(Card::getPower)
-                .sum();
+        int total = 0;
+
+        for (Card c : cards.get(p)) {
+            if (c.isRevealed()) {
+                total += c.getPower();
+            }
+        }
+
+        return total;
     }
+
 
     public Player getWinner(Player p1,Player p2){
          if (getPower(p1) == getPower(p2)) return null;
