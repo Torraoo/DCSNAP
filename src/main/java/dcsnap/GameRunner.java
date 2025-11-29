@@ -4,6 +4,7 @@ import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
 import dcsnap.model.Game;
 import dcsnap.model.GameMode;
+import dcsnap.model.Player;
 import dcsnap.ui.GameVisualizer;
 
 public class GameRunner {
@@ -29,6 +30,7 @@ public class GameRunner {
         visualizer.init();
         visualizer.resetSelectionForCurrentPlayer(game);
         visualizer.showTurnScreen(game); // "TURN PLAYER 1"
+        Player quitWinner = null;
 
         boolean running = true;
 
@@ -37,6 +39,12 @@ public class GameRunner {
             if (game.isRevealing()) {
                 game.nextReveal();
                 visualizer.render(game);
+
+                if (!game.isRevealing() && !game.isFinished()) {
+                    visualizer.resetSelectionForCurrentPlayer(game);
+                    visualizer.showTurnScreen(game);
+                }
+
                 try { Thread.sleep(350); } catch (InterruptedException ignored) {}
                 continue;
             }
@@ -60,20 +68,39 @@ public class GameRunner {
                     break;
 
                 case END_TURN:
+                    boolean wasRevealing = game.isRevealing();
+
                     game.finishPlaying();
-                    if (!game.isFinished()) {
-                        visualizer.resetSelectionForCurrentPlayer(game);
-                        visualizer.showTurnScreen(game);
+
+                    if (game.isFinished()) {
+                        break;
                     }
+
+                    if (!wasRevealing && !game.isRevealing()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showTurnScreen(game);   // "TURN PLAYER 2"
+                    }
+
                     break;
 
-                case QUIT:
+                case SURRENDER:
+
+                    Player quitter = game.getTurnManager().getCurrentPlayer();
+
+                    if (quitter == game.getPlayer1()) {
+                        quitWinner = game.getPlayer2();
+                    } else {
+                        quitWinner = game.getPlayer1();
+                    }
                     running = false;
                     break;
             }
         }
 
-        if (game.isFinished()) {
+        if (quitWinner != null) {
+            visualizer.showSurrenderWin(quitWinner);
+
+        } else if (game.isFinished()) {
             visualizer.showGameOver(game);
         }
 

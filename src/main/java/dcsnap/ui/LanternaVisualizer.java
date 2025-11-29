@@ -22,6 +22,9 @@ public class LanternaVisualizer implements GameVisualizer {
     private static final int CARD_HEIGHT = 5;
     private static final int CARD_SPACING = 3;
 
+    private boolean inspecting = false;
+    private Card inspectedCard = null;
+
     public LanternaVisualizer(Screen screen) {
         this.screen = screen;
     }
@@ -46,8 +49,8 @@ public class LanternaVisualizer implements GameVisualizer {
 
         int headerRow = 1;
         int helpRow   = rows - 1;
-        int handRow   = rows - 8;
-        int energyRow = handRow + 1;
+        int handRow   = rows - 10;
+        int energyRow = handRow + CARD_HEIGHT + 2;
 
         String header = "Round " + tm.getRoundNumber()
                 + "  |  Current player: " + current.getName();
@@ -69,11 +72,16 @@ public class LanternaVisualizer implements GameVisualizer {
         String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
         g.putString(Math.max(0, (width - elixir.length()) / 2), energyRow, elixir);
 
-        String help = "[←/→] location   [↑/↓] card   [ENTER] play   [E] end turn   [Q] quit";
+        String help = "[←/→] Location   [↑/↓] Card   [ENTER] Play   [I] Inspect   [E] End Turn   [S] Surrender";
         g.putString(0, helpRow, help.substring(0, Math.min(help.length(), width)));
+
+        if (inspecting && inspectedCard != null) {
+            drawInspectPopup(g, inspectedCard);
+        }
 
         try {
             screen.refresh();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -86,11 +94,37 @@ public class LanternaVisualizer implements GameVisualizer {
             if (key == null) return null;
 
             if (key.getKeyType() == KeyType.EOF)
-                return UserAction.quit();
+                return UserAction.surrender();
 
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
-                if (c == 'q' || c == 'Q') return UserAction.quit();
+
+                if (c == 'i' || c == 'I') {
+                    Player current = game.getTurnManager().getCurrentPlayer();
+                    List<Card> hand = current.getHand();
+
+                    if (hand.isEmpty()) {
+
+                        inspecting = false;
+                        inspectedCard = null;
+                    } else {
+                        if (selectedHandIndex >= hand.size()) {
+                            selectedHandIndex = hand.size() - 1;
+                        }
+                        Card selected = hand.get(selectedHandIndex);
+
+                        if (inspecting && inspectedCard == selected) {
+                            inspecting = false;
+                            inspectedCard = null;
+                        } else {
+                            inspecting = true;
+                            inspectedCard = selected;
+                        }
+                    }
+
+                    return null;
+                }
+                if (c == 's' || c == 'S') return UserAction.surrender();
                 if (c == 'e' || c == 'E') return UserAction.endTurn();
             }
 
@@ -153,11 +187,8 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void close() {
-        // nada a fazer por agora
-    }
+    public void close() {}
 
-    // --- helpers genéricos ---
 
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
@@ -291,6 +322,61 @@ public class LanternaVisualizer implements GameVisualizer {
         }
     }
 
+    private void drawInspectPopup(TextGraphics g, Card card) {
+        TerminalSize size = screen.getTerminalSize();
+
+        int boxWidth = 40;
+        int boxHeight = 9;
+
+        int x = (size.getColumns() - boxWidth) / 2;
+        int y = (size.getRows() - boxHeight) / 2;
+
+        for (int row = 0; row < boxHeight; row++) {
+            for (int col = 0; col < boxWidth; col++) {
+                g.putString(x + col, y + row, " ");
+            }
+        }
+
+        for (int col = 0; col < boxWidth; col++) {
+            g.putString(x + col, y, "-");
+            g.putString(x + col, y + boxHeight - 1, "-");
+        }
+        for (int row = 0; row < boxHeight; row++) {
+            g.putString(x, y + row, "|");
+            g.putString(x + boxWidth - 1, y + row, "|");
+        }
+
+        String name = card.getName();
+        if (name.length() > boxWidth - 4) {
+            name = name.substring(0, boxWidth - 4);
+        }
+        g.putString(x + 2, y + 1, name);
+
+        String stats = "Cost: " + card.getCost() + "   Power: " + card.getPower();
+        if (stats.length() > boxWidth - 4) {
+            stats = stats.substring(0, boxWidth - 4);
+        }
+        g.putString(x + 2, y + 3, stats);
+
+        String desc = card.getDescription();
+        if (desc == null || desc.isEmpty()) {
+            desc = "No ability";
+        }
+
+        int maxLineLen = boxWidth - 4;
+        if (desc.length() <= maxLineLen) {
+            g.putString(x + 2, y + 5, desc);
+        } else {
+            String line1 = desc.substring(0, maxLineLen);
+            String line2 = desc.substring(maxLineLen, Math.min(desc.length(), 2 * maxLineLen));
+            g.putString(x + 2, y + 5, line1);
+            g.putString(x + 2, y + 6, line2);
+        }
+
+        String hint = "[I] close";
+        g.putString(x + 2, y + boxHeight - 2, hint);
+    }
+
     private String renderCardLine(Card c, int lineIdx, boolean selected) {
         String borderChar = selected ? "=" : "-";
         String topBottom = "+" + borderChar.repeat(CARD_WIDTH - 2) + "+";
@@ -357,8 +443,9 @@ public class LanternaVisualizer implements GameVisualizer {
         TextGraphics g = screen.newTextGraphics();
         TerminalSize size = screen.getTerminalSize();
 
+        TurnManager tm = game.getTurnManager();
+        Player current = tm.getCurrentPlayer();
 
-        Player current = game.getTurnManager().getCurrentPlayer();
 
         String msg = "TURN " + current.getName().toUpperCase(); // ex: TURN PLAYER1
         String prompt = "Press any key to show the board";
@@ -373,8 +460,31 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(promptX, centerY + 1, prompt);
 
         screen.refresh();
+        screen.readInput();
+    }
 
+    @Override
+    public void showSurrenderWin(Player winner) throws Exception {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
 
+        String title    = winner.getName() + " WIN!";
+        String subtitle = "Opponent surrenders the game.";
+        String prompt   = "Press a key to return to menu";
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+
+        int titleX    = centerX - title.length()    / 2;
+        int subtitleX = centerX - subtitle.length() / 2;
+        int promptX   = centerX - prompt.length()   / 2;
+
+        g.putString(titleX,    centerY - 1, title);
+        g.putString(subtitleX, centerY + 1, subtitle);
+        g.putString(promptX,   centerY + 3, prompt);
+
+        screen.refresh();
         screen.readInput();
     }
 

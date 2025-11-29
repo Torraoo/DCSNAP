@@ -14,4 +14,5 @@ public interface GameVisualizer {
 
     void showGameOver(Game game) throws Exception;
     void showTurnScreen(Game game) throws Exception;
+    void showSurrenderWin(Player winner) throws Exception;
 }
