@@ -46,8 +46,8 @@ public class LanternaVisualizer implements GameVisualizer {
 
         int headerRow = 1;
         int helpRow   = rows - 1;
-        int handRow   = rows - 8;
-        int energyRow = handRow + 1;
+        int handRow   = rows - 10;
+        int energyRow = handRow + CARD_HEIGHT + 2;
 
         String header = "Round " + tm.getRoundNumber()
                 + "  |  Current player: " + current.getName();
@@ -153,11 +153,8 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void close() {
-        // nada a fazer por agora
-    }
+    public void close() {}
 
-    // --- helpers genéricos ---
 
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
@@ -399,7 +396,7 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(promptX,   centerY + 3, prompt);
 
         screen.refresh();
-        screen.readInput(); // espera tecla e depois volta ao Application → menu
+        screen.readInput();
     }
 
 
