@@ -22,6 +22,9 @@ public class LanternaVisualizer implements GameVisualizer {
     private static final int CARD_HEIGHT = 5;
     private static final int CARD_SPACING = 3;
 
+    private boolean inspecting = false;
+    private Card inspectedCard = null;
+
     public LanternaVisualizer(Screen screen) {
         this.screen = screen;
     }
@@ -69,11 +72,16 @@ public class LanternaVisualizer implements GameVisualizer {
         String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
         g.putString(Math.max(0, (width - elixir.length()) / 2), energyRow, elixir);
 
-        String help = "[←/→] location   [↑/↓] card   [ENTER] play   [E] end turn   [S] Surrender";
+        String help = "[←/→] Location   [↑/↓] Card   [ENTER] Play   [I] Inspect   [E] End Turn   [S] Surrender";
         g.putString(0, helpRow, help.substring(0, Math.min(help.length(), width)));
+
+        if (inspecting && inspectedCard != null) {
+            drawInspectPopup(g, inspectedCard);
+        }
 
         try {
             screen.refresh();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -90,6 +98,32 @@ public class LanternaVisualizer implements GameVisualizer {
 
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
+
+                if (c == 'i' || c == 'I') {
+                    Player current = game.getTurnManager().getCurrentPlayer();
+                    List<Card> hand = current.getHand();
+
+                    if (hand.isEmpty()) {
+
+                        inspecting = false;
+                        inspectedCard = null;
+                    } else {
+                        if (selectedHandIndex >= hand.size()) {
+                            selectedHandIndex = hand.size() - 1;
+                        }
+                        Card selected = hand.get(selectedHandIndex);
+
+                        if (inspecting && inspectedCard == selected) {
+                            inspecting = false;
+                            inspectedCard = null;
+                        } else {
+                            inspecting = true;
+                            inspectedCard = selected;
+                        }
+                    }
+
+                    return null;
+                }
                 if (c == 's' || c == 'S') return UserAction.surrender();
                 if (c == 'e' || c == 'E') return UserAction.endTurn();
             }
@@ -287,6 +321,8 @@ public class LanternaVisualizer implements GameVisualizer {
             }
         }
     }
+
+    private void drawInspectPopup(TextGraphics g, Card card) {}
 
     private String renderCardLine(Card c, int lineIdx, boolean selected) {
         String borderChar = selected ? "=" : "-";
