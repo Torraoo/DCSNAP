@@ -30,8 +30,8 @@ public class GameRunner {
         visualizer.init();
         visualizer.resetSelectionForCurrentPlayer(game);
         visualizer.showTurnScreen(game);
-        Player quitWinner = null;
 
+        Player quitWinner = null;
         boolean running = true;
 
         while (running && !game.isFinished()) {
@@ -42,7 +42,6 @@ public class GameRunner {
             if (action == null) continue;
 
             switch (action.getType()) {
-
                 case NAVIGATION:
                     if (action.getNavigationType() == NavigationType.LOCATION) {
                         visualizer.moveLocation(action.getDelta(), game);
@@ -58,24 +57,20 @@ public class GameRunner {
                 case END_TURN:
                     game.finishPlaying();
 
-                    if (game.isFinished()) {
-                        break;
-                    }
+                    if (game.isFinished()) break;
 
                     if (game.isRevealing()) {
                         visualizer.resetSelectionForCurrentPlayer(game);
                         visualizer.showRevealStageStart(game);
+                        if (game.isFinished()) break;
                     }
 
-                    if (!game.isFinished()) {
-                        visualizer.resetSelectionForCurrentPlayer(game);
-                        visualizer.showTurnScreen(game);
-                    }
+                    visualizer.resetSelectionForCurrentPlayer(game);
+                    visualizer.showTurnScreen(game);
                     break;
 
                 case SURRENDER:
                     Player quitter = game.getTurnManager().getCurrentPlayer();
-
                     if (quitter == game.getPlayer1()) {
                         quitWinner = game.getPlayer2();
                     } else {
