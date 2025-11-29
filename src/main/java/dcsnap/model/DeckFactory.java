@@ -24,7 +24,7 @@ public final class DeckFactory {
         TargetSelector todos = new AllCardsTargetSelector();
         Ability abc = new Ability(adc,"ola",todos,t);
         deck.add(new Card("Batman",   1, 0, bat));
-        deck.add(new Card("Superman",   1, 0, abc));
+        deck.add(CardFactory.createJoker());
 
         deck.add(new Card("Guard 2/3",   2, 3, Ability.NO_ABILITY));
         deck.add(new Card("Guard 2/3",   2, 3, Ability.NO_ABILITY));
