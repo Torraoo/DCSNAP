@@ -36,7 +36,6 @@ public class GameRunner {
 
         while (running && !game.isFinished()) {
 
-            // fase normal: mostrar board + ler input
             visualizer.render(game);
 
             UserAction action = visualizer.pollInput(game);

@@ -73,7 +73,7 @@ public class LanternaVisualizer implements GameVisualizer {
         int xStart = margin + (availableWidth - colWidth * 3) / 2;
         if (xStart < 0) xStart = 0;
 
-        drawBoard(g, game, boardTop, boardBottom, colWidth, xStart);
+        drawBoard(g, game, boardTop, boardBottom, colWidth, xStart, false);
 
         drawHand(g, current, handRow, width);
 
@@ -107,10 +107,6 @@ public class LanternaVisualizer implements GameVisualizer {
                 char c = key.getCharacter();
 
                 if (c == 'i' || c == 'I') {
-                    if (game.isRevealing()) {
-                        return null;
-                    }
-
                     Player current = game.getTurnManager().getCurrentPlayer();
                     List<Card> hand = current.getHand();
 
@@ -218,7 +214,10 @@ public class LanternaVisualizer implements GameVisualizer {
         return " ".repeat(left) + text + " ".repeat(right);
     }
 
-    private void drawBoard(TextGraphics g, Game game, int boardTop, int boardBottom, int colWidth, int xStart) {
+    private void drawBoard(TextGraphics g, Game game,
+                           int boardTop, int boardBottom,
+                           int colWidth, int xStart,
+                           boolean useBacks) {
 
         Board board = game.getBoard();
         List<Location> locations = board.getLocations();
@@ -243,7 +242,7 @@ public class LanternaVisualizer implements GameVisualizer {
             String topMarker = " ";
             String bottomMarker = " ";
 
-            if (i == selectedLocationIndex) {
+            if (!useBacks && i == selectedLocationIndex) {
                 if (current.equals(p2)) topMarker = "^";
                 if (current.equals(p1)) bottomMarker = "v";
             }
@@ -252,7 +251,7 @@ public class LanternaVisualizer implements GameVisualizer {
             int p1NearRow = bottomMarkerRow + 1;
 
             List<Card> p2Cards = loc.getCards(p2);
-            drawBoardCardsInGrid(g, p2Cards, colX, p2NearRow, colWidth, true);
+            drawBoardCardsInGrid(g, p2Cards, colX, p2NearRow, colWidth, true, useBacks);
 
             g.putString(colX + (colWidth - topMarker.length()) / 2, topMarkerRow, topMarker);
 
@@ -268,11 +267,13 @@ public class LanternaVisualizer implements GameVisualizer {
             g.putString(colX + (colWidth - bottomMarker.length()) / 2, bottomMarkerRow, bottomMarker);
 
             List<Card> p1Cards = loc.getCards(p1);
-            drawBoardCardsInGrid(g, p1Cards, colX, p1NearRow, colWidth, false);
+            drawBoardCardsInGrid(g, p1Cards, colX, p1NearRow, colWidth, false, useBacks);
         }
     }
 
-    private void drawBoardCardsInGrid(TextGraphics g, List<Card> cards, int colX, int nearRow, int colWidth, boolean upside) {
+    private void drawBoardCardsInGrid(TextGraphics g, List<Card> cards,
+                                      int colX, int nearRow, int colWidth,
+                                      boolean upside, boolean useBacks) {
 
         if (cards.isEmpty()) return;
 
@@ -293,10 +294,10 @@ public class LanternaVisualizer implements GameVisualizer {
         Card c2 = getFromEnd(cards, 2);
         Card c3 = getFromEnd(cards, 3);
 
-        if (c0 != null) drawBoardCard(g, c0, leftX,  nearRow);
-        if (c1 != null) drawBoardCard(g, c1, rightX, nearRow);
-        if (c2 != null) drawBoardCard(g, c2, leftX,  farRow);
-        if (c3 != null) drawBoardCard(g, c3, rightX, farRow);
+        if (c0 != null) drawBoardCard(g, c0, leftX,  nearRow, useBacks);
+        if (c1 != null) drawBoardCard(g, c1, rightX, nearRow, useBacks);
+        if (c2 != null) drawBoardCard(g, c2, leftX,  farRow,  useBacks);
+        if (c3 != null) drawBoardCard(g, c3, rightX, farRow,  useBacks);
     }
 
     private Card getFromEnd(List<Card> cards, int idxFromEnd) {
@@ -305,7 +306,15 @@ public class LanternaVisualizer implements GameVisualizer {
         return cards.get(i);
     }
 
-    private void drawBoardCard(TextGraphics g, Card c, int x, int y) {
+    private void drawBoardCard(TextGraphics g, Card c, int x, int y, boolean useBack) {
+        if (useBack) {
+            drawBoardCardBack(g, x, y);
+        } else {
+            drawBoardCardFace(g, c, x, y);
+        }
+    }
+
+    private void drawBoardCardFace(TextGraphics g, Card c, int x, int y) {
         String top = "+" + "-".repeat(BOARD_CARD_WIDTH - 2) + "+";
         String bottom = top;
 
@@ -318,6 +327,21 @@ public class LanternaVisualizer implements GameVisualizer {
 
         drawColoredStatsLineSmall(g, c, x, y + 2);
 
+        g.putString(x, y + 3, bottom);
+    }
+
+    private void drawBoardCardBack(TextGraphics g, int x, int y) {
+        String top = "+" + "-".repeat(BOARD_CARD_WIDTH - 2) + "+";
+        String bottom = top;
+
+        String text = "DC SNAP";
+        String line = "|" + center(text, BOARD_CARD_WIDTH - 2) + "|";
+        String empty = "|" + " ".repeat(BOARD_CARD_WIDTH - 2) + "|";
+
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+        g.putString(x, y, top);
+        g.putString(x, y + 1, line);
+        g.putString(x, y + 2, empty);
         g.putString(x, y + 3, bottom);
     }
 
@@ -613,9 +637,8 @@ public class LanternaVisualizer implements GameVisualizer {
 
     @Override
     public void showRevealStageStart(Game game) throws Exception {
-
         TurnManager tm = game.getTurnManager();
-        int revealRound = tm.getRoundNumber();
+        int round = tm.getRoundNumber();
 
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
@@ -624,7 +647,7 @@ public class LanternaVisualizer implements GameVisualizer {
         int width = size.getColumns();
         int rows  = size.getRows();
 
-        String header = "Round " + revealRound + "  |  Reveal Stage";
+        String header = "Round " + round + "  |  Reveal Stage";
         String center = "Reveal Stage";
         String prompt1 = "Press any key";
 
@@ -638,21 +661,21 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.refresh();
         screen.readInput();
 
-        drawRevealBoard(game, revealRound,
-                "Press a key to reveal and activate the cards");
-        screen.readInput(); // espera tecla
+        drawRevealBoard(game, round, "Press a key to reveal and activate the cards", true);
+        screen.readInput();
+
+        drawRevealBoard(game, round, "Press a key to activate the cards", false);
+        screen.readInput();
 
         while (game.isRevealing() && !game.isFinished()) {
             game.nextReveal();
-            drawRevealBoard(game, revealRound, "Revealing...");
+            drawRevealBoard(game, round, "Revealing...", false);
             try { Thread.sleep(350); } catch (InterruptedException ignored) {}
         }
 
-        if (game.isFinished()) {
-            return;
-        }
+        if (game.isFinished()) return;
 
-        drawRevealBoard(game, revealRound, "Press any key to continue");
+        drawRevealBoard(game, round, "Press any key to continue", false);
         screen.readInput();
     }
 
@@ -660,7 +683,7 @@ public class LanternaVisualizer implements GameVisualizer {
     public void showRevealStageEnd(Game game) throws Exception {
     }
 
-    private void drawRevealBoard(Game game, int round, String bottomText) {
+    private void drawRevealBoard(Game game, int round, String bottomText, boolean useBacks) {
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
         TerminalSize size = screen.getTerminalSize();
@@ -683,7 +706,7 @@ public class LanternaVisualizer implements GameVisualizer {
         int xStart = margin + (availableWidth - colWidth * 3) / 2;
         if (xStart < 0) xStart = 0;
 
-        drawBoard(g, game, boardTop, boardBottom, colWidth, xStart);
+        drawBoard(g, game, boardTop, boardBottom, colWidth, xStart, useBacks);
 
         if (bottomText != null && !bottomText.isEmpty()) {
             g.putString(Math.max(0, (width - bottomText.length()) / 2), rows - 2, bottomText);
