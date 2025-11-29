@@ -13,4 +13,5 @@ public interface GameVisualizer {
     void resetSelectionForCurrentPlayer(Game game);
 
     void showGameOver(Game game) throws Exception;
+    void showTurnScreen(Game game) throws Exception;
 }
