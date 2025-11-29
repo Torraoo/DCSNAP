@@ -50,8 +50,10 @@ public class TurnManager {
     }
 
     public void cardPlayed(Card card) {
+        card.setRevealed(false);
         cardsPlayedThisRound.add(card);
     }
+
 
 
     public boolean isPlayersTurn(Player p) {
@@ -85,6 +87,8 @@ public class TurnManager {
 
         Card c = cardsPlayedThisRound.get(revealIndex++);
         c.activate(game);
+
+        c.setRevealed(true);
 
         if (!hasMoreReveals()) {
             revealing = false;

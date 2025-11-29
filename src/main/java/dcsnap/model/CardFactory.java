@@ -222,7 +222,70 @@ public class CardFactory {
                     List.of(abilityBoard, abilityHand)
             );
         }
+            public static Card createDeathstroke() {
+                Effect destroy = new DestroyEffect();
+
+                TargetCondition weakEnemy =
+                        new ComparePowerTargetCondition(ComparisonType.LESS, 4);
+
+                Ability ability = new Ability(
+                        destroy,
+                        new OpponentSideTargetSelector(),
+                        weakEnemy
+                );
+
+                return new Card(
+                        "Deathstroke",
+                        "Destroy all enemy cards here with 3 or less Power.",
+                        4, 3,
+                        List.of(ability)
+                );
+            }
+
+            public static Card createPoisonIvy() {
+                Effect tax = new ChangeCostEffect(ChangeType.ADD, 1);
+
+                Ability ability = new Ability(
+                        tax,
+                        new OpponentHandTargetSelector(),
+                        new AlwaysTrueTargetCondition()
+                );
+
+                return new Card(
+                        "Poison Ivy",
+                        "Increase the cost of all cards in your opponent's hand by 1.",
+                        3, 2,
+                        List.of(ability)
+                );
+            }
+
+
+    public static Card createDarkseid() {
+        Effect reduceEnemyMaxEnergy =
+                new ChangePlayerMaxEnergyEffect(ChangeType.ADD, -1);
+
+        Ability ability1 = new Ability(
+                reduceEnemyMaxEnergy,
+                new OtherPlayerTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        Effect selfBuff = new ChangePowerEffect(ChangeType.ADD, 6);
+
+        Ability ability2 = new Ability(
+                selfBuff,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Darkseid",
+                "Your opponent gets -1 max Energy. Darkseid gains +6 Power.",
+                6, 5,
+                List.of(ability1, ability2)
+        );
     }
+        }
 
 
 

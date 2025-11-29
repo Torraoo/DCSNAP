@@ -28,6 +28,8 @@ public final class DeckFactory {
 
         deck.add(CardFactory.createRaven());
         deck.add(CardFactory.createAquaman());
+        deck.add(CardFactory.createPoisonIvy());
+        deck.add(CardFactory.createDeathstroke());
 
         return deck;
     }
