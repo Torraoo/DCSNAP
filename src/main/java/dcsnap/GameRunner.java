@@ -72,7 +72,7 @@ public class GameRunner {
                     break;
             }
         }
-
+        visualizer.showGameOver(game);
         visualizer.close();
     }
 }

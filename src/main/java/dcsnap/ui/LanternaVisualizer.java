@@ -18,7 +18,6 @@ public class LanternaVisualizer implements GameVisualizer {
     private int selectedLocationIndex = 0;
     private int selectedHandIndex = 0;
 
-    // Constantes para o layout das cartas na mão
     private static final int CARD_WIDTH = 18;
     private static final int CARD_HEIGHT = 5;
     private static final int CARD_SPACING = 3;
@@ -47,7 +46,7 @@ public class LanternaVisualizer implements GameVisualizer {
 
         int headerRow = 1;
         int helpRow   = rows - 1;
-        int handRow   = rows - 8;          // um pouco mais acima para caber as cartas ASCII
+        int handRow   = rows - 8;
         int energyRow = handRow + 1;
 
         String header = "Round " + tm.getRoundNumber()
@@ -323,26 +322,35 @@ public class LanternaVisualizer implements GameVisualizer {
 
     @Override
     public void showGameOver(Game game) throws Exception {
+
+        screen.clear();
         TextGraphics g = screen.newTextGraphics();
-
-
-        String message;
+        TerminalSize size = screen.getTerminalSize();
 
         Player winner = game.getWinner();
+        String title;
+
+
         if (winner == null) {
-            message = "EMPATE!";
+            title = "DRAW!";
         } else if (winner == game.getPlayer1()) {
-            message = "PLAYER 1 WIN!";
+            title = "PLAYER 1 WIN!";
         } else {
-            message = "PLAYER 2 WIN";
+            title = "PLAYER 2 WIN!";
         }
 
-        int x = 2;
-        int y = screen.getTerminalSize().getRows() - 2;
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
 
-        g.putString(x, y, message + " (carrega numa tecla para sair)");
+        int titleX = centerX - title.length() / 2;
+
+        g.putString(titleX, centerY - 1, title);
+
+        g.putString(centerX - 15, centerY + 3, "Press a key to exit");
+
         screen.refresh();
 
         KeyStroke key = screen.readInput();
     }
 }
+
