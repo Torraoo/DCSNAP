@@ -10,6 +10,9 @@ public class TurnManager {
     private int roundNumber = 1;
     private int maxround = 6;
 
+    private boolean revealing = false;
+    private int revealIndex = 0;
+
 
     private final List<Card> cardsPlayedThisRound = new ArrayList<>();
 
@@ -56,6 +59,33 @@ public class TurnManager {
     }
 
 
+    public boolean isRevealing() {
+        return revealing;
+    }
+
+    public void startRevealPhase() {
+        revealing = true;
+        revealIndex = 0;
+    }
+
+    private boolean hasMoreReveals() {
+        return revealing && revealIndex < cardsPlayedThisRound.size();
+    }
+
+    public void revealNext() {
+        if (!hasMoreReveals()) {
+            return;
+        }
+
+        Card c = cardsPlayedThisRound.get(revealIndex++);
+        c.activate(game);
+
+        if (!hasMoreReveals()) {
+            revealing = false;
+            nextTurn();
+        }
+    }
+
     public void finishPlaying(Player p){
         if (!isPlayersTurn(p)) {
             return;
@@ -64,18 +94,13 @@ public class TurnManager {
         if (isPlayer1Turn) {
             isPlayer1Turn = false;
         } else {
-            nextTurn();
+            startRevealPhase();
         }
     }
 
-    private void revealAllCards(){
-        for (Card c : cardsPlayedThisRound){
-            c.activate(game);
-        }
-    }
 
     public void nextTurn(){
-        revealAllCards();
+
         player1.incrementMaxenergy();
         player2.incrementMaxenergy();
         startTurn();
