@@ -6,6 +6,7 @@ import java.util.List;
 
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
+import dcsnap.ability.ComparisonType;
 import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.*;
 
@@ -19,7 +20,97 @@ public class CardFactory {
         Ability ability = new Ability(effect1, new MySideLocationTargetSelector(), new NotItselfTargetCondition());
         Ability ability1 = new Ability(effect2, new SelectSelf(),new AlwaysTrueTargetCondition());
         List<Ability> abilities = List.of(ability1,ability);
-        return new Card("Joker", "Destroy each card here +2 power for each" ,4, 3, abilities);
+        return new Card("Joker", "Destroy all cards here and double its power" ,5, 3, abilities);
+    }
+
+
+    public static Card createBatman() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Batman",
+                "Gives +2 Power to all other allied cards here.",
+                4, 3,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createSuperman() {
+        Effect effect2 = new BounceEffect();
+        Effect effect1 = new ChangeCostEffect(ChangeType.ADD,-1);
+        Ability ability2 = new Ability(
+                effect2,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        Ability ability1 = new Ability(
+                effect1,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+         List<Ability> abilities = List.of(ability1,ability2);
+
+        return new Card(
+                "Superman",
+                "Return all Cards here to your hand with minus one cost",
+                3, 5,abilities
+
+        );
+    }
+
+
+    public static Card createWonderWoman() {
+        Effect effect1 = new ChangePowerEffect(ChangeType.ADD, 3);
+        Effect effect2 = new ChangePowerEffect(ChangeType.ADD,-5);
+        Ability ability1 = new Ability(
+                effect1,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+        Ability ability2 = new Ability(
+                effect2,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+        List<Ability> abilities = List.of(ability1,ability2);
+        return new Card(
+                "Wonder Woman",
+                "Other allied cards here gain +3 Power, -5 power",
+                5, 5,abilities
+
+        );
+    }
+
+
+
+    public static Card createFlash() {
+        Effect destroy = new DestroyEffect();
+
+        // Condition: destroy cards with 10 or more power
+        TargetCondition highPower =
+                new ComparePowerTargetCondition(ComparisonType.MORE, 9);
+
+        Ability ability = new Ability(
+                destroy,
+                new OpponentSideTargetSelector(),
+                highPower
+        );
+
+        return new Card(
+                "The Flash",
+                "Destroy all cards with 10 or more Power here.",
+                4, 2,
+                List.of(ability)
+        );
     }
 
 
