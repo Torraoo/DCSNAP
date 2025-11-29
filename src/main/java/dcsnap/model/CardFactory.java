@@ -164,8 +164,5 @@ public class CardFactory {
         );
     }
 
-    public static Card createBeastBoy(){
-
-    }
 
 }
