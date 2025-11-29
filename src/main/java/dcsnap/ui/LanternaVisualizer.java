@@ -35,11 +35,6 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void init() {
-        screen.setCursorPosition(null);
-    }
-
-    @Override
     public void render(Game game) {
         screen.doResizeIfNecessary();
         screen.clear();
@@ -52,17 +47,24 @@ public class LanternaVisualizer implements GameVisualizer {
         TurnManager tm = game.getTurnManager();
         Player current = tm.getCurrentPlayer();
 
+        boolean revealPhase = game.isRevealing();
+
         int headerRow = 1;
         int helpRow   = rows - 1;
         int handRow   = rows - 10;
         int energyRow = handRow + CARD_HEIGHT + 2;
 
-        String header = "Round " + tm.getRoundNumber()
-                + "  |  Current player: " + current.getName();
+        String header;
+        if (revealPhase) {
+            header = "Round " + tm.getRoundNumber() + "  |  Reveal stage";
+        } else {
+            header = "Round " + tm.getRoundNumber()
+                    + "  |  Current player: " + current.getName();
+        }
         g.putString(Math.max(0, (width - header.length()) / 2), headerRow, header);
 
         int boardTop    = headerRow + 2;
-        int boardBottom = handRow - 2;
+        int boardBottom = revealPhase ? rows - 4 : handRow - 2;
 
         int margin = 2;
         int availableWidth = width - 2 * margin;
@@ -73,21 +75,26 @@ public class LanternaVisualizer implements GameVisualizer {
         if (xStart < 0) xStart = 0;
 
         drawBoard(g, game, boardTop, boardBottom, colWidth, xStart);
-        drawHand(g, current, handRow, width);
 
-        String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
-        g.putString(Math.max(0, (width - elixir.length()) / 2), energyRow, elixir);
+        if (!revealPhase) {
+            drawHand(g, current, handRow, width);
 
-        String help = "[←/→] Location   [↑/↓] Card   [ENTER] Play   [I] Inspect   [E] End Turn   [S] Surrender";
-        g.putString(0, helpRow, help.substring(0, Math.min(help.length(), width)));
+            String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
+            g.putString(Math.max(0, (width - elixir.length()) / 2), energyRow, elixir);
 
-        if (inspecting && inspectedCard != null) {
-            drawInspectPopup(g, inspectedCard);
+            String help = "[←/→] Location   [↑/↓] Card   [ENTER] Play   [I] Inspect   [E] End Turn   [S] Surrender";
+            g.putString(0, helpRow, help.substring(0, Math.min(help.length(), width)));
+
+            if (inspecting && inspectedCard != null) {
+                drawInspectPopup(g, inspectedCard);
+            }
+        } else {
+            String msg = "Revealing cards...";
+            g.putString(Math.max(0, (width - msg.length()) / 2), rows - 3, msg);
         }
 
         try {
             screen.refresh();
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -602,6 +609,32 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(titleX,    centerY - 1, title);
         g.putString(subtitleX, centerY + 1, subtitle);
         g.putString(promptX,   centerY + 3, prompt);
+
+        screen.refresh();
+        screen.readInput();
+    }
+
+    public void showRevealStage(Game game) throws Exception {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        TurnManager tm = game.getTurnManager();
+
+        String title  = "REVEAL STAGE";
+        String round  = "Round " + tm.getRoundNumber();
+        String prompt = "Press any key to reveal";
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+
+        int titleX  = centerX - title.length()  / 2;
+        int roundX  = centerX - round.length()  / 2;
+        int promptX = centerX - prompt.length() / 2;
+
+        g.putString(titleX,  centerY - 1, title);
+        g.putString(roundX,  centerY,     round);
+        g.putString(promptX, centerY + 2, prompt);
 
         screen.refresh();
         screen.readInput();
