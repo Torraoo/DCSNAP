@@ -69,7 +69,7 @@ public class LanternaVisualizer implements GameVisualizer {
         String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
         g.putString(Math.max(0, (width - elixir.length()) / 2), energyRow, elixir);
 
-        String help = "[←/→] location   [↑/↓] card   [ENTER] play   [E] end turn   [Q] quit";
+        String help = "[←/→] location   [↑/↓] card   [ENTER] play   [E] end turn   [S] Surrender";
         g.putString(0, helpRow, help.substring(0, Math.min(help.length(), width)));
 
         try {
@@ -86,11 +86,11 @@ public class LanternaVisualizer implements GameVisualizer {
             if (key == null) return null;
 
             if (key.getKeyType() == KeyType.EOF)
-                return UserAction.quit();
+                return UserAction.surrender();
 
             if (key.getKeyType() == KeyType.Character) {
                 char c = key.getCharacter();
-                if (c == 'q' || c == 'Q') return UserAction.quit();
+                if (c == 's' || c == 'S') return UserAction.surrender();
                 if (c == 'e' || c == 'E') return UserAction.endTurn();
             }
 
@@ -296,8 +296,8 @@ public class LanternaVisualizer implements GameVisualizer {
         String stats = "C:" + c.getCost() + " P:" + c.getPower();
 
         String desc = "No ability";
-        if (c.getAbility() != null && c.getAbility().getDescription() != null) {
-            desc = c.getAbility().getDescription();
+        if (!c.getAbilities().isEmpty() && c.getDescription() != null) {
+            desc = c.getDescription();
         }
         desc = shorten(desc, CARD_WIDTH - 2);
 
@@ -375,13 +375,13 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void showQuitWin(Player winner) throws Exception {
+    public void showSurrenderWin(Player winner) throws Exception {
         screen.clear();
         TextGraphics g = screen.newTextGraphics();
         TerminalSize size = screen.getTerminalSize();
 
         String title    = winner.getName() + " WIN!";
-        String subtitle = "Opponent quit the game.";
+        String subtitle = "Opponent surrenders the game.";
         String prompt   = "Press a key to return to menu";
 
         int centerX = size.getColumns() / 2;

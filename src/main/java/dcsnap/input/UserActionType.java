@@ -3,7 +3,7 @@ package dcsnap.input;
 public enum UserActionType {
     PLAY_CARD,
     END_TURN,
-    QUIT,
+    SURRENDER,
     NAVIGATION,
     //implement: MOVE_CARD, SNAP, RETREAT, (...)
 }

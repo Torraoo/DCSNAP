@@ -83,7 +83,7 @@ public class GameRunner {
 
                     break;
 
-                case QUIT:
+                case SURRENDER:
 
                     Player quitter = game.getTurnManager().getCurrentPlayer();
 
@@ -98,7 +98,7 @@ public class GameRunner {
         }
 
         if (quitWinner != null) {
-            visualizer.showQuitWin(quitWinner);
+            visualizer.showSurrenderWin(quitWinner);
 
         } else if (game.isFinished()) {
             visualizer.showGameOver(game);
