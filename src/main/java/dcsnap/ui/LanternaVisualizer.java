@@ -352,5 +352,34 @@ public class LanternaVisualizer implements GameVisualizer {
 
         KeyStroke key = screen.readInput();
     }
+
+    @Override
+    public void showTurnScreen(Game game) throws Exception {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+
+        Player current = game.getTurnManager().getCurrentPlayer();
+
+        String msg = "TURN " + current.getName().toUpperCase(); // ex: TURN PLAYER1
+        String prompt = "Press any key to show the board";
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+
+        int msgX = centerX - msg.length() / 2;
+        int promptX = centerX - prompt.length() / 2;
+
+        g.putString(msgX, centerY - 1, msg);
+        g.putString(promptX, centerY + 1, prompt);
+
+        screen.refresh();
+
+        // Espera que o jogador carregue numa tecla
+        screen.readInput();
+    }
+
+
 }
 
