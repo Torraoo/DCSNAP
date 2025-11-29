@@ -1,10 +1,10 @@
 package dcsnap;
+
 import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
-import dcsnap.input.UserActionType;
-import dcsnap.model.*;
+import dcsnap.model.Game;
+import dcsnap.model.GameMode;
 import dcsnap.ui.GameVisualizer;
-import dcsnap.ui.StartScreen;
 
 public class GameRunner {
 
@@ -28,6 +28,7 @@ public class GameRunner {
 
         visualizer.init();
         visualizer.resetSelectionForCurrentPlayer(game);
+        visualizer.showTurnScreen(game); // "TURN PLAYER 1"
 
         boolean running = true;
 
@@ -49,22 +50,21 @@ public class GameRunner {
                 case NAVIGATION:
                     if (action.getNavigationType() == NavigationType.LOCATION) {
                         visualizer.moveLocation(action.getDelta(), game);
-
                     } else if (action.getNavigationType() == NavigationType.HAND) {
                         visualizer.moveHand(action.getDelta(), game);
                     }
                     break;
 
                 case PLAY_CARD:
-                    game.playCardFromHand(
-                            action.getHandIndex(),
-                            action.getLocationIndex()
-                    );
+                    game.playCardFromHand(action.getHandIndex(), action.getLocationIndex());
                     break;
 
                 case END_TURN:
                     game.finishPlaying();
-                    visualizer.resetSelectionForCurrentPlayer(game);
+                    if (!game.isFinished()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showTurnScreen(game);
+                    }
                     break;
 
                 case QUIT:
@@ -73,6 +73,9 @@ public class GameRunner {
             }
         }
 
-        visualizer.close();
+        if (game.isFinished()) {
+            visualizer.showGameOver(game);
+        }
+
     }
 }

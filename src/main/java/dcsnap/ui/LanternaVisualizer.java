@@ -18,7 +18,6 @@ public class LanternaVisualizer implements GameVisualizer {
     private int selectedLocationIndex = 0;
     private int selectedHandIndex = 0;
 
-    // Constantes para o layout das cartas na mão
     private static final int CARD_WIDTH = 18;
     private static final int CARD_HEIGHT = 5;
     private static final int CARD_SPACING = 3;
@@ -47,7 +46,7 @@ public class LanternaVisualizer implements GameVisualizer {
 
         int headerRow = 1;
         int helpRow   = rows - 1;
-        int handRow   = rows - 8;          // um pouco mais acima para caber as cartas ASCII
+        int handRow   = rows - 8;
         int energyRow = handRow + 1;
 
         String header = "Round " + tm.getRoundNumber()
@@ -320,4 +319,65 @@ public class LanternaVisualizer implements GameVisualizer {
                 return " ".repeat(CARD_WIDTH);
         }
     }
+
+    @Override
+    public void showGameOver(Game game) throws Exception {
+
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        Player winner = game.getWinner();
+        String title;
+
+
+        if (winner == null) {
+            title = "DRAW!";
+        } else {
+            title = game.getWinner().getName();
+            title += " WIN!";
+        }
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+        int titleX = centerX - title.length() / 2;
+
+        g.putString(titleX, centerY - 1, title);
+
+        g.putString(centerX - 15, centerY + 3, "Press a key to exit");
+
+        screen.refresh();
+
+        KeyStroke key = screen.readInput();
+    }
+
+    @Override
+    public void showTurnScreen(Game game) throws Exception {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+
+        Player current = game.getTurnManager().getCurrentPlayer();
+
+        String msg = "TURN " + current.getName().toUpperCase(); // ex: TURN PLAYER1
+        String prompt = "Press any key to show the board";
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+
+        int msgX = centerX - msg.length() / 2;
+        int promptX = centerX - prompt.length() / 2;
+
+        g.putString(msgX, centerY - 1, msg);
+        g.putString(promptX, centerY + 1, prompt);
+
+        screen.refresh();
+
+
+        screen.readInput();
+    }
+
+
 }
+

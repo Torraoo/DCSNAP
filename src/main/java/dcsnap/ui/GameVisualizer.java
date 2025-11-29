@@ -11,4 +11,7 @@ public interface GameVisualizer {
     void moveLocation(int delta, Game game);
     void moveHand(int delta, Game game);
     void resetSelectionForCurrentPlayer(Game game);
+
+    void showGameOver(Game game) throws Exception;
+    void showTurnScreen(Game game) throws Exception;
 }
