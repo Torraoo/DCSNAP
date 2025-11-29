@@ -76,9 +76,12 @@ public class GameRunner {
                         break;
                     }
 
-                    if (!wasRevealing && !game.isRevealing()) {
+                    if (!wasRevealing && game.isRevealing()) {
                         visualizer.resetSelectionForCurrentPlayer(game);
-                        visualizer.showTurnScreen(game);   // "TURN PLAYER 2"
+                        visualizer.showRevealStage(game);
+                    } else if (!wasRevealing && !game.isRevealing()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showTurnScreen(game);
                     }
 
                     break;
