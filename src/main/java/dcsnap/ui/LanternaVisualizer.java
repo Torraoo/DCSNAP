@@ -35,6 +35,22 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
+    public void init() throws Exception {
+        screen.setCursorPosition(null);
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        String msg = "Press any key to start";
+        int x = (size.getColumns() - msg.length()) / 2;
+        int y = size.getRows() / 2;
+
+        g.putString(Math.max(0, x), y, msg);
+        screen.refresh();
+        screen.readInput();
+    }
+
+    @Override
     public void render(Game game) {
         screen.doResizeIfNecessary();
         screen.clear();
@@ -88,9 +104,6 @@ public class LanternaVisualizer implements GameVisualizer {
             if (inspecting && inspectedCard != null) {
                 drawInspectPopup(g, inspectedCard);
             }
-        } else {
-            String msg = "Revealing cards...";
-            g.putString(Math.max(0, (width - msg.length()) / 2), rows - 3, msg);
         }
 
         try {
@@ -199,7 +212,7 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void close() {}
+    public void close() throws Exception {}
 
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
@@ -273,7 +286,6 @@ public class LanternaVisualizer implements GameVisualizer {
             drawBoardCardsInGrid(g, p1Cards, colX, p1NearRow, colWidth, false);
         }
     }
-
 
     private void drawBoardCardsInGrid(TextGraphics g, List<Card> cards, int colX, int nearRow, int colWidth, boolean upside) {
 
@@ -609,32 +621,6 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(titleX,    centerY - 1, title);
         g.putString(subtitleX, centerY + 1, subtitle);
         g.putString(promptX,   centerY + 3, prompt);
-
-        screen.refresh();
-        screen.readInput();
-    }
-
-    public void showRevealStage(Game game) throws Exception {
-        screen.clear();
-        TextGraphics g = screen.newTextGraphics();
-        TerminalSize size = screen.getTerminalSize();
-
-        TurnManager tm = game.getTurnManager();
-
-        String title  = "REVEAL STAGE";
-        String round  = "Round " + tm.getRoundNumber();
-        String prompt = "Press any key to reveal";
-
-        int centerX = size.getColumns() / 2;
-        int centerY = size.getRows() / 2;
-
-        int titleX  = centerX - title.length()  / 2;
-        int roundX  = centerX - round.length()  / 2;
-        int promptX = centerX - prompt.length() / 2;
-
-        g.putString(titleX,  centerY - 1, title);
-        g.putString(roundX,  centerY,     round);
-        g.putString(promptX, centerY + 2, prompt);
 
         screen.refresh();
         screen.readInput();
