@@ -85,7 +85,7 @@ public class CardFactory {
         return new Card(
                 "Wonder Woman",
                 "Other allied cards here gain +3 Power, -5 power",
-                5, 5,abilities
+                5, 2,abilities
 
         );
     }
@@ -164,7 +164,38 @@ public class CardFactory {
         );
     }
 
+    public static Card createBeastBoy(){
+        Effect effect = new SummonCardEffect(new Card("Gorilla","No Ability",7,5,Ability.NO_ABILITY));
+        Ability ability = new Ability(
+                effect,
+                new RandomEligibleLocationTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+        return new Card("Beast Boy",
+                "Plays a Gorilla in a random location",1,5,
+                List.of(ability)
 
+        );
+    }
 
+    public static Card createCyborg(){
+        Effect effect1 = new ChangePlayerMaxEnergyEffect(ChangeType.ADD,-1);
+        Ability ability1 = new Ability(
+                effect1,
+                new MyPlayerTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+        Effect effect2 = new ChangePowerEffect(ChangeType.ADD,10);
+        Ability ability2 = new Ability(
+                effect2,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+        return new Card("Cyborg",
+                "Plays a Gorilla in a random location",1,5,
+                List.of(ability1,ability2)
+
+        );
+    }
 
 }

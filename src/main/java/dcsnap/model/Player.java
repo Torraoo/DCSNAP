@@ -36,6 +36,8 @@ public class Player implements Target {
         return maxenergy;
     }
 
+    public void setMaxenergy(int amount) { maxenergy = amount;}
+
     public void incrementMaxenergy(){
         maxenergy++;
     }
