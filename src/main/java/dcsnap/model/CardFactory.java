@@ -95,7 +95,6 @@ public class CardFactory {
     public static Card createFlash() {
         Effect destroy = new DestroyEffect();
 
-        // Condition: destroy cards with 10 or more power
         TargetCondition highPower =
                 new ComparePowerTargetCondition(ComparisonType.MORE, 9);
 
@@ -113,6 +112,23 @@ public class CardFactory {
         );
     }
 
+
+    public static Card createGreenArrow() {
+        Effect reduceCost = new ChangeCostEffect(ChangeType.ADD, -1);
+
+        Ability ability = new Ability(
+                reduceCost,
+                new MyHandTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Green Arrow",
+                "Reduce the cost of all cards in your hand by 1.",
+                3, 4,
+                List.of(ability)
+        );
+    }
 
 
 }
