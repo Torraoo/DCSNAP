@@ -322,7 +322,60 @@ public class LanternaVisualizer implements GameVisualizer {
         }
     }
 
-    private void drawInspectPopup(TextGraphics g, Card card) {}
+    private void drawInspectPopup(TextGraphics g, Card card) {
+        TerminalSize size = screen.getTerminalSize();
+
+        int boxWidth = 40;
+        int boxHeight = 9;
+
+        int x = (size.getColumns() - boxWidth) / 2;
+        int y = (size.getRows() - boxHeight) / 2;
+
+        for (int row = 0; row < boxHeight; row++) {
+            for (int col = 0; col < boxWidth; col++) {
+                g.putString(x + col, y + row, " ");
+            }
+        }
+
+        for (int col = 0; col < boxWidth; col++) {
+            g.putString(x + col, y, "-");
+            g.putString(x + col, y + boxHeight - 1, "-");
+        }
+        for (int row = 0; row < boxHeight; row++) {
+            g.putString(x, y + row, "|");
+            g.putString(x + boxWidth - 1, y + row, "|");
+        }
+
+        String name = card.getName();
+        if (name.length() > boxWidth - 4) {
+            name = name.substring(0, boxWidth - 4);
+        }
+        g.putString(x + 2, y + 1, name);
+
+        String stats = "Cost: " + card.getCost() + "   Power: " + card.getPower();
+        if (stats.length() > boxWidth - 4) {
+            stats = stats.substring(0, boxWidth - 4);
+        }
+        g.putString(x + 2, y + 3, stats);
+
+        String desc = card.getDescription();
+        if (desc == null || desc.isEmpty()) {
+            desc = "No ability";
+        }
+
+        int maxLineLen = boxWidth - 4;
+        if (desc.length() <= maxLineLen) {
+            g.putString(x + 2, y + 5, desc);
+        } else {
+            String line1 = desc.substring(0, maxLineLen);
+            String line2 = desc.substring(maxLineLen, Math.min(desc.length(), 2 * maxLineLen));
+            g.putString(x + 2, y + 5, line1);
+            g.putString(x + 2, y + 6, line2);
+        }
+
+        String hint = "[I] close";
+        g.putString(x + 2, y + boxHeight - 2, hint);
+    }
 
     private String renderCardLine(Card c, int lineIdx, boolean selected) {
         String borderChar = selected ? "=" : "-";
