@@ -320,4 +320,29 @@ public class LanternaVisualizer implements GameVisualizer {
                 return " ".repeat(CARD_WIDTH);
         }
     }
+
+    @Override
+    public void showGameOver(Game game) throws Exception {
+        TextGraphics g = screen.newTextGraphics();
+
+
+        String message;
+
+        Player winner = game.getWinner();
+        if (winner == null) {
+            message = "EMPATE!";
+        } else if (winner == game.getPlayer1()) {
+            message = "PLAYER 1 WIN!";
+        } else {
+            message = "PLAYER 2 WIN";
+        }
+
+        int x = 2;
+        int y = screen.getTerminalSize().getRows() - 2;
+
+        g.putString(x, y, message + " (carrega numa tecla para sair)");
+        screen.refresh();
+
+        KeyStroke key = screen.readInput();
+    }
 }
