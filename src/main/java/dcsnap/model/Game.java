@@ -128,6 +128,15 @@ public class Game {
     }
 
 
+    public boolean isRevealing() {
+        return turnManager.isRevealing();
+    }
+
+    public void nextReveal() {
+        turnManager.revealNext();
+    }
+
+
     public boolean isFinished() {
         return turnManager.getRoundNumber()> turnManager.getMaxround();
     }
