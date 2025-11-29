@@ -18,7 +18,7 @@ public class OpponentSideLocationSelectorTest {
     private Card source;
     private Player p1;
     private Player p2;
-    private OpponentSideTargetSelector selector;
+    private OpponentSideLocationSelector selector;
 
     @BeforeEach
     void setUp() {
@@ -26,7 +26,7 @@ public class OpponentSideLocationSelectorTest {
         board = mock(Board.class);
         mockLocation = mock(Location.class);
         source = mock(Card.class);
-        selector = new OpponentSideTargetSelector();
+        selector = new OpponentSideLocationSelector();
 
         p1 = new Player("Player1");
         p2 = new Player("Player2");

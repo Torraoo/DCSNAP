@@ -17,6 +17,10 @@ public class OpponentSideLocationSelector implements TargetSelector{
         Player p2 = game.getPlayer2();
         Player opponent;
 
+        if (owner == null) {
+            return List.of();
+        }
+
         if(owner.equals(p1)){
             opponent =  p2;
         }
