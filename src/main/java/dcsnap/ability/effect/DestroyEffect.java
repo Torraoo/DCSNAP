@@ -11,6 +11,11 @@ public class DestroyEffect implements Effect{
         if (!(target instanceof Card t)) {
             return;
         }
+
+        if (game.getBoard() == null) {
+            return;
+        }
+
         game.getBoard().removeCard(t);
     }
 }

@@ -12,7 +12,7 @@ class CardTest {
     @Test
     void cardStoresConstructorValues() {
         Ability ability = Mockito.mock(Ability.class);
-        Card card = new Card("Batman", 5, 3, ability);
+        Card card = new Card("Batman", "Desc", 5, 3, ability);
 
         assertEquals("Batman", card.getName());
         assertEquals(5, card.getBasePower());
@@ -22,7 +22,7 @@ class CardTest {
     @Test
     void cardInitialPowerAndCostMatchBaseValues() {
         Ability ability = Mockito.mock(Ability.class);
-        Card card = new Card("Batman", 5, 3, ability);
+        Card card = new Card("Batman", "Desc", 5, 3, ability);
 
         assertEquals(5, card.getPower());
         assertEquals(3, card.getCost());
@@ -31,7 +31,7 @@ class CardTest {
     @Test
     void cardCostCanBeUpdatedIndependentlyFromBaseCost() {
         Ability ability = Mockito.mock(Ability.class);
-        Card card = new Card("Batman", 5, 3, ability);
+        Card card = new Card("Batman", "Desc", 5, 3, ability);
 
         card.setCost(2);
 
@@ -42,7 +42,7 @@ class CardTest {
     @Test
     void cardPowerCanBeUpdatedIndependentlyFromBasePower() {
         Ability ability = Mockito.mock(Ability.class);
-        Card card = new Card("Batman", 5, 3, ability);
+        Card card = new Card("Batman", "Desc", 5, 3, ability);
 
         card.setPower(2);
 
@@ -54,7 +54,7 @@ class CardTest {
         Ability ability = Mockito.mock(Ability.class);
         Game game = Mockito.mock(Game.class);
 
-        Card card = new Card("Batman", 5, 3, ability);
+        Card card = new Card("Batman", "Desc", 5, 3, ability);
         card.activate(game);
 
         verify(ability).activate(game,card);

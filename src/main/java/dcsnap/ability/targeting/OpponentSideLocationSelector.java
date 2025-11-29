@@ -4,8 +4,9 @@ import dcsnap.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import dcsnap.model.Player;
 
-public class OponnentSideLocationSelector implements TargetSelector{
+public class OpponentSideLocationSelector implements TargetSelector{
 
     @Override
     public List<Target> selectTargets(Game game, Card source) {

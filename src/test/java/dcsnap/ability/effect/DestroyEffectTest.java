@@ -22,6 +22,7 @@ public class DestroyEffectTest {
         board = mock(Board.class);
         source = mock(Card.class);
         target = mock(Card.class);
+        effect = new DestroyEffect();
 
         when(game.getBoard()).thenReturn(board);
     }
