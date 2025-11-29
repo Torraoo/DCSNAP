@@ -33,33 +33,17 @@ public class GameRunner {
         Player quitWinner = null;
 
         boolean running = true;
-        boolean wasRevealing = false;
 
         while (running && !game.isFinished()) {
 
-            if (game.isRevealing()) {
-
-                game.nextReveal();
-                visualizer.render(game);
-
-                if (!game.isRevealing() && !game.isFinished()) {
-                    visualizer.resetSelectionForCurrentPlayer(game);
-                    visualizer.showTurnScreen(game);
-                }
-
-                try { Thread.sleep(350); } catch (InterruptedException ignored) {}
-                wasRevealing = true;
-                continue;
-            } else {
-                wasRevealing = false;
-            }
-
+            // fase normal: mostrar board + ler input
             visualizer.render(game);
 
             UserAction action = visualizer.pollInput(game);
             if (action == null) continue;
 
             switch (action.getType()) {
+
                 case NAVIGATION:
                     if (action.getNavigationType() == NavigationType.LOCATION) {
                         visualizer.moveLocation(action.getDelta(), game);
@@ -79,7 +63,12 @@ public class GameRunner {
                         break;
                     }
 
-                    if (!game.isRevealing()) {
+                    if (game.isRevealing()) {
+                        visualizer.resetSelectionForCurrentPlayer(game);
+                        visualizer.showRevealStageStart(game);
+                    }
+
+                    if (!game.isFinished()) {
                         visualizer.resetSelectionForCurrentPlayer(game);
                         visualizer.showTurnScreen(game);
                     }
