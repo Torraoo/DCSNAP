@@ -4,6 +4,7 @@ import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
 import dcsnap.model.Game;
 import dcsnap.model.GameMode;
+import dcsnap.model.Player;
 import dcsnap.ui.GameVisualizer;
 
 public class GameRunner {
@@ -29,6 +30,7 @@ public class GameRunner {
         visualizer.init();
         visualizer.resetSelectionForCurrentPlayer(game);
         visualizer.showTurnScreen(game); // "TURN PLAYER 1"
+        Player quitWinner = null;
 
         boolean running = true;
 
@@ -82,12 +84,23 @@ public class GameRunner {
                     break;
 
                 case QUIT:
+
+                    Player quitter = game.getTurnManager().getCurrentPlayer();
+
+                    if (quitter == game.getPlayer1()) {
+                        quitWinner = game.getPlayer2();
+                    } else {
+                        quitWinner = game.getPlayer1();
+                    }
                     running = false;
                     break;
             }
         }
 
-        if (game.isFinished()) {
+        if (quitWinner != null) {
+            visualizer.showQuitWin(quitWinner);
+
+        } else if (game.isFinished()) {
             visualizer.showGameOver(game);
         }
 

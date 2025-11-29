@@ -374,9 +374,32 @@ public class LanternaVisualizer implements GameVisualizer {
         g.putString(promptX, centerY + 1, prompt);
 
         screen.refresh();
-
-
         screen.readInput();
+    }
+
+    @Override
+    public void showQuitWin(Player winner) throws Exception {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        String title    = winner.getName() + " WIN!";
+        String subtitle = "Opponent quit the game.";
+        String prompt   = "Press a key to return to menu";
+
+        int centerX = size.getColumns() / 2;
+        int centerY = size.getRows() / 2;
+
+        int titleX    = centerX - title.length()    / 2;
+        int subtitleX = centerX - subtitle.length() / 2;
+        int promptX   = centerX - prompt.length()   / 2;
+
+        g.putString(titleX,    centerY - 1, title);
+        g.putString(subtitleX, centerY + 1, subtitle);
+        g.putString(promptX,   centerY + 3, prompt);
+
+        screen.refresh();
+        screen.readInput(); // espera tecla e depois volta ao Application → menu
     }
 
 
