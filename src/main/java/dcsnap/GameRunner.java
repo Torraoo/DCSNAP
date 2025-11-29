@@ -38,27 +38,21 @@ public class GameRunner {
         while (running && !game.isFinished()) {
 
             if (game.isRevealing()) {
-                if (!wasRevealing) {
-                    visualizer.render(game);
-                    wasRevealing = true;
-                    try { Thread.sleep(350); } catch (InterruptedException ignored) {}
-                    continue;
-                }
 
                 game.nextReveal();
                 visualizer.render(game);
 
                 if (!game.isRevealing() && !game.isFinished()) {
-                    wasRevealing = false;
                     visualizer.resetSelectionForCurrentPlayer(game);
                     visualizer.showTurnScreen(game);
                 }
 
                 try { Thread.sleep(350); } catch (InterruptedException ignored) {}
+                wasRevealing = true;
                 continue;
+            } else {
+                wasRevealing = false;
             }
-
-            wasRevealing = false;
 
             visualizer.render(game);
 
@@ -89,7 +83,6 @@ public class GameRunner {
                         visualizer.resetSelectionForCurrentPlayer(game);
                         visualizer.showTurnScreen(game);
                     }
-
                     break;
 
                 case SURRENDER:
