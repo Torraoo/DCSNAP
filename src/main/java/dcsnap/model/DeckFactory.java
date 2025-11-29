@@ -26,8 +26,8 @@ public final class DeckFactory {
         deck.add(CardFactory.createBeastBoy());
         deck.add(CardFactory.createCyborg());
 
-        deck.add(CardFactory.createStarfire());
-        deck.add(CardFactory.createStarfire());
+        deck.add(CardFactory.createRaven());
+        deck.add(CardFactory.createAquaman());
 
         return deck;
     }
