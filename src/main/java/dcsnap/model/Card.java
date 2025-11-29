@@ -2,21 +2,36 @@ package dcsnap.model;
 
 import dcsnap.ability.Ability;
 
+import java.util.List;
+
+
 public class Card implements Target {
     private final String name;
+    private final String description;
     private final int basePower;
     private final int baseCost;
     private int power;
     private int cost;
-    private Ability ability;
+    private List<Ability> abilities;
 
-    public Card(String name,int power,int cost,Ability ability){
+    public Card(String name,String description,int power,int cost,Ability ability){
         this.name = name;
+        this.description = description;
         this.power = power;
         this.cost = cost;
         this.basePower = power;
         this.baseCost = cost;
-        this.ability = ability;
+        this.abilities = List.of(ability);
+    }
+
+    public Card(String name,String description, int power,int cost,List<Ability> ability){
+        this.name = name;
+        this.description = description;
+        this.power = power;
+        this.cost = cost;
+        this.basePower = power;
+        this.baseCost = cost;
+        this.abilities = ability;
     }
 
     public String getName(){
@@ -41,8 +56,8 @@ public class Card implements Target {
         return power;
     }
 
-    public Ability getAbility() {
-        return ability;
+    public List<Ability> getAbilities() {
+        return abilities;
     }
 
     public void setCost(int cost) {
@@ -51,7 +66,7 @@ public class Card implements Target {
 
     public void setAbility(Ability ability) {
 
-        this.ability = ability;
+        this.abilities = List.of(ability);
     }
 
     public void setPower(int power) {
@@ -59,6 +74,11 @@ public class Card implements Target {
     }
 
     public void activate(Game game){
+        for (Ability ability : abilities)
         ability.activate(game,this);
+    }
+
+    public String getDescription() {
+        return description;
     }
 }
