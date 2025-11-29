@@ -23,11 +23,13 @@ public final class DeckFactory {
         deck.add(CardFactory.createGreenArrow());
         deck.add(CardFactory.createStarfire());
 
-        deck.add(CardFactory.createStarfire());
-        deck.add(CardFactory.createStarfire());
+        deck.add(CardFactory.createBeastBoy());
+        deck.add(CardFactory.createCyborg());
 
-        deck.add(CardFactory.createStarfire());
-        deck.add(CardFactory.createStarfire());
+        deck.add(CardFactory.createRaven());
+        deck.add(CardFactory.createAquaman());
+        deck.add(CardFactory.createPoisonIvy());
+        deck.add(CardFactory.createDeathstroke());
 
         return deck;
     }

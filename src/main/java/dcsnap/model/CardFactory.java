@@ -85,7 +85,7 @@ public class CardFactory {
         return new Card(
                 "Wonder Woman",
                 "Other allied cards here gain +3 Power, -5 power",
-                5, 5,abilities
+                5, 2,abilities
 
         );
     }
@@ -131,22 +131,6 @@ public class CardFactory {
     }
 
 
-    public static Card createRobin() {
-        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
-
-        Ability ability = new Ability(
-                effect,
-                new MySideLocationTargetSelector(),
-                new NotItselfTargetCondition()
-        );
-
-        return new Card(
-                "Robin (Dick Grayson)",
-                "Gives +1 Power to all other allied cards here.",
-                2, 1,
-                List.of(ability)
-        );
-    }
 
     public static Card createStarfire(){
         Effect effect = new DestroyEffect();
@@ -164,7 +148,145 @@ public class CardFactory {
         );
     }
 
+    public static Card createBeastBoy(){
+        Effect effect = new SummonCardEffect(new Card("Gorilla","No Ability",7,5,Ability.NO_ABILITY));
+        Ability ability = new Ability(
+                effect,
+                new RandomEligibleLocationTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+        return new Card("Beast Boy",
+                "Plays a Gorilla in a random location",1,5,
+                List.of(ability)
+
+        );
+    }
+
+    public static Card createCyborg(){
+        Effect effect1 = new ChangePlayerMaxEnergyEffect(ChangeType.ADD,-1);
+        Ability ability1 = new Ability(
+                effect1,
+                new MyPlayerTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+        Effect effect2 = new ChangePowerEffect(ChangeType.ADD,8);
+        Ability ability2 = new Ability(
+                effect2,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+        return new Card("Cyborg",
+                "Get minus one max energy and gain 8 power",1,2,
+                List.of(ability1,ability2)
+
+        );
+    }
+
+    public static Card createRaven() {
+        Effect debuff = new ChangePowerEffect(ChangeType.ADD, -2);
+
+        Ability ability = new Ability(
+                debuff,
+                new BothSidesLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Raven",
+                "On Reveal: Give -2 Power to all other cards here.",
+                1, 1,
+                List.of(ability)
+        );
+    }
+
+        public static Card createAquaman() {
+            Effect buffBoard = new ChangePowerEffect(ChangeType.ADD, 1);
+            Effect buffHand = new ChangePowerEffect(ChangeType.ADD, 1);
+
+            Ability abilityBoard = new Ability(
+                    buffBoard,
+                    new MySideLocationTargetSelector(),
+                    new NotItselfTargetCondition()
+            );
+
+            Ability abilityHand = new Ability(
+                    buffHand,
+                    new MyHandTargetSelector(),
+                    new AlwaysTrueTargetCondition()
+            );
+
+            return new Card(
+                    "Aquaman",
+                    "On Reveal: Give +1 Power to other allied cards here and to all cards in your hand.",
+                    3, 2,
+                    List.of(abilityBoard, abilityHand)
+            );
+        }
+            public static Card createDeathstroke() {
+                Effect destroy = new DestroyEffect();
+
+                TargetCondition weakEnemy =
+                        new ComparePowerTargetCondition(ComparisonType.LESS, 4);
+
+                Ability ability = new Ability(
+                        destroy,
+                        new OpponentSideTargetSelector(),
+                        weakEnemy
+                );
+
+                return new Card(
+                        "Deathstroke",
+                        "Destroy all enemy cards here with 3 or less Power.",
+                        4, 3,
+                        List.of(ability)
+                );
+            }
+
+            public static Card createPoisonIvy() {
+                Effect tax = new ChangeCostEffect(ChangeType.ADD, 1);
+
+                Ability ability = new Ability(
+                        tax,
+                        new OpponentHandTargetSelector(),
+                        new AlwaysTrueTargetCondition()
+                );
+
+                return new Card(
+                        "Poison Ivy",
+                        "Increase the cost of all cards in your opponent's hand by 1.",
+                        3, 2,
+                        List.of(ability)
+                );
+            }
+
+
+    public static Card createDarkseid() {
+        Effect reduceEnemyMaxEnergy =
+                new ChangePlayerMaxEnergyEffect(ChangeType.ADD, -1);
+
+        Ability ability1 = new Ability(
+                reduceEnemyMaxEnergy,
+                new OtherPlayerTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        Effect selfBuff = new ChangePowerEffect(ChangeType.ADD, 6);
+
+        Ability ability2 = new Ability(
+                selfBuff,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Darkseid",
+                "Your opponent gets -1 max Energy. Darkseid gains +6 Power.",
+                6, 5,
+                List.of(ability1, ability2)
+        );
+    }
+        }
 
 
 
-}
+
