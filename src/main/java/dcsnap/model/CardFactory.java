@@ -131,4 +131,41 @@ public class CardFactory {
     }
 
 
+    public static Card createRobin() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Robin (Dick Grayson)",
+                "Gives +1 Power to all other allied cards here.",
+                2, 1,
+                List.of(ability)
+        );
+    }
+
+    public static Card createStarfire(){
+        Effect effect = new DestroyEffect();
+
+        Ability ability = new Ability(
+                effect,
+                new SelectSelf(),
+                new RandomizeTargetCondition(25)
+        );
+        return new Card(
+                "StarFire",
+                "Has a 25% Chance of destroying itself",
+                6, 1,
+                List.of(ability)
+        );
+    }
+
+    public static Card createBeastBoy(){
+
+    }
+
 }

@@ -21,13 +21,13 @@ public final class DeckFactory {
         deck.add(CardFactory.createBatman());
         deck.add(CardFactory.createFlash());
         deck.add(CardFactory.createGreenArrow());
-        deck.add(new Card("Runner 1/3","No ability",  1, 2, Ability.NO_ABILITY));
+        deck.add(CardFactory.createStarfire());
 
-        deck.add(new Card("Tank 4/7","No ability",    4, 3, Ability.NO_ABILITY));
-        deck.add(new Card("Tank 4/7",    "No ability",4, 3, Ability.NO_ABILITY));
+        deck.add(CardFactory.createStarfire());
+        deck.add(CardFactory.createStarfire());
 
-        deck.add(new Card("Peasant 0/1", "No ability",1, 0, Ability.NO_ABILITY));
-        deck.add(new Card("Peasant 0/1","No ability", 1, 0, Ability.NO_ABILITY));
+        deck.add(CardFactory.createStarfire());
+        deck.add(CardFactory.createStarfire());
 
         return deck;
     }
