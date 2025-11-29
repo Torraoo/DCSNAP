@@ -35,8 +35,9 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void init() {
+    public void init() throws Exception {
         screen.setCursorPosition(null);
+        screen.clear();
     }
 
     @Override
@@ -73,6 +74,7 @@ public class LanternaVisualizer implements GameVisualizer {
         if (xStart < 0) xStart = 0;
 
         drawBoard(g, game, boardTop, boardBottom, colWidth, xStart);
+
         drawHand(g, current, handRow, width);
 
         String elixir = "Energy: " + current.getCurrentenergy() + " / " + current.getMaxenergy();
@@ -87,7 +89,6 @@ public class LanternaVisualizer implements GameVisualizer {
 
         try {
             screen.refresh();
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -106,6 +107,10 @@ public class LanternaVisualizer implements GameVisualizer {
                 char c = key.getCharacter();
 
                 if (c == 'i' || c == 'I') {
+                    if (game.isRevealing()) {
+                        return null;
+                    }
+
                     Player current = game.getTurnManager().getCurrentPlayer();
                     List<Card> hand = current.getHand();
 
@@ -192,7 +197,7 @@ public class LanternaVisualizer implements GameVisualizer {
     }
 
     @Override
-    public void close() {}
+    public void close() throws Exception {}
 
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
@@ -266,7 +271,6 @@ public class LanternaVisualizer implements GameVisualizer {
             drawBoardCardsInGrid(g, p1Cards, colX, p1NearRow, colWidth, false);
         }
     }
-
 
     private void drawBoardCardsInGrid(TextGraphics g, List<Card> cards, int colX, int nearRow, int colWidth, boolean upside) {
 
@@ -554,7 +558,7 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.refresh();
 
-        KeyStroke key = screen.readInput();
+        screen.readInput();
     }
 
     @Override
@@ -605,6 +609,91 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.refresh();
         screen.readInput();
+    }
+
+    @Override
+    public void showRevealStageStart(Game game) throws Exception {
+
+        TurnManager tm = game.getTurnManager();
+        int revealRound = tm.getRoundNumber();
+
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        int width = size.getColumns();
+        int rows  = size.getRows();
+
+        String header = "Round " + revealRound + "  |  Reveal Stage";
+        String center = "Reveal Stage";
+        String prompt1 = "Press any key";
+
+        int headerRow = 1;
+        int centerY = rows / 2;
+
+        g.putString(Math.max(0, (width - header.length()) / 2), headerRow, header);
+        g.putString(Math.max(0, (width - center.length()) / 2), centerY, center);
+        g.putString(Math.max(0, (width - prompt1.length()) / 2), rows - 2, prompt1);
+
+        screen.refresh();
+        screen.readInput();
+
+        drawRevealBoard(game, revealRound,
+                "Press a key to reveal and activate the cards");
+        screen.readInput(); // espera tecla
+
+        while (game.isRevealing() && !game.isFinished()) {
+            game.nextReveal();
+            drawRevealBoard(game, revealRound, "Revealing...");
+            try { Thread.sleep(350); } catch (InterruptedException ignored) {}
+        }
+
+        if (game.isFinished()) {
+            return;
+        }
+
+        drawRevealBoard(game, revealRound, "Press any key to continue");
+        screen.readInput();
+    }
+
+    @Override
+    public void showRevealStageEnd(Game game) throws Exception {
+    }
+
+    private void drawRevealBoard(Game game, int round, String bottomText) {
+        screen.clear();
+        TextGraphics g = screen.newTextGraphics();
+        TerminalSize size = screen.getTerminalSize();
+
+        int width = size.getColumns();
+        int rows  = size.getRows();
+
+        String header = "Round " + round + "  |  Reveal Stage";
+        int headerRow = 1;
+        g.putString(Math.max(0, (width - header.length()) / 2), headerRow, header);
+
+        int boardTop    = headerRow + 2;
+        int boardBottom = rows - 4;
+
+        int margin = 2;
+        int availableWidth = width - 2 * margin;
+        int colWidth = availableWidth / 3;
+        int minColWidth = 2 * BOARD_CARD_WIDTH + BOARD_CARD_SPACING;
+        if (colWidth < minColWidth) colWidth = minColWidth;
+        int xStart = margin + (availableWidth - colWidth * 3) / 2;
+        if (xStart < 0) xStart = 0;
+
+        drawBoard(g, game, boardTop, boardBottom, colWidth, xStart);
+
+        if (bottomText != null && !bottomText.isEmpty()) {
+            g.putString(Math.max(0, (width - bottomText.length()) / 2), rows - 2, bottomText);
+        }
+
+        try {
+            screen.refresh();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private TextColor getCostColor(Card c) {
