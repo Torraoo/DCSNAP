@@ -1,6 +1,9 @@
 package dcsnap.model;
 
 import dcsnap.ability.Ability;
+import dcsnap.ability.ChangeType;
+import dcsnap.ability.effect.*;
+import dcsnap.ability.targeting.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +15,16 @@ public final class DeckFactory {
     public static List<Card> createTestDeck() {
         List<Card> deck = new ArrayList<>();
 
-        deck.add(new Card("Grunt 1/2",   1, 2, Ability.NO_ABILITY));
-        deck.add(new Card("Grunt 1/2",   1, 2, Ability.NO_ABILITY));
+        Effect bounce = new BounceEffect();
+        Effect doublep = new ChangePowerEffect(ChangeType.MULTIPLY,2);
+        TargetSelector eu = new SelectSelf();
+        TargetCondition t = new AlwaysTrueTargetCondition();
+        Ability bat = new Ability(List.of(doublep,bounce),"ola",eu,t);
+        Effect adc = new ChangePowerEffect(ChangeType.ADD,2);
+        TargetSelector todos = new AllCardsTargetSelector();
+        Ability abc = new Ability(adc,"ola",todos,t);
+        deck.add(new Card("Batman",   1, 0, bat));
+        deck.add(new Card("Superman",   1, 0, abc));
 
         deck.add(new Card("Guard 2/3",   2, 3, Ability.NO_ABILITY));
         deck.add(new Card("Guard 2/3",   2, 3, Ability.NO_ABILITY));

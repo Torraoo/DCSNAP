@@ -32,6 +32,14 @@ public class GameRunner {
         boolean running = true;
 
         while (running && !game.isFinished()) {
+
+            if (game.isRevealing()) {
+                game.nextReveal();
+                visualizer.render(game);
+                try { Thread.sleep(350); } catch (InterruptedException ignored) {}
+                continue;
+            }
+
             visualizer.render(game);
 
             UserAction action = visualizer.pollInput(game);

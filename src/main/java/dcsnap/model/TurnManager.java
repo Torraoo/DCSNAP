@@ -64,8 +64,14 @@ public class TurnManager {
     }
 
     public void startRevealPhase() {
+
+        if (cardsPlayedThisRound.isEmpty()) {
+            nextTurn();
+            return;
+        }
         revealing = true;
         revealIndex = 0;
+
     }
 
     private boolean hasMoreReveals() {
