@@ -34,7 +34,7 @@ public class MyPlayerTargetSelectorTest {
 
         assertEquals(1, targets.size());
         assertEquals(expectedPlayer, targets.get(0));
-        assertTrue(targets.get(0), instanceof Player);
+        assertTrue(targets.get(0) instanceof Player);
     }
 
     @Test
