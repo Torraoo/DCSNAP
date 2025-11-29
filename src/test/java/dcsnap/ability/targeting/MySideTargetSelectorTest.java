@@ -33,16 +33,26 @@ public class MySideTargetSelectorTest {
     void SelectAllOfMyCards(){
         Card cardA = mock(Card.class);
         Card cardB = mock(Card.class);
-        List<Card> myCards = List.of(cardA, cardB, source);
+        List<Card> myCards = List.of(cardA, cardB);
         when(board.getCards(owner)).thenReturn(myCards);
 
         List<Target> targets = selector.selectTargets(game, source);
 
-        assertEquals(3, targets.size());
+        assertEquals(2, targets.size());
         assertEquals(cardA, targets.get(0));
         assertEquals(cardB, targets.get(1));
-        assertEquals(source, targets.get(2));
         //Verifica se todas as cartas do owner foram selecionads (estão na lista targets)
     }
 
+    @Test
+    void selectNoOwnerCardsOnBoard() {
+        when(game.getOwnerof(source)).thenReturn(null);
+
+        List<Target> targets = selector.selectTargets(game, source);
+
+        assertEquals(0, targets.size());
+        verify(board, never()).getCards(any());
+        //caso o owner não tenha cartas jogadas, então verifica se as cartas selecionadas são 0
+
+    }
 }

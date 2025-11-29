@@ -45,7 +45,7 @@ public class AllCardsTargetSelectorTest {
     }
 
     @Test
-    void SelectWithNoCardsOnBoard(){
+    void SelectNoCardsOnBoard(){
         when(board.getAllCards()).thenReturn(List.of());
 
         List<Target> targets = selector.selectTargets(game, source);
