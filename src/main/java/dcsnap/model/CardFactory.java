@@ -400,6 +400,78 @@ public class CardFactory {
     }
 
 
+    public static Card createMadHatter(){
+
+        Effect effect = new DrawCardEffect();
+        Ability ability = new Ability(
+                effect,
+                new OtherPlayerTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Mad Hatter",
+                "Your Opponent draws a Card",
+                5, 1,
+                List.of(ability)
+        );
+    }
+
+    public static Card createGreenLantern() {
+        Effect buffCheapHandCards =
+                new ChangePowerEffect(ChangeType.ADD, 1);
+
+        Ability ability = new Ability(
+                buffCheapHandCards,
+                new MyHandTargetSelector(),
+                new CompareCostTargetCondition(ComparisonType.LESS, 3)
+        );
+
+        return new Card(
+                "Green Lantern",
+                "Give +1 Power to all cards in your hand that cost 1 or 2.",
+                3, 3,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createCatwoman() {
+        Effect scaleWithOppHand =
+                new ChangePowerForEachEffect(ChangeType.ADD, 1);
+
+        Ability ability = new Ability(
+                scaleWithOppHand,
+                new OpponentHandTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Catwoman",
+                "Gain +1 Power for each card in your opponent's hand.",
+                1, 2,
+                List.of(ability)
+        );
+    }
+
+    public static Card createPenguin() {
+        Effect taxExpensive =
+                new ChangeCostEffect(ChangeType.ADD, 1);
+
+        Ability ability = new Ability(
+                taxExpensive,
+                new OpponentHandTargetSelector(),
+                new CompareCostTargetCondition(ComparisonType.MORE, 3)
+        );
+
+        return new Card(
+                "Penguin",
+                "Increase the cost of all cards in your opponent's hand that cost 4 or more by 1.",
+                6, 3,
+                List.of(ability)
+        );
+    }
+
 }
 
 

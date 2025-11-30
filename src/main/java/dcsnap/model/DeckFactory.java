@@ -22,10 +22,8 @@ public final class DeckFactory {
         deck.add(CardFactory.createFlash());
         deck.add(CardFactory.createGreenArrow());
         deck.add(CardFactory.createStarfire());
-
         deck.add(CardFactory.createBeastBoy());
         deck.add(CardFactory.createCyborg());
-
         deck.add(CardFactory.createRaven());
         deck.add(CardFactory.createAquaman());
         deck.add(CardFactory.createPoisonIvy());
@@ -36,8 +34,7 @@ public final class DeckFactory {
         deck.add(CardFactory.createBlackAdam());
         deck.add(CardFactory.createLexLuthor());
         deck.add(CardFactory.createHarleyQuinn());
-
-
+        deck.add(CardFactory.createMadHatter());
         return deck;
     }
 }
