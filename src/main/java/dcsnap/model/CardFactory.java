@@ -365,6 +365,23 @@ public class CardFactory {
                 List.of(ability1,ability2)
         );
     }
+
+    public static Card createLexLuthor(){
+        Effect effect = new ChangePowerEffect(ChangeType.SET,0);
+
+        Ability ability = new Ability(
+                effect,
+            new BothSidesLocationTargetSelector(),
+                new ComparePowerToBaseTargetCondition(ComparisonType.MORE));
+
+
+        return new Card(
+                "Lex Luthor",
+                "Set the power of sll buffed cards here to 0",
+                0, 6,
+                List.of(ability)
+        );
+    }
 }
 
 
