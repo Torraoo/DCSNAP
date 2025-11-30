@@ -30,6 +30,11 @@ public final class DeckFactory {
         deck.add(CardFactory.createAquaman());
         deck.add(CardFactory.createPoisonIvy());
         deck.add(CardFactory.createDeathstroke());
+        deck.add(CardFactory.createTwoFace());
+        deck.add(CardFactory.createDarkseid());
+        deck.add(CardFactory.createReverseFlash());
+        deck.add(CardFactory.createBlackAdam());
+
 
         return deck;
     }

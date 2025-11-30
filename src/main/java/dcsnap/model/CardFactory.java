@@ -285,7 +285,87 @@ public class CardFactory {
                 List.of(ability1, ability2)
         );
     }
-        }
+
+    public static Card createTwoFace() {
+        Effect moveToOtherSide =
+                new GoToOtherSideEffect();
+
+        Ability ability1 = new Ability(
+                moveToOtherSide,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+
+        return new Card(
+                "TwoFace",
+                "Switch sides",
+                -3, 2,
+                List.of(ability1)
+        );
+    }
+
+    public static Card createBlackAdam() {
+        Effect moveToOtherSide =
+                new GoToOtherSideEffect();
+
+        Ability ability1 = new Ability(
+                moveToOtherSide,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+
+        return new Card(
+                "BlackAdam",
+                "Switch sides",
+                -8, 4,
+                List.of(ability1)
+        );
+    }
+
+    public static Card createScarecrow() {
+        Effect weaken = new ChangePowerEffect(ChangeType.ADD, -1);
+
+        Ability ability = new Ability(
+                weaken,
+                new OpponentSideTargetSelector(),
+                new AlwaysTrueTargetCondition());
+
+        return new Card(
+                "Scarecrow",
+                "Give all enemy cards on the board -1 Power.",
+                3, 2,
+                List.of(ability)
+        );
+    }
+
+
+    public static Card createReverseFlash(){
+        Effect effect1 = new ChangePowerForEachEffect(ChangeType.ADD, 2);
+
+        Ability ability1 = new Ability(
+                effect1,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition());
+
+
+        Effect effect2 = new DestroyEffect();
+
+        Ability ability2 = new Ability(
+                effect2,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition());
+
+
+        return new Card(
+                "ReverseFlash",
+                "Destroy all allied cards here +2 power for each",
+                3, 2,
+                List.of(ability1,ability2)
+        );
+    }
+}
 
 
 
