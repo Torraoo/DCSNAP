@@ -1,7 +1,5 @@
 package dcsnap.model;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 import java.util.List;
 
 import dcsnap.ability.Ability;
@@ -471,6 +469,77 @@ public class CardFactory {
                 List.of(ability)
         );
     }
+
+    public static Card createNightwing() {
+        Effect selfBuff = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability abilityBuff = new Ability(
+                selfBuff,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        Effect bounceAllies = new BounceEffect();
+
+        Ability abilityBounce = new Ability(
+                bounceAllies,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        return new Card(
+                "Nightwing",
+                "Gain +2 Power. Return all other allied cards here to your hand.",
+                3, 3,
+                List.of(abilityBuff, abilityBounce)
+        );
+    }
+
+
+    public static Card createBatgirl() {
+        Effect buffAllies = new ChangePowerEffect(ChangeType.ADD, 2);
+
+        Ability abilityBuff = new Ability(
+                buffAllies,
+                new MySideLocationTargetSelector(),
+                new NotItselfTargetCondition()
+        );
+
+        Effect bounceSelf = new BounceEffect();
+
+        Ability abilityBounceSelf = new Ability(
+                bounceSelf,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Batgirl",
+                "Give +2 Power to other allied cards here. Return Batgirl to your hand.",
+                2, 2,
+                List.of(abilityBuff, abilityBounceSelf)
+        );
+    }
+
+    public static Card createSupergirl() {
+        Effect scaleEffect =
+                new ChangePowerForEachEffect(ChangeType.ADD, 2);
+
+        Ability ability = new Ability(
+                scaleEffect,
+                new OpponnentSideLocationSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Supergirl",
+                "Gain +2 Power for each enemy card here.",
+                2, 3,
+                List.of(ability)
+        );
+    }
+
+
 
 }
 

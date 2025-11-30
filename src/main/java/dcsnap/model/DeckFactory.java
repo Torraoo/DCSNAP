@@ -6,6 +6,7 @@ import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public final class DeckFactory {
@@ -35,6 +36,13 @@ public final class DeckFactory {
         deck.add(CardFactory.createLexLuthor());
         deck.add(CardFactory.createHarleyQuinn());
         deck.add(CardFactory.createMadHatter());
-        return deck;
+        deck.add(CardFactory.createGreenLantern());
+        deck.add(CardFactory.createCatwoman());
+        deck.add(CardFactory.createPenguin());
+        deck.add(CardFactory.createNightwing());
+        deck.add(CardFactory.createBatgirl());
+        deck.add(CardFactory.createSupergirl());
+        Collections.shuffle(deck);
+        return deck.subList(0,12);
     }
 }

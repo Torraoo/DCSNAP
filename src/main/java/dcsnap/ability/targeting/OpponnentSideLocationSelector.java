@@ -5,7 +5,7 @@ import dcsnap.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OponnentSideLocationSelector implements TargetSelector{
+public class OpponnentSideLocationSelector implements TargetSelector{
 
     @Override
     public List<Target> selectTargets(Game game, Card source) {
