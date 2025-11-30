@@ -93,6 +93,13 @@ Cards being revealed in order, triggering their abilities.
 Final board state and the winning player.
 ![Game Over](img/GameOver.png)
 
+#### **ERROR- Not Enough Energy**
+Shown when the player tries to play a card without sufficient energy.
+![img.png](img.png)
+
+#### **ERROR- Full Location**
+Shown when the player tries to play a card in a location that has no remaining space.
+![img_1.png](img_1.png)
 ---
 
 ## PLANNED FEATURES
