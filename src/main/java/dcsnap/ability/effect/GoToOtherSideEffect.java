@@ -1,8 +1,6 @@
 package dcsnap.ability.effect;
 
 import dcsnap.model.*;
-import dcsnap.model.Location;
-import dcsnap.ability.effect.Effect;
 
 public class GoToOtherSideEffect implements Effect {
 
@@ -18,16 +16,19 @@ public class GoToOtherSideEffect implements Effect {
                 ? game.getPlayer2()
                 : game.getPlayer1();
 
-        Location originalLocation = game.getBoard().getLocationOf(targetCard);
-        if(originalLocation.playCard(newOwner, targetCard)){
-            game.getBoard().removeCard(targetCard);
+        Board board = game.getBoard();
+        Location originalLocation = board.getLocationOf(targetCard);
+
+        if (originalLocation == null) return;
+
+        if (!originalLocation.hasSpace(newOwner)) return;
+
+        board.removeCard(targetCard);
+
+        boolean placed = originalLocation.playCard(newOwner, targetCard);
+
+        if (!placed) {
+            originalLocation.playCard(oldOwner, targetCard);
         }
-
-
-
-
-
-
-
     }
 }
