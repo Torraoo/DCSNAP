@@ -48,6 +48,13 @@ public class LanternaVisualizer implements GameVisualizer {
     public void render(Game game) {
         screen.doResizeIfNecessary();
         screen.clear();
+
+        if (showErrorPopup) {
+            drawErrorPopup(screen.newTextGraphics());
+            try { screen.refresh(); } catch (Exception ignored) {}
+            return;
+        }
+
         TextGraphics g = screen.newTextGraphics();
 
         TerminalSize size = screen.getTerminalSize();
@@ -102,9 +109,20 @@ public class LanternaVisualizer implements GameVisualizer {
 
     @Override
     public UserAction pollInput(Game game) {
+
         try {
             KeyStroke key = screen.readInput();
             if (key == null) return null;
+
+            if (showErrorPopup) {
+                if (key.getKeyType() == KeyType.Character &&
+                        (key.getCharacter() == 'c' || key.getCharacter() == 'C')) {
+
+                    showErrorPopup = false;
+                    return null;
+                }
+                return null;
+            }
 
             if (key.getKeyType() == KeyType.EOF)
                 return UserAction.surrender();
@@ -625,6 +643,29 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.readInput();
     }
+
+    private void drawErrorPopup(TextGraphics g) {
+        TerminalSize size = screen.getTerminalSize();
+
+        int boxWidth = 40;
+        int boxHeight = 7;
+
+        int x = (size.getColumns() - boxWidth) / 2;
+        int y = (size.getRows() - boxHeight) / 2;
+
+        g.setBackgroundColor(TextColor.ANSI.RED);
+        g.setForegroundColor(TextColor.ANSI.WHITE);
+
+        for (int row = 0; row < boxHeight; row++) {
+            g.putString(x, y + row, " ".repeat(boxWidth));
+        }
+
+        g.putString(x + 2, y + 2, errorMessage);
+        g.putString(x + 2, y + boxHeight - 2, "[C] close");
+
+        g.setBackgroundColor(TextColor.ANSI.DEFAULT);
+    }
+
 
     @Override
     public void showTurnScreen(Game game) throws Exception {
