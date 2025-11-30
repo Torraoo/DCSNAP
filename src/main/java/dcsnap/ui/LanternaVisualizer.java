@@ -652,7 +652,6 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.readInput();
     }
 
-    // Reveal stage como já tinhas (sem alterações de lógica)
     @Override
     public void showRevealStageStart(Game game) throws Exception {
         TurnManager tm = game.getTurnManager();
@@ -667,35 +666,42 @@ public class LanternaVisualizer implements GameVisualizer {
 
         String header = "Round " + round + "  |  Reveal Stage";
         String center = "Reveal Stage";
-        String prompt1 = "Press any key";
+        String prompt = "Press any key to start reveal";
 
         int headerRow = 1;
-        int centerY = rows / 2;
+        int centerY   = rows / 2;
 
         g.putString(Math.max(0, (width - header.length()) / 2), headerRow, header);
         g.putString(Math.max(0, (width - center.length()) / 2), centerY, center);
-        g.putString(Math.max(0, (width - prompt1.length()) / 2), rows - 2, prompt1);
+        g.putString(Math.max(0, (width - prompt.length()) / 2), rows - 2, prompt);
 
         screen.refresh();
         screen.readInput();
 
-        drawRevealBoard(game, round, "Press a key to reveal and activate the cards", true);
-        screen.readInput();
-
-        drawRevealBoard(game, round, "Press a key to activate the cards", false);
-        screen.readInput();
+        drawRevealBoard(game, round, "Revealing cards...", true);
+        screen.refresh();
+        try { Thread.sleep(750); } catch (InterruptedException ignored) {}
 
         while (game.isRevealing() && !game.isFinished()) {
             game.nextReveal();
-            drawRevealBoard(game, round, "Revealing...", false);
-            try { Thread.sleep(350); } catch (InterruptedException ignored) {}
+            drawRevealBoard(game, round, "Revealing cards...", true);
+            screen.refresh();
+
+            try { Thread.sleep(850); } catch (InterruptedException ignored) {}
         }
 
-        if (game.isFinished()) return;
+        if (game.isFinished()) {
+            drawRevealBoard(game, round, "Press any key to see the winner", false);
+            screen.refresh();
+            screen.readInput();
+            return;
+        }
 
         drawRevealBoard(game, round, "Press any key to continue", false);
+        screen.refresh();
         screen.readInput();
     }
+
 
     @Override
     public void showRevealStageEnd(Game game) throws Exception {
@@ -740,7 +746,6 @@ public class LanternaVisualizer implements GameVisualizer {
         }
     }
 
-    // ---------- POPUP DE ERRO ----------
 
     @Override
     public void showErrorMessage(String message) throws Exception {
