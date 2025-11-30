@@ -95,4 +95,22 @@ public class GoToOtherSideEffectTest {
 
         // Verifica se nada acontece se o alvo não for uma Card.
     }
+
+    @Test
+    void activate_PlacementFails_RollsBackCard(){
+        when(game.getOwnerof(targetCard)).thenReturn(p1);
+        Player oldOwner = p1;
+        Player newOwner = p2;
+
+        when(location.hasSpace(newOwner)).thenReturn(true);
+        when(location.playCard(newOwner, targetCard)).thenReturn(false);
+
+        effect.activate(game, source, targetCard);
+
+        verify(board, times(1)).removeCard(targetCard);
+        verify(location, times(1)).playCard(newOwner, targetCard);
+        verify(location, times(1)).playCard(oldOwner, targetCard);
+
+        // Verifica se a jogada falha no destino e faz o rollback para o dono original.
+    }
 }

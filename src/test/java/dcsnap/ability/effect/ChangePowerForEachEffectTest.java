@@ -34,12 +34,32 @@ public class ChangePowerForEachEffectTest {
     }
 
     @Test
+    void activate_AddType_DecrementsSourcePowerToNegative(){
+        when(source.getPower()).thenReturn(3);
+        ChangePowerForEachEffect effect = new ChangePowerForEachEffect(ChangeType.ADD, -5);
+        effect.activate(game, source, target);
+        verify(source).setPower(3 - 5);
+
+        // Verifica se a carta source tem o seu poder decrementado para um valor negativo.
+    }
+
+    @Test
     void activate_MultiplyType_MultipliesSourcePower(){
         ChangePowerForEachEffect effect = new ChangePowerForEachEffect(ChangeType.MULTIPLY, 2);
         effect.activate(game, source, target);
         verify(source).setPower(INITIAL_POWER * 2);
 
         // Verifica se o poder da carta source é multiplicado pelo amount.
+    }
+
+    @Test
+    void activate_MultiplyType_MultipliesByZero(){
+        when(source.getPower()).thenReturn(10);
+        ChangePowerForEachEffect effect = new ChangePowerForEachEffect(ChangeType.MULTIPLY, 0);
+        effect.activate(game, source, target);
+        verify(source).setPower(0);
+
+        // Verifica se a multiplicação por zero resulta em 0 de poder.
     }
 
     @Test

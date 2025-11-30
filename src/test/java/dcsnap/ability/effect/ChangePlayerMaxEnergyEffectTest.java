@@ -42,6 +42,26 @@ public class ChangePlayerMaxEnergyEffectTest {
     }
 
     @Test
+    void activate_MultiplyType_MultipliesByZero(){
+        when(target.getMaxenergy()).thenReturn(5);
+        ChangePlayerMaxEnergyEffect effect = new ChangePlayerMaxEnergyEffect(ChangeType.MULTIPLY, 0);
+        effect.activate(game, source, target);
+        verify(target).setMaxenergy(0);
+
+        // Verifica se a multiplicação por zero resulta em 0 MaxEnergy.
+    }
+
+    @Test
+    void activate_MultiplyType_MultipliesByOne(){
+        when(target.getMaxenergy()).thenReturn(5);
+        ChangePlayerMaxEnergyEffect effect = new ChangePlayerMaxEnergyEffect(ChangeType.MULTIPLY, 1);
+        effect.activate(game, source, target);
+        verify(target).setMaxenergy(5);
+
+        // Verifica se a multiplicação por um não altera o MaxEnergy.
+    }
+
+    @Test
     void activate_SetType_SetsMaxEnergy(){
         ChangePlayerMaxEnergyEffect effect = new ChangePlayerMaxEnergyEffect(ChangeType.SET, 5);
         effect.activate(game, source, target);

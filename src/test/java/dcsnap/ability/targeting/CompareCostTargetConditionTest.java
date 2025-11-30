@@ -51,6 +51,42 @@ public class CompareCostTargetConditionTest {
     }
 
     @Test
+    void matches_LESS_WhenCurrentIsBoundary() {
+        when(target.getCost()).thenReturn(AMOUNT - 1);
+        CompareCostTargetCondition condition = new CompareCostTargetCondition(ComparisonType.LESS, AMOUNT);
+        assertTrue(condition.matches(game, source, target));
+
+        // Testa se LESS retorna TRUE quando o custo é exatamente o limite inferior.
+    }
+
+    @Test
+    void matches_LESS_WhenCurrentIsEqual() {
+        when(target.getCost()).thenReturn(AMOUNT);
+        CompareCostTargetCondition condition = new CompareCostTargetCondition(ComparisonType.LESS, AMOUNT);
+        assertFalse(condition.matches(game, source, target));
+
+        // Testa se LESS retorna FALSE quando o custo é IGUAL ao limite.
+    }
+
+    @Test
+    void matches_MORE_WhenCurrentIsBoundary() {
+        when(target.getCost()).thenReturn(AMOUNT + 1);
+        CompareCostTargetCondition condition = new CompareCostTargetCondition(ComparisonType.MORE, AMOUNT);
+        assertTrue(condition.matches(game, source, target));
+
+        // Testa se MORE retorna TRUE quando o custo é exatamente o limite superior.
+    }
+
+    @Test
+    void matches_MORE_WhenCurrentIsEqual() {
+        when(target.getCost()).thenReturn(AMOUNT);
+        CompareCostTargetCondition condition = new CompareCostTargetCondition(ComparisonType.MORE, AMOUNT);
+        assertFalse(condition.matches(game, source, target));
+
+        // Testa se MORE retorna FALSE quando o custo é IGUAL ao limite.
+    }
+
+    @Test
     void doesNotMatch_LESS_WhenCurrentIsEqualOrHigher() {
         when(target.getCost()).thenReturn(3);
         CompareCostTargetCondition condition = new CompareCostTargetCondition(ComparisonType.LESS, AMOUNT);

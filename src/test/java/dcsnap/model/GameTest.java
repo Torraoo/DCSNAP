@@ -92,6 +92,37 @@ public class GameTest {
     }
 
     @Test
+    void tryPlayCard_InvalidHandIndex() {
+        when(turnManager.getCurrentPlayer()).thenReturn(p1);
+
+        PlayResult resultNegative = game.tryPlayCard(-1, 1);
+        assertEquals(PlayResult.INVALID, resultNegative);
+
+        p1.getHand().add(card);
+        PlayResult resultOOB = game.tryPlayCard(1, 1);
+        assertEquals(PlayResult.INVALID, resultOOB);
+
+        verify(turnManager, never()).cardPlayed(any());
+
+        // Verifica se retorna INVALID quando o índice da mão é inválido e se nada ocorreu no turnManager
+    }
+
+    @Test
+    void tryPlayCard_InvalidLocationIndex() {
+        when(turnManager.getCurrentPlayer()).thenReturn(p1);
+
+        PlayResult resultNegative = game.tryPlayCard(0, -1);
+        assertEquals(PlayResult.INVALID, resultNegative);
+
+        PlayResult resultOOB = game.tryPlayCard(0, 3);
+        assertEquals(PlayResult.INVALID, resultOOB);
+
+        verify(turnManager, never()).cardPlayed(any());
+
+        // Verifica se retorna INVALID quando o índice da localização é inválido e, desta forma, se nada ocorreu no turnManager
+    }
+
+    @Test
     void tryPlayCard_Success() throws Exception {
         int initialEnergy = 5;
         int cardCost = 3;
@@ -159,6 +190,23 @@ public class GameTest {
         verify(turnManager, never()).cardPlayed(any());
 
         // Verifica se falha ao jogar a carta se a localização estiver cheia.
+    }
+
+    @Test
+    void setupGame_InitializesDecksAndHands() {
+        Game realGame = new Game();
+
+        realGame.setupGame();
+
+        Player p1 = realGame.getPlayer1();
+        Player p2 = realGame.getPlayer2();
+
+        assertEquals(3, p1.getHand().size());
+        assertEquals(3, p2.getHand().size());
+
+        assertEquals(9, p1.getDeck().size());
+        assertEquals(9, p2.getDeck().size());
+        // Verifica se o deck foi preenchido (Deck de teste tem 12, menos 3 = 9)
     }
 
     @Test
