@@ -13,6 +13,15 @@ public class Card implements Target {
     private int power;
     private int cost;
     private List<Ability> abilities;
+    private boolean revealed = false;
+
+    public boolean isRevealed() {
+        return revealed;
+    }
+
+    public void setRevealed(boolean revealed) {
+        this.revealed = revealed;
+    }
 
     public Card(String name,String description,int power,int cost,Ability ability){
         this.name = name;

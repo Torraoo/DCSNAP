@@ -6,7 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import dcsnap.model.Player;
 
+<<<<<<<< HEAD:src/main/java/dcsnap/ability/targeting/OpponentSideLocationSelector.java
 public class OpponentSideLocationSelector implements TargetSelector{
+========
+public class OpponnentSideLocationSelector implements TargetSelector{
+>>>>>>>> master:src/main/java/dcsnap/ability/targeting/OpponnentSideLocationSelector.java
 
     @Override
     public List<Target> selectTargets(Game game, Card source) {
