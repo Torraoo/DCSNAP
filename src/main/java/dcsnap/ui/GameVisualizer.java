@@ -1,6 +1,9 @@
 package dcsnap.ui;
+
 import dcsnap.input.UserAction;
-import dcsnap.model.*;
+import dcsnap.model.Game;
+import dcsnap.model.Player;
+
 public interface GameVisualizer {
 
     void init() throws Exception;
@@ -18,4 +21,6 @@ public interface GameVisualizer {
 
     void showRevealStageStart(Game game) throws Exception;
     void showRevealStageEnd(Game game) throws Exception;
+
+    void showErrorMessage(String message) throws Exception;
 }
