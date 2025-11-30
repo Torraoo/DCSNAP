@@ -1,4 +1,4 @@
-package dcsnap;
+package dcsnap.model;
 
 import dcsnap.model.Card;
 import dcsnap.model.Location;
@@ -107,6 +107,9 @@ class LocationTest {
 
         when(c1.getPower()).thenReturn(3);
         when(c2.getPower()).thenReturn(5);
+
+        when(c1.isRevealed()).thenReturn(true);
+        when(c2.isRevealed()).thenReturn(true);
 
         location.playCard(p1, c1);
         location.playCard(p1, c2);

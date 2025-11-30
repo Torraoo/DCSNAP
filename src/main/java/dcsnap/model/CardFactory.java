@@ -527,7 +527,7 @@ public class CardFactory {
 
         Ability ability = new Ability(
                 scaleEffect,
-                new OpponnentSideLocationSelector(),
+                new OpponentSideLocationSelector(),
                 new AlwaysTrueTargetCondition()
         );
 

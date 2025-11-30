@@ -18,6 +18,7 @@ public class Player implements Target {
         this.hand = new ArrayList<>(MAX_HAND);
         this.deck = new ArrayList<>();
         this.maxenergy = 1;
+        this.currentenergy = 1;
     }
 
     public String getName(){
