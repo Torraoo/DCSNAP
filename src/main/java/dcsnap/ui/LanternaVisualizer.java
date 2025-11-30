@@ -312,26 +312,30 @@ public class LanternaVisualizer implements GameVisualizer {
         return cards.get(i);
     }
 
-    private boolean shouldDrawBack(Game game, Card c, RevealViewMode mode) {
+    private void drawBoardCard(TextGraphics g, Game game, Card c, int x, int y, RevealViewMode mode) {
         Player owner   = game.getOwnerof(c);
         Player current = game.getTurnManager().getCurrentPlayer();
 
         switch (mode) {
             case NORMAL:
-                return !c.isRevealed() && owner != current;
+                if (owner != current && !c.isRevealed()) {
+                    return;
+                }
+                drawBoardCardFace(g, c, x, y);
+                break;
+
             case REVEAL_BACKS_PENDING:
-                return !c.isRevealed();
+                if (!c.isRevealed()) {
+                    drawBoardCardBack(g, x, y);
+                } else {
+                    drawBoardCardFace(g, c, x, y);
+                }
+                break;
+
             case REVEAL_FACE_PENDING:
             default:
-                return false;
-        }
-    }
-
-    private void drawBoardCard(TextGraphics g, Game game, Card c, int x, int y, RevealViewMode mode) {
-        if (shouldDrawBack(game, c, mode)) {
-            drawBoardCardBack(g, x, y);
-        } else {
-            drawBoardCardFace(g, c, x, y);
+                drawBoardCardFace(g, c, x, y);
+                break;
         }
     }
 
@@ -421,7 +425,9 @@ public class LanternaVisualizer implements GameVisualizer {
         int n = hand.size();
 
         int totalWidth = n * CARD_WIDTH + (n - 1) * CARD_SPACING;
-        if (totalWidth > screenWidth) totalWidth = screenWidth;
+        if (totalWidth > screenWidth) {
+            totalWidth = screenWidth;
+        }
 
         int xStart = Math.max(0, (screenWidth - totalWidth) / 2);
         int yStart = row + 1;
@@ -662,12 +668,12 @@ public class LanternaVisualizer implements GameVisualizer {
         int width = size.getColumns();
         int rows  = size.getRows();
 
-        String header = "Round " + round + "  |  Reveal Stage";
-        String center = "Reveal Stage";
+        String header  = "Round " + round + "  |  Reveal Stage";
+        String center  = "Reveal Stage";
         String prompt1 = "Press any key";
 
         int headerRow = 1;
-        int centerY = rows / 2;
+        int centerY   = rows / 2;
 
         g.putString(Math.max(0, (width - header.length()) / 2), headerRow, header);
         g.putString(Math.max(0, (width - center.length()) / 2), centerY, center);
