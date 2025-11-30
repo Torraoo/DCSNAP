@@ -1,5 +1,7 @@
 package dcsnap.model;
 
+import dcsnap.PlayResult;
+
 import java.util.List;
 
 public class Game {
@@ -77,43 +79,36 @@ public class Game {
         turnManager.finishPlaying(turnManager.getCurrentPlayer());
     }
 
-    public void playCardFromHand(int handIndex, int locationIndex) {
+    public PlayResult playCardFromHand(int handIndex, int locationIndex) {
 
         Player current = turnManager.getCurrentPlayer();
         Location location = board.getLocation(locationIndex);
 
-        // Check if hand index is valid
         if (handIndex < 0 || handIndex >= current.getHand().size()) {
-            System.out.println("Invalid hand index.");
-            return;
+            return PlayResult.INVALID_INDEX;
         }
 
         Card card = current.getHand().get(handIndex);
 
-        // Check energy
         if (current.getCurrentenergy() < card.getCost()) {
-            System.out.println("Not enough energy to play this card.");
-            return;
+            return PlayResult.NOT_ENOUGH_ENERGY;
         }
 
-        // Try to play card at the location
         boolean played = location.playCard(current, card);
 
         if (!played) {
-            System.out.println("Location is full.");
-            return;
+            return PlayResult.LOCATION_FULL;
         }
 
         current.getHand().remove(handIndex);
 
-        // Pay energy
         current.currentenergy -= card.getCost();
 
-        // Register card to reveal at end of round
         turnManager.cardPlayed(card);
 
-        System.out.println("Card played successfully.");
+        return PlayResult.SUCCESS;
     }
+
 
     public void setupGame() {
 

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+import dcsnap.PlayResult;
 import dcsnap.input.UserAction;
 import dcsnap.model.*;
 
@@ -29,6 +30,9 @@ public class LanternaVisualizer implements GameVisualizer {
 
     private boolean inspecting = false;
     private Card inspectedCard = null;
+
+    private boolean showErrorPopup = false;
+    private String errorMessage = "";
 
     public LanternaVisualizer(Screen screen) {
         this.screen = screen;
@@ -148,14 +152,34 @@ public class LanternaVisualizer implements GameVisualizer {
                 case Enter: {
                     Player current = game.getTurnManager().getCurrentPlayer();
                     List<Card> hand = current.getHand();
-                    if (!hand.isEmpty()) {
-                        if (selectedHandIndex >= hand.size()) {
-                            selectedHandIndex = hand.size() - 1;
-                        }
+
+                    if (hand.isEmpty()) return null;
+
+                    if (selectedHandIndex >= hand.size()) {
+                        selectedHandIndex = hand.size() - 1;
+                    }
+
+                    PlayResult result = game.playCardFromHand(selectedHandIndex, selectedLocationIndex);
+
+                    if (result == PlayResult.NOT_ENOUGH_ENERGY) {
+                        showErrorPopup = true;
+                        errorMessage = "Not enough energy to play this card!";
+                        return null;
+                    }
+
+                    if (result == PlayResult.LOCATION_FULL) {
+                        showErrorPopup = true;
+                        errorMessage = "This location is full!";
+                        return null;
+                    }
+
+                    if (result == PlayResult.SUCCESS) {
                         return UserAction.playCard(selectedHandIndex, selectedLocationIndex);
                     }
+
                     return null;
                 }
+
                 default:
                     return null;
             }
