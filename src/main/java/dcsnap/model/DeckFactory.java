@@ -35,6 +35,7 @@ public final class DeckFactory {
         deck.add(CardFactory.createReverseFlash());
         deck.add(CardFactory.createBlackAdam());
         deck.add(CardFactory.createLexLuthor());
+        deck.add(CardFactory.createHarleyQuinn());
 
 
         return deck;

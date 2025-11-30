@@ -62,7 +62,7 @@ public class CardFactory {
         return new Card(
                 "Superman",
                 "Return all Cards here to your hand with minus one cost",
-                3, 5,abilities
+                5, 3,abilities
 
         );
     }
@@ -193,7 +193,7 @@ public class CardFactory {
 
         return new Card(
                 "Raven",
-                "On Reveal: Give -2 Power to all other cards here.",
+                "Give -2 Power to all other cards here.",
                 1, 1,
                 List.of(ability)
         );
@@ -218,7 +218,7 @@ public class CardFactory {
             return new Card(
                     "Aquaman",
                     "On Reveal: Give +1 Power to other allied cards here and to all cards in your hand.",
-                    3, 2,
+                    2, 3,
                     List.of(abilityBoard, abilityHand)
             );
         }
@@ -377,11 +377,29 @@ public class CardFactory {
 
         return new Card(
                 "Lex Luthor",
-                "Set the power of sll buffed cards here to 0",
+                "Set the power of all buffed power cards here to 0",
                 0, 6,
                 List.of(ability)
         );
     }
+
+    public static Card createHarleyQuinn(){
+        Effect effect = new DestroyEffect();
+        Ability ability = new Ability(
+                effect,
+                new AllCardsTargetSelector(),
+                new CompareCostTargetCondition(ComparisonType.EQUAL,1)
+        );
+
+        return new Card(
+                "Harley Quinn",
+                "Destroy ALL one cost cards",
+                1, 3,
+                List.of(ability)
+        );
+    }
+
+
 }
 
 
