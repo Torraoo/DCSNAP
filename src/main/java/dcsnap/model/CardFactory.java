@@ -540,6 +540,23 @@ public class CardFactory {
     }
 
 
+    public static Card createTheAtom() {
+        Effect moveeffect = new MoveEffect();
+
+        Ability ability = new Ability(
+                moveeffect,
+                new RandomEligibleLocationTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "The Atom",
+                "Move to a random location",
+                3, 1,
+                List.of(ability)
+        );
+    }
+
 
 }
 
