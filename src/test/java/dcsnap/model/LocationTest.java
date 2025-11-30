@@ -1,4 +1,4 @@
-package dcsnap;
+package dcsnap.model;
 
 import dcsnap.model.Card;
 import dcsnap.model.Location;

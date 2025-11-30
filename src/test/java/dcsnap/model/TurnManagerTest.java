@@ -1,3 +1,5 @@
+package dcsnap.model;
+
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Player;
