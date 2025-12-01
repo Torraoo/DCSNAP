@@ -1,6 +1,7 @@
 package dcsnap.model;
 
 import dcsnap.ability.Ability;
+import dcsnap.ability.TriggerType;
 
 import java.util.List;
 
@@ -82,10 +83,21 @@ public class Card implements Target {
         this.power = power;
     }
 
-    public void activate(Game game){
-        for (Ability ability : abilities)
-        ability.activate(game,this);
+    public void activate(Game game) {
+        activate(game,TriggerType.ON_REVEAL);
     }
+
+
+    public void activate(Game game, TriggerType type) {
+        for (Ability ability : abilities){
+            if (type == ability.getTriggerType()) {
+                ability.activate(game, this);
+            }
+        }
+    }
+
+
+
 
     public String getDescription() {
         return description;

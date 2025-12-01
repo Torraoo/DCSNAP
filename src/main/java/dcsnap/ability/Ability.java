@@ -12,15 +12,26 @@ public class Ability {
     private final Effect effect;
     private final TargetCondition targetCondition;
     private final TargetSelector targetSelector;
+    private final TriggerType triggerType;
 
 
-   public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition){ // constructor used for simple abilities
+   public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition){ // by default abilities are on reveal
         this.effect = effect;
         this.targetSelector = targetSelector;
         this.targetCondition = targetCondition;
+        this.triggerType = TriggerType.ON_REVEAL;
     }
 
+    public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TriggerType triggerType){
+        this.effect = effect;
+        this.targetSelector = targetSelector;
+        this.targetCondition = targetCondition;
+        this.triggerType = triggerType;
+    }
 
+    public TriggerType getTriggerType() {
+        return triggerType;
+    }
     public Effect getEffect() {
         return effect;
     }
