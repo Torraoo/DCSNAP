@@ -18,7 +18,7 @@ public class RandomEligibleLocationTargetSelector implements TargetSelector {
         List<Location> eligible = new ArrayList<>();
 
         for (Location loc : game.getBoard().getLocations()) {
-            if (loc.hasSpace(owner)) {
+            if (loc.hasSpace(owner) && loc != game.getBoard().getLocationOf(source)) {
                 eligible.add(loc);
             }
         }

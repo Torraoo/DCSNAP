@@ -1,4 +1,5 @@
 package dcsnap.ability.effect;
+import dcsnap.ability.TriggerType;
 import dcsnap.model.*;
 
 public class MoveEffect implements Effect{
@@ -16,6 +17,7 @@ public class MoveEffect implements Effect{
             if (current != null) current.removeCard(card);
 
             destination.playCard(owner, card);
+            card.activate(game, TriggerType.ON_MOVE);
 
     }
 }
