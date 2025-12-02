@@ -2,9 +2,7 @@ package dcsnap;
 
 import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
-import dcsnap.model.Game;
-import dcsnap.model.GameMode;
-import dcsnap.model.Player;
+import dcsnap.model.*;
 import dcsnap.ui.GameVisualizer;
 
 public class GameRunner {
@@ -37,7 +35,6 @@ public class GameRunner {
         while (running && !game.isFinished()) {
 
             visualizer.render(game);
-
             UserAction action = visualizer.pollInput(game);
             if (action == null) continue;
 
@@ -50,32 +47,59 @@ public class GameRunner {
                     }
                     break;
 
-                case PLAY_CARD:
-                    game.playCardFromHand(action.getHandIndex(), action.getLocationIndex());
+                case PLAY_CARD: {
+                    PlayResult result = game.tryPlayCard(
+                            action.getHandIndex(),
+                            action.getLocationIndex()
+                    );
+
+                    switch (result) {
+                        case SUCCESS:
+                            break;
+
+                        case NOT_ENOUGH_ENERGY:
+                            visualizer.showErrorMessage("Not enough energy to play this card.");
+                            break;
+
+                        case LOCATION_FULL:
+                            visualizer.showErrorMessage("That location is full!");
+                            break;
+
+                        case INVALID:
+                            visualizer.showErrorMessage("Cannot play this card.");
+                            break;
+                    }
                     break;
+                }
 
                 case END_TURN:
                     game.finishPlaying();
 
-                    if (game.isFinished()) break;
+                    if (game.isFinished()) {
+                        running = false;
+                        break;
+                    }
 
                     if (game.isRevealing()) {
-                        visualizer.resetSelectionForCurrentPlayer(game);
                         visualizer.showRevealStageStart(game);
-                        if (game.isFinished()) break;
+
+                        if (game.isFinished()) {
+                            running = false;
+                            break;
+                        }
                     }
 
                     visualizer.resetSelectionForCurrentPlayer(game);
-                    visualizer.showTurnScreen(game);
+                    if (!game.isFinished()) {
+                        visualizer.showTurnScreen(game);
+                    }
                     break;
 
                 case SURRENDER:
                     Player quitter = game.getTurnManager().getCurrentPlayer();
-                    if (quitter == game.getPlayer1()) {
-                        quitWinner = game.getPlayer2();
-                    } else {
-                        quitWinner = game.getPlayer1();
-                    }
+                    quitWinner = (quitter == game.getPlayer1())
+                            ? game.getPlayer2()
+                            : game.getPlayer1();
                     running = false;
                     break;
             }

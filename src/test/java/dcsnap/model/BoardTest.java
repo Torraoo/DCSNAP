@@ -1,3 +1,6 @@
+package dcsnap.model;
+
+
 import dcsnap.model.Board;
 import dcsnap.model.Card;
 import dcsnap.model.Location;
