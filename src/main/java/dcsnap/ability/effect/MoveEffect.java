@@ -17,5 +17,7 @@ public class MoveEffect implements Effect{
 
             destination.playCard(owner, card);
 
+            game.getGameStats().getMovementStats().recordMove(game.getOwnerof(card),card,current,destination,game.getTurnManager().getRoundNumber());
+
     }
 }
