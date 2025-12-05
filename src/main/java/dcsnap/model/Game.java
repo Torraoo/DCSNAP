@@ -1,12 +1,14 @@
 package dcsnap.model;
 
 import dcsnap.PlayResult;
+import dcsnap.stats.GameStats;
 
 import java.util.List;
 
 public class Game {
     private final Player player1;
     private final Player player2;
+    private final GameStats gameStats = new GameStats();
     Board board;
     TurnManager turnManager;
 
@@ -32,6 +34,10 @@ public class Game {
                 new Location("right", player1, player2)
         );
         turnManager.startGame();
+    }
+
+    public GameStats getGameStats() {
+        return gameStats;
     }
 
     public Board getBoard() {
