@@ -29,6 +29,14 @@ public class ChangePowerEffect implements Effect {
         }
     }
 
+    @Override
+    public void applyOngoing(Game game, Card source, Target target) {
+        if (!(target instanceof Card c)) return;
+
+        if (type != ChangeType.ADD) return;
+
+        c.setOngoingPower(c.getOngoingPower()+amount);
+    }
 }
 
 

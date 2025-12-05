@@ -5,6 +5,7 @@ import java.util.List;
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
 import dcsnap.ability.ComparisonType;
+import dcsnap.ability.TriggerType;
 import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.*;
 
@@ -557,6 +558,25 @@ public class CardFactory {
         );
     }
 
+
+    public static Card createWonderGirl() {
+        Effect effect = new ChangePowerEffect(ChangeType.ADD, 1);
+
+        Ability ability = new Ability(
+                effect,
+                new MySideTargetSelector(),
+                new NotItselfTargetCondition(),
+                TriggerType.ON_GOING
+        );
+
+        return new Card(
+                "Wonder Girl",
+                "Ongoing: Other allied cards have +1 Power.",
+                3,
+                2,
+                List.of(ability)
+        );
+    }
 
 }
 

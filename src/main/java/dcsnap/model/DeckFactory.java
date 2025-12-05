@@ -15,6 +15,7 @@ public final class DeckFactory {
 
     public static List<Card> createTestDeck() {
         List<Card> deck = new ArrayList<>();
+        deck.add(CardFactory.createWonderGirl());
         deck.add(CardFactory.createTheAtom());
         deck.add(CardFactory.createJoker());
         deck.add(CardFactory.createSuperman());
@@ -43,7 +44,7 @@ public final class DeckFactory {
         deck.add(CardFactory.createBatgirl());
         deck.add(CardFactory.createSupergirl());
 
-        Collections.shuffle(deck);
+
         return deck.subList(0,12);
     }
 }

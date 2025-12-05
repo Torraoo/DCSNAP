@@ -64,11 +64,11 @@ public class Card implements Target {
     }
 
     public int getPower() {
-        return power;
+        return power + ongoingPower;
     }
 
-    public int getDisplayedPower(){
-        return power + ongoingPower;
+    public int getPowerWithoutOngoing(){
+        return power;
     }
 
     public int getOngoingPower(){
@@ -108,10 +108,11 @@ public class Card implements Target {
     }
 
 
-
-
-
     public String getDescription() {
         return description;
+    }
+
+    public void resetOngoing() {
+        ongoingPower = 0;
     }
 }

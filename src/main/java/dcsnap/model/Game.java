@@ -1,6 +1,7 @@
 package dcsnap.model;
 
 import dcsnap.PlayResult;
+import dcsnap.ability.TriggerType;
 import dcsnap.stats.GameStats;
 
 import java.util.List;
@@ -120,7 +121,7 @@ public class Game {
         return PlayResult.SUCCESS;
     }
 
-    // método antigo, se ainda precisares noutro sítio
+
     public void playCardFromHand(int handIndex, int locationIndex) {
         tryPlayCard(handIndex, locationIndex);
     }
@@ -132,8 +133,6 @@ public class Game {
     public void setupGame() {
         player1.getDeck().addAll(DeckFactory.createTestDeck());
         player2.getDeck().addAll(DeckFactory.createTestDeck());
-        player1.shuffleDeck();
-        player2.shuffleDeck();
         for (int i = 0; i < 3; i++) {
             player1.drawCard();
             player2.drawCard();
@@ -144,8 +143,22 @@ public class Game {
         return turnManager.isRevealing();
     }
 
+
+    public void recalculateOngoing() {
+
+        for (Card c : board.getAllCards()) {
+            c.resetOngoing();
+        }
+
+        for (Card c : board.getAllCards()) {
+            c.activate(this, TriggerType.ON_GOING);
+        }
+    }
+
+
     public void nextReveal() {
         turnManager.revealNext();
+        recalculateOngoing();
     }
 
     public boolean isFinished() {
