@@ -25,7 +25,6 @@ public final class MovementStats {
         }
     }
 
-    // ⬇️ These MUST be inside MovementStats’ braces
     private final List<MoveRecord> movesThisRound = new ArrayList<>();
 
     public void recordMove(Player player, Card card, Location from, Location to, int round) {
