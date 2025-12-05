@@ -20,4 +20,6 @@ public class PowerFromStatEffect implements Effect{
         };
         t.setPower(t.getPower()+(amount*power));
     }
+
+
 }
