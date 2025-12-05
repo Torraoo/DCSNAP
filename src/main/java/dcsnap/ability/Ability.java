@@ -36,14 +36,35 @@ public class Ability {
         return effect;
     }
 
-    public void activate(Game game, Card card){
-    List<Target> targets = targetSelector.selectTargets(game,card);
 
-    for (Target target : targets){
-        if (!targetCondition.matches(game,card,target)) continue;
-        effect.activate(game,card,target);
-
+    public void activate(Game game,Card card){
+       activate(game,card,TriggerType.ON_REVEAL);
     }
+
+    public void activate(Game game, Card card, TriggerType type) {
+
+        if (type == TriggerType.ON_GOING) {
+            applyOngoing(game, card);
+            return;
+        }
+
+        if (type != triggerType) return;
+
+        List<Target> targets = targetSelector.selectTargets(game, card);
+        for (Target target : targets) {
+            if (!targetCondition.matches(game, card, target)) continue;
+            effect.activate(game, card, target);
+        }
+    }
+
+    private void applyOngoing(Game game, Card card) {
+        if (triggerType != TriggerType.ON_GOING) return;
+
+        for (Target t : targetSelector.selectTargets(game, card)) {
+            if (targetCondition.matches(game, card, t)) {
+                effect.applyOngoing(game, card, t);
+            }
+        }
     }
 
     public static final Ability NO_ABILITY =
