@@ -13,6 +13,7 @@ public class Card implements Target {
     private final int baseCost;
     private int power;
     private int cost;
+    private int ongoingPower = 0;
     private List<Ability> abilities;
     private boolean revealed = false;
 
@@ -66,12 +67,24 @@ public class Card implements Target {
         return power;
     }
 
+    public int getDisplayedPower(){
+        return power + ongoingPower;
+    }
+
+    public int getOngoingPower(){
+        return ongoingPower;
+    }
+
     public List<Ability> getAbilities() {
         return abilities;
     }
 
     public void setCost(int cost) {
         this.cost = cost;
+    }
+
+    public void setOngoingPower(int power){
+        ongoingPower = power;
     }
 
     public void setAbility(Ability ability) {
@@ -89,12 +102,11 @@ public class Card implements Target {
 
 
     public void activate(Game game, TriggerType type) {
-        for (Ability ability : abilities){
-            if (type == ability.getTriggerType()) {
-                ability.activate(game, this);
-            }
+        for (Ability ability : abilities) {
+            ability.activate(game, this, type);
         }
     }
+
 
 
 
