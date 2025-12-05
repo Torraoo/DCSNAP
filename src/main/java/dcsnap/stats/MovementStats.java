@@ -25,10 +25,14 @@ public final class MovementStats {
         }
     }
 
+
     private final List<MoveRecord> movesThisRound = new ArrayList<>();
+    private final List<MoveRecord> allMoves = new ArrayList<>();
 
     public void recordMove(Player player, Card card, Location from, Location to, int round) {
-        movesThisRound.add(new MoveRecord(player, card, from, to, round));
+        MoveRecord move = new MoveRecord(player, card, from, to, round);
+        movesThisRound.add(move);
+        allMoves.add(move);
     }
 
     public void onNewRound() {
@@ -37,5 +41,9 @@ public final class MovementStats {
 
     public List<MoveRecord> getMovesThisRound() {
         return List.copyOf(movesThisRound);
+    }
+
+    public List<MoveRecord> getAllMoves(){
+        return allMoves;
     }
 }
