@@ -38,9 +38,7 @@ public class StartScreen {
                     String subtitle = "Welcome to DC SNAP";
                     g.putString(centerX - subtitle.length() / 2, titleRow + 2, subtitle);
 
-                    // Linha das tabs no fundo
                     int tabsRow  = height - 3;
-                    int hintRow  = height - 2;
 
                     String playLabel     = (selectedTab == 0) ? "[ PLAY ]"        : "  PLAY  ";
                     String howToPlayLabel= (selectedTab == 1) ? "[ HOW TO PLAY ]" : "  HOW TO PLAY  ";
@@ -49,7 +47,7 @@ public class StartScreen {
                     g.putString(centerX - tabsLine.length() / 2, tabsRow, tabsLine);
 
                     String hint = "Use ←/→ to change | ENTER to select | ESC to exit";
-                    g.putString(centerX - hint.length() / 2, hintRow, hint);
+                    g.putString(centerX - hint.length() / 2, titleRow + 5fi, hint);
 
                 } else {
                     int blockHeight = 4;
