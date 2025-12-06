@@ -84,4 +84,27 @@ public class StartScreen {
             throw new RuntimeException(e);
         }
     }
+
+    private static void showInstructions(Screen screen) {
+        boolean running = true;
+        int page = 0;
+        final int totalPages = 4;
+
+        while (running) {
+            screen.doResizeIfNecessary();
+            screen.clear();
+            TextGraphics g = screen.newTextGraphics();
+            TerminalSize size = screen.getTerminalSize();
+
+            int width = size.getColumns();
+            int height = size.getRows();
+
+            int titleRow = 1;
+            String title = "HOW TO PLAY (" + (page + 1) + "/" + totalPages + ")";
+            g.putString(Math.max(0, (width - title.length()) / 2), titleRow, title);
+
+            int y = titleRow + 2;
+            int x = 4;
+        }
+    }
 }
