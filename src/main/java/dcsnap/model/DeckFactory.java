@@ -44,7 +44,7 @@ public final class DeckFactory {
         deck.add(CardFactory.createBatgirl());
         deck.add(CardFactory.createSupergirl());
 
-
+        Collections.shuffle(deck);
         return deck.subList(0,12);
     }
 }

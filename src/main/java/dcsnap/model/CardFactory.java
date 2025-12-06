@@ -8,6 +8,7 @@ import dcsnap.ability.ComparisonType;
 import dcsnap.ability.TriggerType;
 import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.*;
+import dcsnap.stats.StatType;
 
 public class CardFactory {
 
@@ -577,6 +578,42 @@ public class CardFactory {
                 List.of(ability)
         );
     }
+
+    public static Card createMoveDummy() {
+        Effect moveeffect = new MoveEffect();
+
+        Ability ability = new Ability(
+                moveeffect,
+                new RandomEligibleLocationTargetSelector(),
+                new AlwaysTrueTargetCondition()
+        );
+
+        return new Card(
+                "Move Dummy",
+                "Move to a random location",
+                0, 0,
+                List.of(ability)
+        );
+    }
+
+    public static Card createTest() {
+        Effect moveeffect = new PowerFromStatEffect(StatType.MOVE,1);
+
+        Ability ability = new Ability(
+                moveeffect,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition(),
+                TriggerType.ON_GOING
+        );
+
+        return new Card(
+                "Test",
+                "Ongoing: +1 power for each time a card moved this game",
+                3, 1,
+                List.of(ability)
+        );
+    }
+
 
 }
 

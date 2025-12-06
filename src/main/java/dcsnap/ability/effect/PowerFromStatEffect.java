@@ -21,5 +21,14 @@ public class PowerFromStatEffect implements Effect{
         t.setPower(t.getPower()+(amount*power));
     }
 
+    @Override
+    public void applyOngoing(Game game, Card card, Target target){
+        if (!(target instanceof Card t)) return;
+        int power = switch (type){
+            case MOVE -> ((game.getGameStats().getMovementStats().getAllMoves().size()));
+            default -> 0;
+        };
+        t.setOngoingPower((amount*power));
+    }
 
 }
