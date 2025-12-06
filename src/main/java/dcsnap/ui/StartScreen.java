@@ -17,6 +17,8 @@ public class StartScreen {
             boolean inModeMenu = false;
             GameMode chosenMode = null;
 
+            int selectedTab = 0;
+
             while (running) {
                 screen.doResizeIfNecessary();
                 screen.clear();
@@ -29,20 +31,27 @@ public class StartScreen {
                 int centerY = height / 2;
 
                 if (!inModeMenu) {
-                    // --- MAIN START SCREEN ---
-                    int blockHeight = 4;
-                    int startRow = centerY - blockHeight / 2;
-
                     String title = "DC SNAP";
-                    String play  = "[ PLAY ]";
-                    String hint  = "Press ENTER to play, H for help  |  ESC to exit";
+                    int titleRow = centerY - 4;
+                    g.putString(centerX - title.length() / 2, titleRow, title);
 
-                    g.putString(centerX - title.length() / 2, startRow,     title);
-                    g.putString(centerX - play.length()  / 2, startRow + 1, play);
-                    g.putString(centerX - hint.length()  / 2, startRow + 2, hint);
+                    String subtitle = "Welcome to DC SNAP";
+                    g.putString(centerX - subtitle.length() / 2, titleRow + 2, subtitle);
+
+                    // Linha das tabs no fundo
+                    int tabsRow  = height - 3;
+                    int hintRow  = height - 2;
+
+                    String playLabel     = (selectedTab == 0) ? "[ PLAY ]"        : "  PLAY  ";
+                    String howToPlayLabel= (selectedTab == 1) ? "[ HOW TO PLAY ]" : "  HOW TO PLAY  ";
+
+                    String tabsLine = playLabel + "   " + howToPlayLabel;
+                    g.putString(centerX - tabsLine.length() / 2, tabsRow, tabsLine);
+
+                    String hint = "Use ←/→ to change | ENTER to select | ESC to exit";
+                    g.putString(centerX - hint.length() / 2, hintRow, hint);
 
                 } else {
-                    // --- GAME MODE MENU (igual ao teu, só 1 modo por agora) ---
                     int blockHeight = 4;
                     int startRow = centerY - blockHeight / 2;
 
@@ -66,28 +75,34 @@ public class StartScreen {
 
                 } else if (key.getKeyType() == KeyType.Escape) {
                     if (inModeMenu) {
-                        inModeMenu = false; // volta ao ecrã inicial
+                        inModeMenu = false;
                     } else {
                         chosenMode = null;
                         running = false;
                     }
 
-                } else if (!inModeMenu && key.getKeyType() == KeyType.Enter) {
-                    // ENTER => ir escolher modo de jogo
-                    inModeMenu = true;
-
-                } else if (!inModeMenu && key.getKeyType() == KeyType.Character) {
-                    char c = key.getCharacter();
-                    if (c == 'h' || c == 'H') {
-                        // abrir HOW TO PLAY
-                        showInstructions(screen);
+                } else if (!inModeMenu) {
+                    if (key.getKeyType() == KeyType.ArrowLeft) {
+                        selectedTab = 0; // PLAY
+                    } else if (key.getKeyType() == KeyType.ArrowRight) {
+                        selectedTab = 1; // HOW TO PLAY
+                    } else if (key.getKeyType() == KeyType.Enter) {
+                        if (selectedTab == 0) {
+                            // PLAY
+                            inModeMenu = true;
+                        } else {
+                            // HOW TO PLAY
+                            showInstructions(screen);
+                        }
                     }
 
-                } else if (inModeMenu && key.getKeyType() == KeyType.Character) {
-                    char c = key.getCharacter();
-                    if (c == '1') {
-                        chosenMode = GameMode.PVP_LOCAL;
-                        running = false;
+                } else {
+                    if (key.getKeyType() == KeyType.Character) {
+                        char c = key.getCharacter();
+                        if (c == '1') {
+                            chosenMode = GameMode.PVP_LOCAL;
+                            running = false;
+                        }
                     }
                 }
             }
@@ -113,53 +128,61 @@ public class StartScreen {
             int width  = size.getColumns();
             int height = size.getRows();
 
-            int titleRow = 1;
-            String title = "HOW TO PLAY (" + (page + 1) + "/" + totalPages + ")";
-            g.putString(Math.max(0, (width - title.length()) / 2), titleRow, title);
+            String mainTitle = "HOW TO PLAY";
+            int mainTitleRow = 1;
+            g.putString(Math.max(0, (width - mainTitle.length()) / 2), mainTitleRow, mainTitle);
 
-            int y = titleRow + 2;
-            int x = 4; // margem esquerda
+            String pageTitle;
+            switch (page) {
+                case 0 -> pageTitle = "BASICS";
+                case 1 -> pageTitle = "ENERGY & CARDS";
+                case 2 -> pageTitle = "CONTROLS";
+                case 3 -> pageTitle = "REVEAL STAGE & ENDGAME";
+                default -> pageTitle = "";
+            }
+
+            int pageTitleRow = mainTitleRow + 2;
+            g.putString(Math.max(0, (width - pageTitle.length()) / 2), pageTitleRow, pageTitle);
+
+            int x = 8;
+            int y = pageTitleRow + 3;
+            int lineStep = 2;
 
             switch (page) {
                 case 0 -> {
-                    g.putString(x, y,     "Basics");
-                    g.putString(x, y + 2, "• Objective: Win more Power in at least 2 of the 3 locations.");
-                    g.putString(x, y + 3, "• The game lasts 6 rounds.");
-                    g.putString(x, y + 4, "• Each round both players play cards and then cards are revealed.");
-                    g.putString(x, y + 5, "• You play cards from your hand to one of the three locations.");
+                    g.putString(x, y,                     "• Objective: Win more Power in at least 2 of the 3 locations.");
+                    g.putString(x, y + lineStep,          "• The game lasts 6 rounds.");
+                    g.putString(x, y + 2 * lineStep,      "• Each round both players play cards and then cards are revealed.");
+                    g.putString(x, y + 3 * lineStep,      "• You play cards from your hand to one of the three locations.");
                 }
                 case 1 -> {
-                    g.putString(x, y,     "Energy & Cards");
-                    g.putString(x, y + 2, "• Each round your max energy increases by 1 (starting at 1).");
-                    g.putString(x, y + 3, "• At the start of the round, your energy is refilled to max.");
-                    g.putString(x, y + 4, "• Each card has a Cost and a Power value.");
-                    g.putString(x, y + 5, "• You can only play cards if you have enough energy.");
-                    g.putString(x, y + 6, "• Each location can hold up to 4 of your cards.");
-                    g.putString(x, y + 7, "• Your hand can have up to 7 cards (extra draws are discarded).");
+                    g.putString(x, y,                     "• Each round your max energy increases by 1 (starting at 1).");
+                    g.putString(x, y + lineStep,          "• At the start of the round, your energy is refilled to max.");
+                    g.putString(x, y + 2 * lineStep,      "• Each card has a Cost and a Power value.");
+                    g.putString(x, y + 3 * lineStep,      "• You can only play cards if you have enough energy.");
+                    g.putString(x, y + 4 * lineStep,      "• Each location can hold up to 4 of your cards.");
+                    g.putString(x, y + 5 * lineStep,      "• Your hand can have up to 7 cards (extra draws are discarded).");
                 }
                 case 2 -> {
-                    g.putString(x, y,     "Controls");
-                    g.putString(x, y + 2, "[←/→] Move location selection");
-                    g.putString(x, y + 3, "[↑/↓] Move card selection in hand");
-                    g.putString(x, y + 4, "[ENTER] Play selected card to selected location");
-                    g.putString(x, y + 5, "[I] Inspect selected card in hand");
-                    g.putString(x, y + 6, "[E] End your turn");
-                    g.putString(x, y + 7, "[S] Surrender the game");
-                    g.putString(x, y + 8, "[H] (optional) Open help during the game.");
+                    g.putString(x, y,                     "[←/→] Move location selection");
+                    g.putString(x, y + lineStep,          "[↑/↓] Move card selection in hand");
+                    g.putString(x, y + 2 * lineStep,      "[ENTER] Play selected card to selected location");
+                    g.putString(x, y + 3 * lineStep,      "[I] Inspect selected card in hand");
+                    g.putString(x, y + 4 * lineStep,      "[E] End your turn");
+                    g.putString(x, y + 5 * lineStep,      "[S] Surrender the game");
                 }
                 case 3 -> {
-                    g.putString(x, y,     "Reveal Stage & End of Game");
-                    g.putString(x, y + 2, "• After both players end the turn, the Reveal Stage starts.");
-                    g.putString(x, y + 3, "• Cards are revealed one by one and On Reveal abilities trigger.");
-                    g.putString(x, y + 4, "• Only revealed cards count their Power in each location.");
-                    g.putString(x, y + 5, "• At the end of the final round:");
-                    g.putString(x, y + 6, "    - The player who wins more locations wins the game.");
-                    g.putString(x, y + 7, "    - If locations are tied, total Power on the board decides.");
-                    g.putString(x, y + 8, "    - If that is also tied, the game is a draw.");
+                    g.putString(x, y,                     "• After both players end the turn, the Reveal Stage starts.");
+                    g.putString(x, y + lineStep,          "• Cards are revealed one by one and On Reveal abilities trigger.");
+                    g.putString(x, y + 2 * lineStep,      "• Only revealed cards count their Power in each location.");
+                    g.putString(x, y + 3 * lineStep,      "• At the end of the final round:");
+                    g.putString(x, y + 4 * lineStep,      "    - The player who wins more locations wins the game.");
+                    g.putString(x, y + 5 * lineStep,      "    - If locations are tied, total Power on the board decides.");
+                    g.putString(x, y + 6 * lineStep,      "    - If that is also tied, the game is a draw.");
                 }
             }
 
-            String footer = "[←] Previous   [→] Next   [Q / ESC] Back to menu";
+            String footer = "[←] Previous   [→] Next   [Q / ESC] Back to menu   (" + (page + 1) + "/" + totalPages + ")";
             g.putString(Math.max(0, (width - footer.length()) / 2), height - 2, footer);
 
             try {
