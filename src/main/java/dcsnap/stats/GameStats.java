@@ -7,9 +7,15 @@ import dcsnap.model.Player;
 public final class GameStats {
 
     private final MovementStats movementStats = new MovementStats();
+    private final DestroyStats destroyStats = new DestroyStats();
+
 
     public MovementStats getMovementStats() {
         return movementStats;
+    }
+
+    public DestroyStats getDestroyStats() {
+        return destroyStats;
     }
 
     public void onNewRound() {

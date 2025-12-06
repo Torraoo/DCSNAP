@@ -16,6 +16,7 @@ public class PowerFromStatEffect implements Effect{
         if (!(target instanceof Card t)) return;
         int power = switch (type){
             case MOVE -> ((game.getGameStats().getMovementStats().getAllMoves().size()));
+            case DESTROY -> ((game.getGameStats().getDestroyStats().getAllDestroys().size()));
             default -> 0;
         };
         t.setPower(t.getPower()+(amount*power));
@@ -26,6 +27,7 @@ public class PowerFromStatEffect implements Effect{
         if (!(target instanceof Card t)) return;
         int power = switch (type){
             case MOVE -> ((game.getGameStats().getMovementStats().getAllMoves().size()));
+            case DESTROY -> ((game.getGameStats().getDestroyStats().getAllDestroys().size()));
             default -> 0;
         };
         t.setOngoingPower((amount*power));

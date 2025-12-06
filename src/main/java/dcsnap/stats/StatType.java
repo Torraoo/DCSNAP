@@ -1,5 +1,6 @@
 package dcsnap.stats;
 
 public enum StatType {
-    MOVE
+    MOVE,
+    DESTROY
 }

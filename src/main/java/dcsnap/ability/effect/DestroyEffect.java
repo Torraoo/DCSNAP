@@ -1,9 +1,7 @@
 package dcsnap.ability.effect;
 
 import dcsnap.ability.TriggerType;
-import dcsnap.model.Card;
-import dcsnap.model.Target;
-import dcsnap.model.Game;
+import dcsnap.model.*;
 
 public class DestroyEffect implements Effect{
 
@@ -18,7 +16,10 @@ public class DestroyEffect implements Effect{
         if (game.getBoard() == null) {
             return;
         }
-
+        Board board = game.getBoard();
+        Location current = board.getLocationOf(card);
         game.getBoard().removeCard(t);
+
+        game.getGameStats().getDestroyStats().recordDestroy(game.getOwnerof(card),card,current,game.getTurnManager().getRoundNumber());
     }
 }

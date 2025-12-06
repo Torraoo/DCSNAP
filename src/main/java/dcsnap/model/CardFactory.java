@@ -579,6 +579,25 @@ public class CardFactory {
         );
     }
 
+
+
+    public static Card createTest() {
+        Effect moveeffect = new PowerFromStatEffect(StatType.DESTROY,1);
+
+        Ability ability = new Ability(
+                moveeffect,
+                new SelectSelf(),
+                new AlwaysTrueTargetCondition(),
+                TriggerType.ON_GOING
+        );
+
+        return new Card(
+                "Test",
+                "Ongoing: +1 power for each time a card moved this game",
+                3, 1,
+                List.of(ability)
+        );
+    }
     public static Card createMoveDummy() {
         Effect moveeffect = new MoveEffect();
 
@@ -596,25 +615,22 @@ public class CardFactory {
         );
     }
 
-    public static Card createTest() {
-        Effect moveeffect = new PowerFromStatEffect(StatType.MOVE,1);
+    public static Card createDestroyDummy() {
+        Effect moveeffect = new DestroyEffect();
 
         Ability ability = new Ability(
                 moveeffect,
                 new SelectSelf(),
-                new AlwaysTrueTargetCondition(),
-                TriggerType.ON_GOING
+                new AlwaysTrueTargetCondition()
         );
 
         return new Card(
-                "Test",
-                "Ongoing: +1 power for each time a card moved this game",
-                3, 1,
+                "Destroy Dummy",
+                "Destroy itself",
+                0, 0,
                 List.of(ability)
         );
     }
-
-
 }
 
 

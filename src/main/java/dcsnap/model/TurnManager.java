@@ -123,6 +123,7 @@ public class TurnManager {
         player1.drawCard();
         player2.drawCard();
         cardsPlayedThisRound.clear();
+        game.getGameStats().onNewRound();
         roundNumber++;
     }
 }
