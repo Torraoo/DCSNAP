@@ -126,4 +126,11 @@ public class TurnManager {
         game.getGameStats().onNewRound();
         roundNumber++;
     }
+
+    public Card peekNextReveal() {
+        if (!revealing) return null;
+        if (revealIndex < 0 || revealIndex >= cardsPlayedThisRound.size()) return null;
+        return cardsPlayedThisRound.get(revealIndex);
+    }
+
 }

@@ -693,29 +693,35 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.refresh();
         screen.readInput();
 
-        drawRevealBoard(game, round, "Revealing cards...", true);
-        screen.refresh();
-        try { Thread.sleep(750); } catch (InterruptedException ignored) {}
-
         while (game.isRevealing() && !game.isFinished()) {
+            Card next = tm.peekNextReveal();
+            if (next != null) {
+                next.setRevealed(true);
+                drawRevealBoard(game, round, "Revealing card...", true);
+                screen.refresh();
+                try { Thread.sleep(700); } catch (InterruptedException ignored) {}
+                next.setRevealed(false);
+            }
+
             game.nextReveal();
-            drawRevealBoard(game, round, "Revealing cards...", true);
-            screen.refresh();
 
-            try { Thread.sleep(850); } catch (InterruptedException ignored) {}
-        }
+            if (game.isFinished()) {
+                drawRevealBoard(game, round, "Press any key to see the winner", false);
+                screen.refresh();
+                screen.readInput();
+                return;
+            }
 
-        if (game.isFinished()) {
-            drawRevealBoard(game, round, "Press any key to see the winner", false);
+            drawRevealBoard(game, round, "Resolving ability...", true);
             screen.refresh();
-            screen.readInput();
-            return;
+            try { Thread.sleep(700); } catch (InterruptedException ignored) {}
         }
 
         drawRevealBoard(game, round, "Press any key to continue", false);
         screen.refresh();
         screen.readInput();
     }
+
 
 
     @Override
@@ -774,14 +780,12 @@ public class LanternaVisualizer implements GameVisualizer {
         int x = (size.getColumns() - boxWidth) / 2;
         int y = (size.getRows()    - boxHeight) / 2;
 
-        // fundo
         for (int row = 0; row < boxHeight; row++) {
             for (int col = 0; col < boxWidth; col++) {
                 g.putString(x + col, y + row, " ");
             }
         }
 
-        // borda
         for (int col = 0; col < boxWidth; col++) {
             g.putString(x + col, y, "-");
             g.putString(x + col, y + boxHeight - 1, "-");
@@ -791,7 +795,6 @@ public class LanternaVisualizer implements GameVisualizer {
             g.putString(x + boxWidth - 1, y + row, "|");
         }
 
-        // texto em vermelho
         g.setForegroundColor(TextColor.ANSI.RED);
         String title = "ERROR";
         g.putString(x + 2, y + 1, shorten(title, boxWidth - 4));
@@ -802,7 +805,6 @@ public class LanternaVisualizer implements GameVisualizer {
 
         screen.refresh();
 
-        // esperar pelo 'c' ou 'C'
         while (true) {
             KeyStroke key = screen.readInput();
             if (key == null) continue;
@@ -811,7 +813,6 @@ public class LanternaVisualizer implements GameVisualizer {
                 if (c == 'c' || c == 'C') break;
             }
         }
-
 
         g.setForegroundColor(TextColor.ANSI.WHITE);
         screen.clear();
