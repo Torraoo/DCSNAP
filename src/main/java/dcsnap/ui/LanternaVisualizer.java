@@ -197,8 +197,6 @@ public class LanternaVisualizer implements GameVisualizer {
     @Override
     public void close() throws Exception {}
 
-    // ---------- helpers de texto ----------
-
     private String shorten(String s, int max) {
         if (s.length() <= max) return s;
         if (max <= 3) return s.substring(0, max);
@@ -217,8 +215,6 @@ public class LanternaVisualizer implements GameVisualizer {
         int right = totalSpaces - left;
         return " ".repeat(left) + text + " ".repeat(right);
     }
-
-    // ---------- desenho do board (igual ao que já tinhas) ----------
 
     private void drawBoard(TextGraphics g, Game game,
                            int boardTop, int boardBottom,
@@ -261,17 +257,35 @@ public class LanternaVisualizer implements GameVisualizer {
             drawBoardCardsInGrid(g, game, p2Cards, colX, p2NearRow, colWidth, true,
                     useBacks, hideUnrevealedForOpponent);
 
+            g.setForegroundColor(TextColor.ANSI.WHITE);
             g.putString(colX + (colWidth - topMarker.length()) / 2, topMarkerRow, topMarker);
 
-            String p2PowerStr = String.valueOf(loc.getPower(p2));
+            int p1Power = loc.getPower(p1);
+            int p2Power = loc.getPower(p2);
+
+            String p2PowerStr = String.valueOf(p2Power);
+            String name = "[" + loc.getName().toUpperCase() + "]";
+            String p1PowerStr = String.valueOf(p1Power);
+
+            TextColor p1Color = TextColor.ANSI.WHITE;
+            TextColor p2Color = TextColor.ANSI.WHITE;
+
+            if (p1Power > p2Power) {
+                p1Color = TextColor.ANSI.YELLOW;
+            } else if (p2Power > p1Power) {
+                p2Color = TextColor.ANSI.YELLOW;
+            }
+
+            g.setForegroundColor(p2Color);
             g.putString(colX + (colWidth - p2PowerStr.length()) / 2, p2PowerRow, p2PowerStr);
 
-            String name = "[" + loc.getName().toUpperCase() + "]";
+            g.setForegroundColor(TextColor.ANSI.WHITE);
             g.putString(colX + (colWidth - name.length()) / 2, locNameRow, name);
 
-            String p1PowerStr = String.valueOf(loc.getPower(p1));
+            g.setForegroundColor(p1Color);
             g.putString(colX + (colWidth - p1PowerStr.length()) / 2, p1PowerRow, p1PowerStr);
 
+            g.setForegroundColor(TextColor.ANSI.WHITE);
             g.putString(colX + (colWidth - bottomMarker.length()) / 2, bottomMarkerRow, bottomMarker);
 
             List<Card> p1Cards = loc.getCards(p1);
@@ -279,6 +293,7 @@ public class LanternaVisualizer implements GameVisualizer {
                     useBacks, hideUnrevealedForOpponent);
         }
     }
+
 
     private Card getAt(List<Card> cards, int index) {
         if (index < 0 || index >= cards.size()) return null;

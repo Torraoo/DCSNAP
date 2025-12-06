@@ -40,6 +40,10 @@ public class UserAction {
         return new UserAction(UserActionType.NAVIGATION, NavigationType.HAND, delta, -1, -1);
     }
 
+    public static UserAction undo() {
+        return new UserAction(UserActionType.UNDO, null, 0, -1, -1);
+    }
+
     public UserActionType getType() {
         return type;
     }
