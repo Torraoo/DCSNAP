@@ -5,5 +5,6 @@ public enum UserActionType {
     END_TURN,
     SURRENDER,
     NAVIGATION,
+    UNDO
     //implement: MOVE_CARD, SNAP, RETREAT, (...)
 }

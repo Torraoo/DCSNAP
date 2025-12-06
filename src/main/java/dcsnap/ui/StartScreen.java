@@ -47,7 +47,7 @@ public class StartScreen {
                     g.putString(centerX - tabsLine.length() / 2, tabsRow, tabsLine);
 
                     String hint = "Use ←/→ to change | ENTER to select | ESC to exit";
-                    g.putString(centerX - hint.length() / 2, titleRow + 5fi, hint);
+                    g.putString(centerX - hint.length() / 2, titleRow + 5, hint);
 
                 } else {
                     int blockHeight = 4;
