@@ -3,7 +3,6 @@ package dcsnap.model;
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
 import dcsnap.ability.effect.*;
-import dcsnap.ability.targeting.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,6 +14,7 @@ public final class DeckFactory {
 
     public static List<Card> createTestDeck() {
         List<Card> deck = new ArrayList<>();
+        deck.add(CardFactory.createTest());
         deck.add(CardFactory.createWonderGirl());
         deck.add(CardFactory.createTheAtom());
         deck.add(CardFactory.createJoker());
@@ -44,7 +44,7 @@ public final class DeckFactory {
         deck.add(CardFactory.createBatgirl());
         deck.add(CardFactory.createSupergirl());
 
-        Collections.shuffle(deck);
+
         return deck.subList(0,12);
     }
 }
