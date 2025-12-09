@@ -1,5 +1,6 @@
 package dcsnap.ability.targeting;
 
+import dcsnap.ability.targeting.selector.RandomEligibleLocationTargetSelector;
 import dcsnap.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

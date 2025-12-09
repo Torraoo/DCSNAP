@@ -7,7 +7,8 @@ import dcsnap.ability.ChangeType;
 import dcsnap.ability.ComparisonType;
 import dcsnap.ability.TriggerType;
 import dcsnap.ability.effect.*;
-import dcsnap.ability.targeting.*;
+import dcsnap.ability.targeting.condition.*;
+import dcsnap.ability.targeting.selector.*;
 import dcsnap.stats.StatType;
 
 public class CardFactory {
@@ -188,12 +189,13 @@ public class CardFactory {
         Ability ability = new Ability(
                 debuff,
                 new BothSidesLocationTargetSelector(),
-                new NotItselfTargetCondition()
+                new NotItselfTargetCondition(),
+                TriggerType.ON_GOING
         );
 
         return new Card(
                 "Raven",
-                "Give -2 Power to all other cards here.",
+                "Ongoing: Give -2 Power to all other cards here.",
                 1, 1,
                 List.of(ability)
         );
@@ -631,6 +633,8 @@ public class CardFactory {
                 List.of(ability)
         );
     }
+
+
 }
 
 

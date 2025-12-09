@@ -27,5 +27,9 @@ public final class GameStats {
                             Location from, Location to, int round) {
         movementStats.recordMove(player, card, from, to, round);
     }
+
+    public void onCardDestroyed(Player player,Card card,Location from, int round){
+        destroyStats.recordDestroy(player,card,from,round);
+    }
 }
 

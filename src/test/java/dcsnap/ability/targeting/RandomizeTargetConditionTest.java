@@ -1,5 +1,6 @@
 package dcsnap.ability.targeting;
 
+import dcsnap.ability.targeting.condition.RandomizeTargetCondition;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;

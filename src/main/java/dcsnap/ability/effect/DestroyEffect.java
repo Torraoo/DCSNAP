@@ -20,6 +20,6 @@ public class DestroyEffect implements Effect{
         Location current = board.getLocationOf(card);
         game.getBoard().removeCard(t);
 
-        game.getGameStats().getDestroyStats().recordDestroy(game.getOwnerof(card),card,current,game.getTurnManager().getRoundNumber());
+        game.getGameStats().onCardDestroyed(game.getOwnerof(card),card,current,game.getTurnManager().getRoundNumber());
     }
 }

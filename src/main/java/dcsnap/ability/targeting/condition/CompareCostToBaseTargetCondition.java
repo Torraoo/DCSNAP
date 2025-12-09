@@ -1,4 +1,4 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.condition;
 
 import dcsnap.model.Card;
 import dcsnap.model.Target;

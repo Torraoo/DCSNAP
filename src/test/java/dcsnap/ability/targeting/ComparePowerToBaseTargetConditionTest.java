@@ -1,9 +1,9 @@
 package dcsnap.ability.targeting;
 
 import dcsnap.ability.ComparisonType;
+import dcsnap.ability.targeting.condition.ComparePowerToBaseTargetCondition;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
-import dcsnap.model.Target;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

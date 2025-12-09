@@ -1,11 +1,12 @@
 package dcsnap.ability;
 
 import dcsnap.ability.effect.*;
-import dcsnap.ability.targeting.*;
+import dcsnap.ability.targeting.condition.AlwaysTrueTargetCondition;
+import dcsnap.ability.targeting.condition.TargetCondition;
+import dcsnap.ability.targeting.selector.SelectSelf;
+import dcsnap.ability.targeting.selector.TargetSelector;
 import dcsnap.model.*;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Ability {
