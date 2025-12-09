@@ -3,7 +3,6 @@ package dcsnap.ui;
 import dcsnap.input.UserAction;
 import dcsnap.model.Game;
 import dcsnap.model.Player;
-import dcsnap.model.Card;
 
 public interface GameVisualizer {
 
@@ -24,5 +23,4 @@ public interface GameVisualizer {
     void showRevealStageEnd(Game game) throws Exception;
 
     void showErrorMessage(String message) throws Exception;
-    void showCardDestroy(Game game, Card card) throws Exception;
 }

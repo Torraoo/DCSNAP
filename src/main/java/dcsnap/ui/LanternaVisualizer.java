@@ -722,27 +722,11 @@ public class LanternaVisualizer implements GameVisualizer {
         screen.readInput();
     }
 
-    @Override
-    public void showCardDestroy(Game game, Card card) throws Exception {
-        screen.clear();
-        TextGraphics g = screen.newTextGraphics();
-        TerminalSize size = screen.getTerminalSize();
-
-        String msg = "Destroying: " + card.getName();
-        int centerX = size.getColumns() / 2;
-        int centerY = size.getRows() / 2;
-
-        g.putString(centerX - msg.length() / 2, centerY, msg);
-        screen.refresh();
-
-        try {
-            Thread.sleep(200);
-        } catch (InterruptedException ignored) {}
-    }
 
 
     @Override
     public void showRevealStageEnd(Game game) throws Exception {
+
     }
 
     private void drawRevealBoard(Game game, int round, String bottomText, boolean useBacks) {
