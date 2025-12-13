@@ -1,9 +1,9 @@
 package dcsnap.ability.effect;
 
-import dcsnap.model.Board;
-import dcsnap.model.Card;
-import dcsnap.model.Game;
-import dcsnap.model.Target;
+import dcsnap.ability.TriggerType;
+import dcsnap.model.*;
+import dcsnap.stats.DestroyStats;
+import dcsnap.stats.GameStats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,6 +16,8 @@ public class DestroyEffectTest {
     private Card source;
     private Card target;
     private DestroyEffect effect;
+    private GameStats gameStats;
+    private TurnManager turnManager;
 
     @BeforeEach
     void setUp(){
@@ -24,16 +26,24 @@ public class DestroyEffectTest {
         source = mock(Card.class);
         target = mock(Card.class);
         effect = new DestroyEffect();
+        gameStats = mock(GameStats.class);
+        turnManager = mock(TurnManager.class);
 
         when(game.getBoard()).thenReturn(board);
+        when(game.getGameStats()).thenReturn(gameStats);
+        when(gameStats.getDestroyStats()).thenReturn(mock(DestroyStats.class));
+        when(game.getTurnManager()).thenReturn(turnManager);
+        when(turnManager.getRoundNumber()).thenReturn(1);
     }
 
     @Test
     void activateDestroyCard(){
         effect.activate(game, source, target);
+
+        verify(target).activate(game, TriggerType.ON_DESTROY);
         verify(board).removeCard(target);
 
-        // Verifica se a carta alvo é removida do board.
+        // Verifica se a carta ativa o trigger, é removida e se não ocorre erro de estatística.
     }
 
     @Test
@@ -54,6 +64,6 @@ public class DestroyEffectTest {
 
         verify(board, never()).removeCard(any());
 
-        // Verifica que o removeCard nunca é chamado e se o efeito é ignorado se o Game não tiver Board.
+        // Verifica que o removeCard nunca é chamado se o Game não tiver Board.
     }
 }

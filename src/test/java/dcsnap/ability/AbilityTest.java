@@ -27,7 +27,7 @@ public class AbilityTest {
         effect = mock(Effect.class);
         selector = mock(TargetSelector.class);
         condition = mock(TargetCondition.class);
-        ability = new Ability(effect, selector, condition);
+        ability = new Ability(effect, selector, condition, null, null);
     }
 
     @Test

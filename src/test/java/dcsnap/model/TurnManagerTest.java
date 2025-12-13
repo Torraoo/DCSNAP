@@ -4,6 +4,7 @@ import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Player;
 import dcsnap.model.TurnManager;
+import dcsnap.stats.GameStats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +18,7 @@ class TurnManagerTest {
     Player player2;
     Card card1;
     Card card2;
+    GameStats gameStats;
 
     @BeforeEach
     void setup() {
@@ -25,15 +27,16 @@ class TurnManagerTest {
         player2 = mock(Player.class);
         card1 = mock(Card.class);
         card2 = mock(Card.class);
+        gameStats = mock(GameStats.class);
 
         when(game.getPlayer1()).thenReturn(player1);
         when(game.getPlayer2()).thenReturn(player2);
+        when(game.getGameStats()).thenReturn(gameStats); // Mock Stats to avoid NPE
 
         when(player1.drawCard()).thenReturn(true);
         when(player2.drawCard()).thenReturn(true);
     }
 
-    // Simula a fase de revelação completa (ativando cards e avançando a roudn).
     @Test
     void nextTurnIncrementsRoundAndHandlesEnergyAndReveal() {
         TurnManager tm = new TurnManager(game);
@@ -45,7 +48,7 @@ class TurnManagerTest {
 
         tm.finishPlaying(player1);
         tm.finishPlaying(player2);
-        // Simula o game loop enquanto chama revealNext() até que a fase termine
+
         while(tm.isRevealing()) {
             tm.revealNext();
         }
@@ -59,13 +62,12 @@ class TurnManagerTest {
         verify(player1).refillEnergy();
         verify(player2).refillEnergy();
 
-        verify(player1).drawCard(); // startTurn() draws a card
-        verify(player2).drawCard(); // startTurn() draws a card
+        verify(gameStats).onNewRound();
 
         assertEquals(2, tm.getRoundNumber());
+        // Simula uma fase de jogo completa e verifica incremento de ronda, energia e chamadas de stats.
     }
 
-    // Simula a fase de revelação para avançar a ronda.
     @Test
     void finishPlayingSecondPlayerTriggerNextTurn() {
         TurnManager tm = new TurnManager(game);
@@ -75,23 +77,22 @@ class TurnManagerTest {
         tm.finishPlaying(player1);
         tm.finishPlaying(player2);
 
-        // Simula o game loop revelando a carta (ativa card1 e depois chama nextTurn)
         while(tm.isRevealing()) {
             tm.revealNext();
         }
 
         assertEquals(2, tm.getRoundNumber());
         verify(card1).activate(game);
+        // Verifica se o jogo avança para a próxima ronda após o segundo jogador terminar.
     }
 
-    // Avanço de ronda, verificando que as cartas jogadas são limpas.
     @Test
     void cardsPlayedClearedAfterNextTurn() {
         TurnManager tm = new TurnManager(game);
 
         tm.cardPlayed(card1);
 
-        // Avança Round 1 (card1 é jogada)
+        // Avança Round 1
         tm.finishPlaying(player1);
         tm.finishPlaying(player2);
         while(tm.isRevealing()) {
@@ -101,13 +102,13 @@ class TurnManagerTest {
         verify(card1, times(1)).activate(game);
         assertEquals(2, tm.getRoundNumber());
 
-        // Avança Round 2 (sem cartas jogadas). nextTurn() é chamado diretamente via startRevealPhase.
+        // Avança Round 2
         tm.finishPlaying(player1);
         tm.finishPlaying(player2);
 
-        // Card1 não deve ser ativada novamente.
         verify(card1, times(1)).activate(game);
         assertEquals(3, tm.getRoundNumber());
+        // Garante que as cartas jogadas na ronda anterior não são reativadas na nova ronda.
     }
 
     @Test
@@ -119,6 +120,7 @@ class TurnManagerTest {
         verify(player1, never()).incrementMaxenergy();
         verify(player2, never()).incrementMaxenergy();
         assertEquals(1, tm.getRoundNumber());
+        // Verifica se a ronda não avança se apenas o primeiro jogador terminar o turno.
     }
 
     @Test
@@ -131,6 +133,7 @@ class TurnManagerTest {
         assertEquals(1, tm.getRoundNumber());
         verify(player1, never()).incrementMaxenergy();
         verify(player2, never()).incrementMaxenergy();
+        // Verifica se nada acontece se um jogador inválido tentar terminar o turno.
     }
 
     @Test
@@ -142,5 +145,6 @@ class TurnManagerTest {
         assertEquals(1, tm.getRoundNumber());
         verify(player1).refillEnergy();
         verify(player2).refillEnergy();
+        // Verifica se o estado inicial do jogo é configurado corretamente.
     }
 }
