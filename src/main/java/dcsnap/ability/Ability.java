@@ -66,18 +66,15 @@ public class Ability {
     private void applyOngoing(Game game, Card card) {
         if (triggerType != TriggerType.ON_GOING) return;
 
-        for (Target t : targetSelector.selectTargets(game, card)) {
+        List<Target> targets = targetFilter.filter(game, targetSelector.selectTargets(game, card));
+
+        for (Target t : targets) {
             if (targetCondition.matches(game, card, t)) {
                 effect.applyOngoing(game, card, t);
             }
         }
     }
 
-    public static final Ability NO_ABILITY =
-            new Ability(
-                    new ChangeCostEffect(ChangeType.MULTIPLY,1),
-                    new SelectSelf(),
-                    new AlwaysTrueTargetCondition()
-            );
+    public static final Ability NO_ABILITY = AbilityBuilder.with(new ChangePowerEffect(ChangeType.MULTIPLY,1)).build();
 
 }

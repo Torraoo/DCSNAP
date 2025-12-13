@@ -8,7 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HighestCostFilter implements TargetFilter{
+    private final int count;
 
+    HighestCostFilter(int count){
+        this.count = count;
+    }
 
     @Override
     public List<Target> filter(Game game, List<Target> targets) {
@@ -34,6 +38,6 @@ public class HighestCostFilter implements TargetFilter{
             }
         }
 
-        return result;
+        return result.subList(0, count);
     }
 }

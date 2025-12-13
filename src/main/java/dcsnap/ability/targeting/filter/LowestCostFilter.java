@@ -8,6 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LowestCostFilter implements TargetFilter{
+    private final int count;
+
+    public LowestCostFilter(int count) {
+        this.count = count;
+    }
+
     @Override
     public List<Target> filter(Game game, List<Target> targets) {
         List<Card> cards = new ArrayList<>();
@@ -32,7 +38,7 @@ public class LowestCostFilter implements TargetFilter{
                 }
             }
 
-            return result;
+        return result.subList(0, count);
 
 
     }
