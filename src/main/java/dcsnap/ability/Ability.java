@@ -31,7 +31,7 @@ public class Ability {
         this.triggerType = triggerType != null ? triggerType : TriggerType.ON_REVEAL;
     }
 
-    }
+
 
 
 
