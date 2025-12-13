@@ -12,7 +12,7 @@ public final class DeckFactory {
 
     private DeckFactory() {}
 
-    public static List<Card> createTestDeck() {
+    public static List<Card> createSpeedsterDeck() {
         List<Card> deck = new ArrayList<>();
         deck.add(CardFactory.createPlasticMan());
         deck.add(CardFactory.createFlash());
