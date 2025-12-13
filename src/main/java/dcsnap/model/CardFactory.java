@@ -75,7 +75,7 @@ public class CardFactory {
     }
 
     public static Card createFlash(){
-        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new BothSidesLocationTargetSelector())
+        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new AllCardsTargetSelector())
                 .condition(new NotItselfTargetCondition()).build();
         return new Card(
                 "Flash",
@@ -157,6 +157,29 @@ public class CardFactory {
                 "On Going: +1 Power for each time a card was moved this game",
                 2, 4,
                 List.of(buffStat)
+        );
+    }
+
+    //destroy deck
+
+    public static Card createLobo(){
+        Ability doublePower = AbilityBuilder.with(new ChangePowerEffect(ChangeType.MULTIPLY,2)).trigger(TriggerType.ON_DESTROY).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).trigger(TriggerType.ON_DESTROY).build();
+        return new Card(
+                "Lobo",
+                "When destroyed return to your hand with double its power",
+                1,1,
+                List.of(bounce,doublePower)
+        );
+    }
+
+    public static Card createDestroyDummy(){
+        Ability doublePower = AbilityBuilder.with(new DestroyEffect()).selector(new MySideLocationTargetSelector()).build();
+        return new Card(
+                "Destroy dummy",
+                "Destroy all other cards here",
+                0,0,
+                List.of(doublePower)
         );
     }
 }
