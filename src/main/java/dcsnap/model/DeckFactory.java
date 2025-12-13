@@ -3,7 +3,7 @@ package dcsnap.model;
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
 import dcsnap.ability.effect.*;
-import dcsnap.ability.targeting.*;
+
 
 import java.util.ArrayList;
 import java.util.Collections;
