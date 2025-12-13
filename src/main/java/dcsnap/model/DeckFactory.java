@@ -1,5 +1,6 @@
 package dcsnap.model;
 
+import dcsnap.Deck;
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
 import dcsnap.ability.effect.*;
@@ -12,21 +13,29 @@ public final class DeckFactory {
 
     private DeckFactory() {}
 
-    public static List<Card> createSpeedsterDeck() {
-        List<Card> deck = new ArrayList<>();
-        deck.add(CardFactory.createPlasticMan());
-        deck.add(CardFactory.createFlash());
-        deck.add(CardFactory.createTheAtom());
-        deck.add(CardFactory.createNightcrawler());
-        deck.add(CardFactory.createKidFlash());
-        deck.add(CardFactory.createCaptainCold());
-        deck.add(CardFactory.createDoctorFate());
-        deck.add(CardFactory.createWallyWest());
-        deck.add(CardFactory.createBlackFlash());
-        deck.add(CardFactory.createElongatedMan());
-        deck.add(CardFactory.createMirrorMaster());
-        deck.add(CardFactory.createTrickster());
+    public static List<Deck> getPrebuiltDecks() {
+        return List.of(createSpeedstersDeck());
+    }
 
-        return deck;
+
+    public static Deck createSpeedstersDeck() {
+        return new Deck(
+                "Speedsters",
+                "Movement-heavy deck that wins by repositioning cards and scaling power through moves.",
+                List.of(
+                        CardFactory.createPlasticMan(),
+                        CardFactory.createFlash(),
+                        CardFactory.createTheAtom(),
+                        CardFactory.createNightcrawler(),
+                        CardFactory.createKidFlash(),
+                        CardFactory.createCaptainCold(),
+                        CardFactory.createDoctorFate(),
+                        CardFactory.createWallyWest(),
+                        CardFactory.createBlackFlash(),
+                        CardFactory.createElongatedMan(),
+                        CardFactory.createMirrorMaster(),
+                        CardFactory.createTrickster()
+                )
+        );
     }
 }

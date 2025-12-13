@@ -1,5 +1,6 @@
 package dcsnap.model;
 
+import dcsnap.Deck;
 import dcsnap.PlayResult;
 import dcsnap.ability.TriggerType;
 import dcsnap.stats.GameStats;
@@ -130,14 +131,20 @@ public class Game {
         turnManager.finishPlaying(turnManager.getCurrentPlayer());
     }
 
-    public void setupGame() {
-        player1.getDeck().addAll(DeckFactory.createSpeedsterDeck());
-        player2.getDeck().addAll(DeckFactory.createSpeedsterDeck());
+    public void setupGame(Deck deck1, Deck deck2) {
+        player1.setDeck(deck1);
+        player2.setDeck(deck2);
+        player1.shuffleDeck();
         player2.shuffleDeck();
         for (int i = 0; i < 3; i++) {
             player1.drawCard();
             player2.drawCard();
         }
+    }
+
+    public void setupGame() {
+        Deck d = DeckFactory.createSpeedstersDeck();
+        setupGame(d, d);
     }
 
     public boolean isRevealing() {

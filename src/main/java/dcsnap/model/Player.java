@@ -1,5 +1,7 @@
 package dcsnap.model;
 
+import dcsnap.Deck;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -67,6 +69,10 @@ public class Player implements Target {
         return false;
     }
 
+    public void setDeck(Deck deck) {
+        this.deck.clear();
+        this.deck.addAll(deck.getCards());
+    }
 
     public void shuffleDeck(){
         Collections.shuffle(deck);
