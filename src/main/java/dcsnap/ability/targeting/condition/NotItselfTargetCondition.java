@@ -1,4 +1,4 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.condition;
 
 import dcsnap.model.Game;
 import dcsnap.model.Target;

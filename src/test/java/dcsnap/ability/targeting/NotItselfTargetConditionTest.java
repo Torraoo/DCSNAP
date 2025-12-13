@@ -1,5 +1,6 @@
 package dcsnap.ability.targeting;
 
+import dcsnap.ability.targeting.condition.NotItselfTargetCondition;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;

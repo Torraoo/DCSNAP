@@ -7,7 +7,9 @@ import dcsnap.ability.ChangeType;
 import dcsnap.ability.ComparisonType;
 import dcsnap.ability.TriggerType;
 import dcsnap.ability.effect.*;
-import dcsnap.ability.targeting.*;
+import dcsnap.ability.targeting.condition.*;
+import dcsnap.ability.targeting.filter.RandomNFilter;
+import dcsnap.ability.targeting.selector.*;
 import dcsnap.stats.StatType;
 
 public class CardFactory {
@@ -188,12 +190,13 @@ public class CardFactory {
         Ability ability = new Ability(
                 debuff,
                 new BothSidesLocationTargetSelector(),
-                new NotItselfTargetCondition()
+                new NotItselfTargetCondition(),
+                TriggerType.ON_GOING
         );
 
         return new Card(
                 "Raven",
-                "Give -2 Power to all other cards here.",
+                "Ongoing: Give -2 Power to all other cards here.",
                 1, 1,
                 List.of(ability)
         );
@@ -582,19 +585,19 @@ public class CardFactory {
 
 
     public static Card createTest() {
-        Effect moveeffect = new PowerFromStatEffect(StatType.DESTROY,1);
+        Effect moveeffect = new DestroyEffect();
 
         Ability ability = new Ability(
                 moveeffect,
-                new SelectSelf(),
+                new OpponentSideLocationSelector(),
                 new AlwaysTrueTargetCondition(),
-                TriggerType.ON_GOING
+                new RandomNFilter(1)
         );
 
         return new Card(
                 "Test",
-                "Ongoing: +1 power for each time a card moved this game",
-                3, 1,
+                "Destroy a random card from the opponent side",
+                1, 1,
                 List.of(ability)
         );
     }
@@ -631,6 +634,10 @@ public class CardFactory {
                 List.of(ability)
         );
     }
+
+
+
+
 }
 
 

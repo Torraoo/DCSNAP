@@ -1,6 +1,7 @@
 package dcsnap.ability.targeting;
 
 import dcsnap.ability.ComparisonType;
+import dcsnap.ability.targeting.condition.CompareCostToBaseTargetCondition;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import org.junit.jupiter.api.BeforeEach;

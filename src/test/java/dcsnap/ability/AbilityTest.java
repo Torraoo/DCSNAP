@@ -1,8 +1,8 @@
 package dcsnap.ability;
 
 import dcsnap.ability.effect.Effect;
-import dcsnap.ability.targeting.TargetCondition;
-import dcsnap.ability.targeting.TargetSelector;
+import dcsnap.ability.targeting.condition.TargetCondition;
+import dcsnap.ability.targeting.selector.TargetSelector;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;

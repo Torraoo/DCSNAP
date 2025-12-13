@@ -1,15 +1,16 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.condition;
+
 
 import dcsnap.ability.ComparisonType;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;
 
-public class CompareCostTargetCondition implements TargetCondition{
+public class ComparePowerTargetCondition implements TargetCondition {
     int amount;
     ComparisonType type;
 
-    public CompareCostTargetCondition(ComparisonType type,int amount){
+    public ComparePowerTargetCondition(ComparisonType type,int amount){
         this.type = type;
         this.amount = amount;
     }
@@ -18,11 +19,11 @@ public class CompareCostTargetCondition implements TargetCondition{
     @Override
     public boolean matches(Game game, Target source, Target target) {
         if (!(target instanceof Card c)) return false;
-        int cost = c.getCost();
+        int power = c.getPower();
         return switch (type) {
-            case LESS  -> cost < amount;
-            case MORE  -> cost > amount;
-            case EQUAL -> cost == amount;
+            case LESS  -> power < amount;
+            case MORE  -> power > amount;
+            case EQUAL -> power == amount;
         };
     }
 }

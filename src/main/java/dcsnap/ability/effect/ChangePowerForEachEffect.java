@@ -1,12 +1,9 @@
 package dcsnap.ability.effect;
 
 import dcsnap.ability.ChangeType;
-import dcsnap.ability.targeting.TargetSelector;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;
-
-import java.util.List;
 
 public class ChangePowerForEachEffect implements Effect {
     private final ChangeType type;
