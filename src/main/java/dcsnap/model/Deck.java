@@ -1,6 +1,5 @@
-package dcsnap;
+package dcsnap.model;
 
-import dcsnap.model.Card;
 import java.util.List;
 
 public final class Deck {

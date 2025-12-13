@@ -1,6 +1,6 @@
 package dcsnap.model;
 
-import dcsnap.Deck;
+import dcsnap.model.Deck;
 
 import java.util.ArrayList;
 import java.util.Collections;

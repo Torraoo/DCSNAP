@@ -4,16 +4,21 @@ import dcsnap.input.NavigationType;
 import dcsnap.input.UserAction;
 import dcsnap.model.*;
 import dcsnap.ui.GameVisualizer;
+import dcsnap.model.Deck;
 
 public class GameRunner {
 
     private final GameVisualizer visualizer;
     private final GameMode mode;
     private Game game;
+    private final Deck deck1;
+    private final Deck deck2;
 
-    public GameRunner(GameVisualizer visualizer, GameMode mode) {
+    public GameRunner(GameVisualizer visualizer, GameMode mode, Deck deck1, Deck deck2) {
         this.visualizer = visualizer;
         this.mode = mode;
+        this.deck1 = deck1;
+        this.deck2 = deck2;
     }
 
     public void run() throws Exception {
@@ -21,7 +26,8 @@ public class GameRunner {
         switch (mode) {
             case PVP_LOCAL:
                 this.game = new Game();
-                game.setupGame();
+                if (deck1 != null && deck2 != null) game.setupGame(deck1, deck2);
+                else game.setupGame();
                 break;
         }
 

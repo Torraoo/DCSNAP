@@ -1,6 +1,6 @@
 package dcsnap.model;
 
-import dcsnap.Deck;
+import dcsnap.model.Deck;
 import dcsnap.ability.Ability;
 import dcsnap.ability.ChangeType;
 import dcsnap.ability.effect.*;

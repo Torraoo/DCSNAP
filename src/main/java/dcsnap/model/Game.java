@@ -1,6 +1,6 @@
 package dcsnap.model;
 
-import dcsnap.Deck;
+import dcsnap.model.Deck;
 import dcsnap.PlayResult;
 import dcsnap.ability.TriggerType;
 import dcsnap.stats.GameStats;

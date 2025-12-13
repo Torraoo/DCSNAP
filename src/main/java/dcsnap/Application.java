@@ -6,6 +6,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.SwingTerminalFrame;
 import dcsnap.model.GameMode;
+import dcsnap.ui.DeckSelectScreen;
 import dcsnap.ui.GameVisualizer;
 import dcsnap.ui.LanternaVisualizer;
 import dcsnap.ui.StartScreen;
@@ -17,7 +18,6 @@ public class Application {
     public static void main(String[] args) throws Exception {
 
         DefaultTerminalFactory factory = new DefaultTerminalFactory();
-
         Terminal terminal = factory.createTerminal();
 
         if (terminal instanceof SwingTerminalFrame frame) {
@@ -40,8 +40,19 @@ public class Application {
                 break;
             }
 
+            DeckSelectScreen.DeckSelection selection = null;
+            if (selectedMode == GameMode.PVP_LOCAL) {
+                selection = DeckSelectScreen.show(screen);
+                if (selection == null) continue;
+            }
+
             GameVisualizer visualizer = new LanternaVisualizer(screen);
-            dcsnap.GameRunner runner = new dcsnap.GameRunner(visualizer, selectedMode);
+            GameRunner runner = new GameRunner(
+                    visualizer,
+                    selectedMode,
+                    selection != null ? selection.deckP1 : null,
+                    selection != null ? selection.deckP2 : null
+            );
             runner.run();
         }
 

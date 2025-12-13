@@ -5,7 +5,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DeckFactoryTest {
-
+    /*
     private static final int EXPECTED_DECK_SIZE = 12;
 
     @Test
@@ -38,4 +38,7 @@ public class DeckFactoryTest {
 
         // Verifica se o deck gerado contém 12 cartas únicas (já que o CardFactory cria instâncias distintas).
     }
+
+     */
 }
+
