@@ -20,7 +20,12 @@ public final class DeckFactory {
         deck.add(CardFactory.createNightcrawler());
         deck.add(CardFactory.createKidFlash());
         deck.add(CardFactory.createCaptainCold());
-
+        deck.add(CardFactory.createDoctorFate());
+        deck.add(CardFactory.createWallyWest());
+        deck.add(CardFactory.createBlackFlash());
+        deck.add(CardFactory.createElongatedMan());
+        deck.add(CardFactory.createMirrorMaster());
+        deck.add(CardFactory.createTrickster());
 
         return deck;
     }

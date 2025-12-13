@@ -9,6 +9,7 @@ import dcsnap.ability.targeting.selector.SelectSelf;
 import dcsnap.ability.targeting.selector.TargetSelector;
 import dcsnap.model.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Ability {
@@ -66,12 +67,20 @@ public class Ability {
     private void applyOngoing(Game game, Card card) {
         if (triggerType != TriggerType.ON_GOING) return;
 
-        List<Target> targets = targetFilter.filter(game, targetSelector.selectTargets(game, card));
+        List<Target> aftercond = new ArrayList<>();
+
+        for (Target t: targetSelector.selectTargets(game,card)){
+            if (targetCondition.matches(game, card, t)) {
+                aftercond.add(t);
+            }
+        }
+
+        List<Target> targets = targetFilter.filter(game, aftercond);
 
         for (Target t : targets) {
-            if (targetCondition.matches(game, card, t)) {
-                effect.applyOngoing(game, card, t);
-            }
+
+            effect.applyOngoing(game, card, t);
+
         }
     }
 

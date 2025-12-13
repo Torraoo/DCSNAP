@@ -5,6 +5,7 @@ import java.util.List;
 import dcsnap.ability.*;
 import dcsnap.ability.effect.*;
 import dcsnap.ability.targeting.condition.*;
+import dcsnap.ability.targeting.filter.HighestCostFilter;
 import dcsnap.ability.targeting.filter.LowestCostFilter;
 import dcsnap.ability.targeting.filter.RandomNFilter;
 import dcsnap.ability.targeting.selector.*;
@@ -74,7 +75,8 @@ public class CardFactory {
     }
 
     public static Card createFlash(){
-        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new BothSidesLocationTargetSelector()).condition(new NotItselfTargetCondition()).build();
+        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new BothSidesLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
         return new Card(
                 "Flash",
                 "On Reveal: Pull All Cards here",
@@ -88,7 +90,7 @@ public class CardFactory {
         return new Card(
                 "Captian Cold",
                 "On Going: +2 Power for each time a card was moved this game",
-                2,5,
+                2,6,
                 List.of(buffStat)
         );
     }
@@ -114,6 +116,49 @@ public class CardFactory {
         );
     }
 
+
+    public static Card createTrickster() {
+        Ability move = AbilityBuilder.with(new MoveEffect())
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        Ability oppDraw = AbilityBuilder.with(new DrawCardEffect())
+                .selector(new OtherPlayerTargetSelector())
+                .trigger(TriggerType.ON_MOVE)
+                .build();
+
+        return new Card(
+                "Trickster",
+                "On Reveal: Move to a random location. When moved Your opponent draws a card.",
+                2, 0,
+                List.of(move, oppDraw)
+        );
+    }
+
+    public static Card createMirrorMaster() {
+        Ability pull = AbilityBuilder.with(new MoveHereEffect())
+                .selector(new OpponentSideTargetSelector())
+                .filter(new HighestCostFilter(1))
+                .build();
+
+        return new Card(
+                "Mirror Master",
+                "On Reveal: Pull the highest-cost enemy card to this location.",
+                5, 3,
+                List.of(pull)
+        );
+    }
+
+    public static Card createElongatedMan() {
+        Ability buffStat = AbilityBuilder.with(new PowerFromStatEffect(StatType.MOVE, 1)).trigger(TriggerType.ON_GOING).build();
+
+        return new Card(
+                "Elongated Man",
+                "On Going: +1 Power for each time a card was moved this game",
+                2, 4,
+                List.of(buffStat)
+        );
+    }
 }
 
 

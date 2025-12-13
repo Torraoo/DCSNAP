@@ -10,7 +10,7 @@ import java.util.List;
 public class HighestCostFilter implements TargetFilter{
     private final int count;
 
-    HighestCostFilter(int count){
+    public HighestCostFilter(int count){
         this.count = count;
     }
 
