@@ -23,10 +23,17 @@ public final class DeckFactory {
                 "Destroy deck",
                 List.of(
                         CardFactory.createLobo(),
-                        CardFactory.createDestroyDummy(),
-                        CardFactory.createDestroyDummy(),
-                        CardFactory.createDestroyDummy(),
-                        CardFactory.createDestroyDummy()
+                        CardFactory.createKillerCroc(),
+                        CardFactory.createMartyr(),
+                        CardFactory.createExplosiveCorpse(),
+                        CardFactory.createLastLaugh(),
+                        CardFactory.createDoomsday(),
+                        CardFactory.createDeathstroke(),
+                        CardFactory.createParademonMedic(),
+                        CardFactory.createGothamJinx(),
+                        CardFactory.createBane(),
+                        CardFactory.createRasAlGhul(),
+                        CardFactory.createBlackMask()
                 )
         );
     }
