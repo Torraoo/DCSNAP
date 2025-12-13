@@ -19,36 +19,11 @@ public class Ability {
     private final TriggerType triggerType;
 
 
-
-   public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition, TargetFilter targetFilter){ // by default abilities are on reveal
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = targetFilter;
-        this.triggerType = TriggerType.ON_REVEAL;
-    }
-
     public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TargetFilter targetFilter,TriggerType triggerType){
         this.effect = effect;
         this.targetSelector = targetSelector;
         this.targetCondition = targetCondition;
         this.targetFilter = targetFilter;
-        this.triggerType = triggerType;
-    }
-
-    public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition){ // by default abilities are on reveal
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = new NoFilter();
-        this.triggerType = TriggerType.ON_REVEAL;
-    }
-
-    public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TriggerType triggerType){
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = new NoFilter();
         this.triggerType = triggerType;
     }
 
