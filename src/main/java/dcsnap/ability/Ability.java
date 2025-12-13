@@ -20,11 +20,17 @@ public class Ability {
 
 
     public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TargetFilter targetFilter,TriggerType triggerType){
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = targetFilter;
-        this.triggerType = triggerType;
+
+        this.effect = effect != null ? effect : new ChangePowerEffect(ChangeType.MULTIPLY,1);
+        this.targetSelector = targetSelector != null ? targetSelector : new SelectSelf();
+
+        this.targetCondition = targetCondition != null ? targetCondition : new AlwaysTrueTargetCondition();
+
+        this.targetFilter = targetFilter != null ? targetFilter : new NoFilter();
+
+        this.triggerType = triggerType != null ? triggerType : TriggerType.ON_REVEAL;
+    }
+
     }
 
 
