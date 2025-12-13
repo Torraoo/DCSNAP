@@ -9,6 +9,7 @@ import dcsnap.ability.targeting.selector.SelectSelf;
 import dcsnap.ability.targeting.selector.TargetSelector;
 import dcsnap.model.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Ability {
@@ -19,38 +20,19 @@ public class Ability {
     private final TriggerType triggerType;
 
 
-
-   public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition, TargetFilter targetFilter){ // by default abilities are on reveal
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = targetFilter;
-        this.triggerType = TriggerType.ON_REVEAL;
-    }
-
     public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TargetFilter targetFilter,TriggerType triggerType){
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = targetFilter;
-        this.triggerType = triggerType;
+
+        this.effect = effect != null ? effect : new ChangePowerEffect(ChangeType.MULTIPLY,1);
+        this.targetSelector = targetSelector != null ? targetSelector : new SelectSelf();
+
+        this.targetCondition = targetCondition != null ? targetCondition : new AlwaysTrueTargetCondition();
+
+        this.targetFilter = targetFilter != null ? targetFilter : new NoFilter();
+
+        this.triggerType = triggerType != null ? triggerType : TriggerType.ON_REVEAL;
     }
 
-    public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition){ // by default abilities are on reveal
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = new NoFilter();
-        this.triggerType = TriggerType.ON_REVEAL;
-    }
 
-    public Ability(Effect effect, TargetSelector targetSelector,TargetCondition targetCondition,TriggerType triggerType){
-        this.effect = effect;
-        this.targetSelector = targetSelector;
-        this.targetCondition = targetCondition;
-        this.targetFilter = new NoFilter();
-        this.triggerType = triggerType;
-    }
 
 
 
@@ -85,18 +67,23 @@ public class Ability {
     private void applyOngoing(Game game, Card card) {
         if (triggerType != TriggerType.ON_GOING) return;
 
-        for (Target t : targetSelector.selectTargets(game, card)) {
+        List<Target> aftercond = new ArrayList<>();
+
+        for (Target t: targetSelector.selectTargets(game,card)){
             if (targetCondition.matches(game, card, t)) {
-                effect.applyOngoing(game, card, t);
+                aftercond.add(t);
             }
+        }
+
+        List<Target> targets = targetFilter.filter(game, aftercond);
+
+        for (Target t : targets) {
+
+            effect.applyOngoing(game, card, t);
+
         }
     }
 
-    public static final Ability NO_ABILITY =
-            new Ability(
-                    new ChangeCostEffect(ChangeType.MULTIPLY,1),
-                    new SelectSelf(),
-                    new AlwaysTrueTargetCondition()
-            );
+    public static final Ability NO_ABILITY = AbilityBuilder.with(new ChangePowerEffect(ChangeType.MULTIPLY,1)).build();
 
 }

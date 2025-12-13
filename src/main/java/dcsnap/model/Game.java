@@ -131,8 +131,8 @@ public class Game {
     }
 
     public void setupGame() {
-        player1.getDeck().addAll(DeckFactory.createTestDeck());
-        player2.getDeck().addAll(DeckFactory.createTestDeck());
+        player1.getDeck().addAll(DeckFactory.createSpeedsterDeck());
+        player2.getDeck().addAll(DeckFactory.createSpeedsterDeck());
         player2.shuffleDeck();
         for (int i = 0; i < 3; i++) {
             player1.drawCard();
