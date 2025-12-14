@@ -35,6 +35,6 @@ pitest {
     excludedClasses = [
             'dcsnap.ui.*',
             'dcsnap.Application',
-            'dcsnap.GameRunner'
+            'dcsnap.GameRunner',
     ]
 }

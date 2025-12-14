@@ -24,6 +24,7 @@ public class PlayerTest {
         assertEquals(1, player.getCurrentenergy());
         assertTrue(player.getHand().isEmpty());
         assertTrue(player.getDeck().isEmpty());
+
         // Verifica se o jogador é inicializado corretamente com nome, energia e mãos/decks vazios.
     }
 
@@ -47,6 +48,7 @@ public class PlayerTest {
     void testDrawCardEmptyDeck(){
         assertFalse(player.drawCard());
         assertTrue(player.getHand().isEmpty());
+
         // Verifica se a função retorna false e a mão permanece vazia se o deck estiver vazio.
     }
 
@@ -63,6 +65,7 @@ public class PlayerTest {
         assertFalse(player.drawCard());
         assertEquals(MAX_HAND, player.getHand().size());
         assertEquals(1, player.getDeck().size());
+
         // Verifica se a carta não é tirada se a mão estiver cheia, retornando false.
     }
 
@@ -71,6 +74,7 @@ public class PlayerTest {
         Card card = mock(Card.class);
         assertTrue(player.addToHand(card));
         assertEquals(1, player.getHand().size());
+
         // Verifica se a carta é adicionada à mão quando há espaço.
     }
 
@@ -84,6 +88,7 @@ public class PlayerTest {
 
         assertFalse(player.addToHand(cardB));
         assertEquals(MAX_HAND, player.getHand().size());
+
         // Verifica se a carta não é adicionada e retorna falso quando a mão está cheia.
     }
 
@@ -100,6 +105,7 @@ public class PlayerTest {
 
         player.refillEnergy();
         assertEquals(5, player.getCurrentenergy());
+
         // Verifica se a energia atual é reabastecida para a energia máxima.
     }
 
@@ -108,6 +114,24 @@ public class PlayerTest {
         player.setMaxenergy(3);
         player.incrementMaxenergy();
         assertEquals(4, player.getMaxenergy());
+
         // Verifica se a energia máxima é incrementada em 1.
+    }
+
+    @Test
+    void testAddToHand_BoundaryConditions() {
+        for (int i = 0; i < MAX_HAND - 1; i++) {
+            player.addToHand(mock(Card.class));
+        }
+
+        boolean added7 = player.addToHand(mock(Card.class));
+        assertTrue(added7);
+        assertEquals(7, player.getHand().size());
+
+        boolean added8 = player.addToHand(mock(Card.class));
+        assertFalse(added8);
+        assertEquals(7, player.getHand().size());
+
+        // Testa os limites exatos da mão (6->7 sucesso, 7->8 falha).
     }
 }

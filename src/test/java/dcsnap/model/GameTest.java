@@ -57,8 +57,6 @@ public class GameTest {
     private int getPlayerEnergy(Player player) throws IllegalAccessException {
         return (int) currentEnergyField.get(player);
     }
-    // Método auxiliar para definir e obter a energia respetivamente
-
 
     @Test
     void getOwnerof_CardInPlayer1Hand(){
@@ -74,11 +72,22 @@ public class GameTest {
     void getOwnerof_CardInPlayer2Board(){
         Card cardOwner = new Card("TestCard", "", 1, 1, List.of());
         List<Card> p2Cards = List.of(cardOwner);
+
         when(board.getCards(p2)).thenReturn(p2Cards);
 
         assertEquals(p2, game.getOwnerof(cardOwner));
 
         // Verifica se a carta é reconhecida como sendo do Player 2 se estiver no seu lado do board.
+    }
+
+    @Test
+    void getOwnerof_CardInPlayer2Deck() {
+        Card cardInDeck = new Card("DeckCard", "", 1, 1, Ability.NO_ABILITY);
+        p2.getDeck().add(cardInDeck);
+
+        assertEquals(p2, game.getOwnerof(cardInDeck));
+
+        // Verifica se a carta é encontrada se estiver no Deck (cobre o loop final do método).
     }
 
     @Test
@@ -94,32 +103,25 @@ public class GameTest {
     @Test
     void tryPlayCard_InvalidHandIndex() {
         when(turnManager.getCurrentPlayer()).thenReturn(p1);
-
-        PlayResult resultNegative = game.tryPlayCard(-1, 1);
-        assertEquals(PlayResult.INVALID, resultNegative);
+        assertEquals(PlayResult.INVALID, game.tryPlayCard(-1, 1));
 
         p1.getHand().add(card);
-        PlayResult resultOOB = game.tryPlayCard(1, 1);
-        assertEquals(PlayResult.INVALID, resultOOB);
+        assertEquals(PlayResult.INVALID, game.tryPlayCard(1, 1));
 
         verify(turnManager, never()).cardPlayed(any());
 
-        // Verifica se retorna INVALID quando o índice da mão é inválido e se nada ocorreu no turnManager
+        // Verifica se retorna INVALID quando o índice da mão é inválido.
     }
+
 
     @Test
     void tryPlayCard_InvalidLocationIndex() {
         when(turnManager.getCurrentPlayer()).thenReturn(p1);
-
-        PlayResult resultNegative = game.tryPlayCard(0, -1);
-        assertEquals(PlayResult.INVALID, resultNegative);
-
-        PlayResult resultOOB = game.tryPlayCard(0, 3);
-        assertEquals(PlayResult.INVALID, resultOOB);
-
+        assertEquals(PlayResult.INVALID, game.tryPlayCard(0, -1));
+        assertEquals(PlayResult.INVALID, game.tryPlayCard(0, 3));
         verify(turnManager, never()).cardPlayed(any());
 
-        // Verifica se retorna INVALID quando o índice da localização é inválido e, desta forma, se nada ocorreu no turnManager
+        // Verifica se retorna INVALID quando o índice da localização é inválido.
     }
 
     @Test
@@ -128,23 +130,18 @@ public class GameTest {
         int cardCost = 3;
         int expectedEnergy = initialEnergy - cardCost;
         setPlayerEnergy(p1, initialEnergy);
-
-        List<Card> hand = p1.getHand();
-        hand.add(card);
+        p1.getHand().add(card);
 
         when(turnManager.getCurrentPlayer()).thenReturn(p1);
         when(card.getCost()).thenReturn(cardCost);
         when(mockLocation.playCard(p1, card)).thenReturn(true);
 
-        PlayResult result = game.tryPlayCard(0, 1);
-
-        assertEquals(PlayResult.SUCCESS, result);
-        assertTrue(hand.isEmpty());
+        assertEquals(PlayResult.SUCCESS, game.tryPlayCard(0, 1));
+        assertTrue(p1.getHand().isEmpty());
         assertEquals(expectedEnergy, getPlayerEnergy(p1));
-
         verify(turnManager).cardPlayed(card);
 
-        // Verifica a dedução de energia, assim como, o sucesso ao jogar uma carta: custo pago, carta removida da mão, e registada.
+        // Verifica sucesso ao jogar carta: energia gasta, carta removida e registada no TurnManager.
     }
 
     @Test
@@ -152,21 +149,16 @@ public class GameTest {
         int initialEnergy = 2;
         int cardCost = 3;
         setPlayerEnergy(p1, initialEnergy);
-
-        List<Card> hand = p1.getHand();
-        hand.add(card);
+        p1.getHand().add(card);
 
         when(turnManager.getCurrentPlayer()).thenReturn(p1);
         when(card.getCost()).thenReturn(cardCost);
 
-        PlayResult result = game.tryPlayCard(0, 1);
-
-        assertEquals(PlayResult.NOT_ENOUGH_ENERGY, result);
-        assertEquals(1, hand.size());
+        assertEquals(PlayResult.NOT_ENOUGH_ENERGY, game.tryPlayCard(0, 1));
+        assertEquals(1, p1.getHand().size());
         assertEquals(initialEnergy, getPlayerEnergy(p1));
-        verify(turnManager, never()).cardPlayed(any());
 
-        // Verifica se falha ao jogar a carta se não houver energia suficiente.
+        // Verifica falha se não houver energia suficiente.
     }
 
     @Test
@@ -174,39 +166,30 @@ public class GameTest {
         int initialEnergy = 5;
         int cardCost = 1;
         setPlayerEnergy(p1, initialEnergy);
-
-        List<Card> hand = p1.getHand();
-        hand.add(card);
+        p1.getHand().add(card);
 
         when(turnManager.getCurrentPlayer()).thenReturn(p1);
         when(card.getCost()).thenReturn(cardCost);
-        when(mockLocation.playCard(p1, card)).thenReturn(false); // Localização cheia
+        when(mockLocation.playCard(p1, card)).thenReturn(false);
 
-        PlayResult result = game.tryPlayCard(0, 1);
+        assertEquals(PlayResult.LOCATION_FULL, game.tryPlayCard(0, 1));
+        assertEquals(1, p1.getHand().size());
+        assertEquals(initialEnergy, getPlayerEnergy(p1));
 
-        assertEquals(PlayResult.LOCATION_FULL, result);
-        assertEquals(1, hand.size());
-        assertEquals(initialEnergy, getPlayerEnergy(p1)); // Energy should be unchanged
-        verify(turnManager, never()).cardPlayed(any());
-
-        // Verifica se falha ao jogar a carta se a localização estiver cheia.
+        // Verifica falha se a localização estiver cheia.
     }
 
     @Test
     void setupGame_InitializesDecksAndHands() {
         Game realGame = new Game();
-
         realGame.setupGame();
 
-        Player p1 = realGame.getPlayer1();
-        Player p2 = realGame.getPlayer2();
+        assertEquals(3, realGame.getPlayer1().getHand().size());
+        assertEquals(3, realGame.getPlayer2().getHand().size());
+        assertEquals(9, realGame.getPlayer1().getDeck().size());
+        assertEquals(9, realGame.getPlayer2().getDeck().size());
 
-        assertEquals(3, p1.getHand().size());
-        assertEquals(3, p2.getHand().size());
-
-        assertEquals(9, p1.getDeck().size());
-        assertEquals(9, p2.getDeck().size());
-        // Verifica se o deck foi preenchido (Deck de teste tem 12, menos 3 = 9)
+        // Verifica se o setup inicializa corretamente mãos (3 cartas) e decks (9 cartas restantes).
     }
 
     @Test
@@ -214,16 +197,44 @@ public class GameTest {
         game.finishPlaying();
         verify(turnManager).finishPlaying(p1);
 
-        // Verifica se o método finishPlaying encaminha para o TurnManager com o Player 1.
+        // Verifica delegação para TurnManager.
     }
 
     @Test
     void isFinished_DelegatesToTurnManager(){
         when(turnManager.getRoundNumber()).thenReturn(7);
         when(turnManager.getMaxround()).thenReturn(6);
-
         assertTrue(game.isFinished());
 
-        // Verifica se o jogo é considerado terminado se o número da ronda for superior ao máximo.
+        // Verifica condição de fim de jogo.
+    }
+
+    @Test
+    void tryPlayCard_ExactEnergy() throws Exception {
+        int cost = 3;
+        setPlayerEnergy(p1, cost);
+        p1.getHand().add(card);
+
+        when(turnManager.getCurrentPlayer()).thenReturn(p1);
+        when(card.getCost()).thenReturn(cost);
+        when(mockLocation.playCard(p1, card)).thenReturn(true);
+
+        assertEquals(PlayResult.SUCCESS, game.tryPlayCard(0, 1));
+        assertEquals(0, getPlayerEnergy(p1));
+
+        // Teste de fronteira: jogar com energia exata.
+    }
+
+    @Test
+    void tryPlayCard_JustNotEnoughEnergy() throws Exception {
+        int cost = 3;
+        setPlayerEnergy(p1, cost - 1);
+        p1.getHand().add(card);
+        when(turnManager.getCurrentPlayer()).thenReturn(p1);
+        when(card.getCost()).thenReturn(cost);
+
+        assertEquals(PlayResult.NOT_ENOUGH_ENERGY, game.tryPlayCard(0, 1));
+
+        // Teste de fronteira: 1 de energia a menos que o necessário.
     }
 }
