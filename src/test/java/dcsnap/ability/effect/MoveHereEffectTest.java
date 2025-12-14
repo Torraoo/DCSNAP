@@ -81,5 +81,4 @@ public class MoveHereEffectTest {
         // Verifica se o efeito é ignorado se a carta alvo já estiver na localização do target (origem == igual destino)
     }
 
-
 }
