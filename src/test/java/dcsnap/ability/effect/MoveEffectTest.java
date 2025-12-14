@@ -46,6 +46,7 @@ public class MoveEffectTest {
         verify(currentlocation).removeCard(source);
         verify(destination).playCard(owner, source);
         verify(source).activate(game, TriggerType.ON_MOVE);
+
         // Deve remover a carta da loc atual, adicionar à destino e ativar o trigger ON_MOVE.
     }
 
@@ -57,6 +58,7 @@ public class MoveEffectTest {
 
         verify(currentlocation, never()).removeCard(source);
         verify(destination, never()).playCard(owner, source);
+
         // Se não houver espaço na localização devida, então a carta não deve poder ser movida.
     }
 
@@ -69,6 +71,7 @@ public class MoveEffectTest {
         verify(board, never()).getLocationOf(any());
         verify(currentlocation, never()).removeCard(any());
         verify(destination, never()).playCard(any(), any());
+
         // Verifica se nada acontece caso o owner da carta seja nulo.
     }
 }

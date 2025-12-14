@@ -39,6 +39,9 @@ public class RandomEligibleLocationTargetSelectorTest {
         when(game.getBoard()).thenReturn(board);
         when(board.getLocations()).thenReturn(List.of(loc1, loc2, loc3));
 
+        // Define que a source não está em nenhuma destas localizações por padrão, a não ser que o teste especifique isso.
+        when(board.getLocationOf(source)).thenReturn(null);
+
         mockRng = mock(Random.class);
         Field rngField = RandomEligibleLocationTargetSelector.class.getDeclaredField("rng");
         rngField.setAccessible(true);
@@ -47,8 +50,6 @@ public class RandomEligibleLocationTargetSelectorTest {
         when(loc1.hasSpace(owner)).thenReturn(true);
         when(loc2.hasSpace(owner)).thenReturn(true);
         when(loc3.hasSpace(owner)).thenReturn(false);
-
-        // Usa o mock para controlar o rng e define loc1 e loc2 como elegíveis e loc3 como inelegível
     }
 
     @Test
@@ -61,19 +62,22 @@ public class RandomEligibleLocationTargetSelectorTest {
         assertEquals(loc1, targets.get(0));
         assertTrue(targets.get(0) instanceof Location);
 
-        // Verifica se um local elegível é selecionado. Neste caso, o primeiro na lista de elegíveis.
+        // Verifica se um local elegível é selecionado (o primeiro da lista).
     }
 
     @Test
-    void selectTargets_SelectsAnotherRandomEligibleLocation() {
-        when(mockRng.nextInt(anyInt())).thenReturn(1);
+    void selectTargets_ExcludesCurrentLocation() {
+        // A carta está no loc1, então loc1 não deve ser elegível mesmo tendo espaço.
+        when(board.getLocationOf(source)).thenReturn(loc1);
+        when(mockRng.nextInt(anyInt())).thenReturn(0);
 
+        // Como loc3 está cheio e loc1 é a atual, só loc2 sobra.
         List<Target> targets = selector.selectTargets(game, source);
 
         assertEquals(1, targets.size());
         assertEquals(loc2, targets.get(0));
 
-        // Verifica se outro local elegível é selecionado (o segundo na lista de elegíveis).
+        // Verifica se a localização atual da carta é excluída da seleção.
     }
 
     @Test
