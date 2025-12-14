@@ -98,7 +98,6 @@ public class CardFactoryTest {
         assertEquals(2, c.getBasePower());
         assertEquals(0, c.getBaseCost());
         assertEquals(2, c.getAbilities().size());
-        // Verifica Trickster e as suas 2 habilidades.
     }
 
     @Test
@@ -235,5 +234,4 @@ public class CardFactoryTest {
         assertEquals(2, c.getBasePower());
         assertEquals(2, c.getBaseCost());
     }
-
 }

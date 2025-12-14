@@ -89,11 +89,28 @@ public class AbilityTest {
     void activate_WrongTriggerType_DoesNothing() {
         Ability onDestroyAbility = new Ability(effect, selector, condition, null, TriggerType.ON_DESTROY);
 
-        // Tenta ativar com ON_REVEAL (default do activate quantdo não tem argumentos)
+        // Tentamos ativar com ON_REVEAL (default do activate sem argumentos)
         onDestroyAbility.activate(game, source, TriggerType.ON_REVEAL);
 
         verify(effect, never()).activate(any(), any(), any());
 
         // Verifica se a habilidade é ignorada se o tipo de trigger não coincidir.
+    }
+
+    @Test
+    void activate_AllTargetsMatch_EffectIsCalledForAll() {
+        Target targetA = mock(Target.class);
+        Target targetB = mock(Target.class);
+
+        when(selector.selectTargets(game, source)).thenReturn(List.of(targetA, targetB));
+        when(condition.matches(game, source, targetA)).thenReturn(true);
+        when(condition.matches(game, source, targetB)).thenReturn(true);
+
+        ability.activate(game, source);
+
+        verify(effect, times(1)).activate(game, source, targetA);
+        verify(effect, times(1)).activate(game, source, targetB);
+
+        // Verifica se o efeito é ativado para todos os alvos se todos satisfazem a condição.
     }
 }

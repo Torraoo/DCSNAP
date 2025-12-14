@@ -15,6 +15,7 @@ public class UserActionTest {
         assertEquals(handIndex, action.getHandIndex());
         assertEquals(locationIndex, action.getLocationIndex());
         assertNull(action.getNavigationType());
+
         // Verifica a criação e os valores de um UserAction para jogar carta.
     }
 
@@ -26,6 +27,7 @@ public class UserActionTest {
         assertEquals(-1, action.getHandIndex());
         assertEquals(-1, action.getLocationIndex());
         assertNull(action.getNavigationType());
+
         // Verifica a criação e os valores de um UserAction para terminar o turno.
     }
 
@@ -35,6 +37,7 @@ public class UserActionTest {
 
         assertEquals(UserActionType.SURRENDER, action.getType());
         assertEquals(-1, action.getHandIndex());
+
         // Verifica a criação e os valores de um UserAction para render-se.
     }
 
@@ -46,6 +49,7 @@ public class UserActionTest {
         assertEquals(UserActionType.NAVIGATION, action.getType());
         assertEquals(NavigationType.LOCATION, action.getNavigationType());
         assertEquals(delta, action.getDelta());
+
         // Verifica a criação e os valores de um UserAction para navegação de localização.
     }
 
@@ -57,6 +61,19 @@ public class UserActionTest {
         assertEquals(UserActionType.NAVIGATION, action.getType());
         assertEquals(NavigationType.HAND, action.getNavigationType());
         assertEquals(delta, action.getDelta());
+
         // Verifica a criação e os valores de um UserAction para navegação de mão.
+    }
+
+    @Test
+    void createUndoAction(){
+        UserAction action = UserAction.undo();
+
+        assertEquals(UserActionType.UNDO, action.getType());
+        assertEquals(-1, action.getHandIndex());
+        assertEquals(0, action.getDelta());
+        assertNull(action.getNavigationType());
+
+        // Verifica a criação e os valores de um UserAction para desfazer (undo).
     }
 }
