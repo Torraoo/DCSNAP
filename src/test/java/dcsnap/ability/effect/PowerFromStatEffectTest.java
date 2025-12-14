@@ -49,13 +49,11 @@ public class PowerFromStatEffectTest {
     @Test
     void applyOngoing_DestroyStats_SetsOngoingPower() {
         when(destroyStats.getAllDestroys()).thenReturn(List.of(mock(DestroyStats.DestroyRecord.class)));
-        when(target.getPower()).thenReturn(2);
-
 
         PowerFromStatEffect effect = new PowerFromStatEffect(StatType.DESTROY, 3);
         effect.applyOngoing(game, null, target);
 
-        verify(target).setOngoingPower(2*3);
+        verify(target).setOngoingPower(1*3);
 
         // Verifica se o poder é incrementado corretamente com base no número total de destruições (neste caso 1 destruição == 3 de poder).
     }

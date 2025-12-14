@@ -36,11 +36,12 @@ public class MoveHereEffectTest {
         when(game.getBoard()).thenReturn(board);
         when(board.getLocationOf(source)).thenReturn(destination);
         when(board.getLocationOf(target)).thenReturn(origin);
-        when(game.getOwnerof(source)).thenReturn(owner);
+        when(game.getOwnerof(target)).thenReturn(owner);
         when(destination.hasSpace(owner)).thenReturn(true);
         when(game.getGameStats()).thenReturn(gameStats);
         when(gameStats.getMovementStats()).thenReturn(mock(MovementStats.class));
         when(game.getTurnManager()).thenReturn(turnManager);
+        when(turnManager.getRoundNumber()).thenReturn(1);
     }
 
     @Test
