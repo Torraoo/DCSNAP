@@ -1,6 +1,5 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.selector;
 
-import dcsnap.ability.targeting.selector.OpponentHandTargetSelector;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Player;

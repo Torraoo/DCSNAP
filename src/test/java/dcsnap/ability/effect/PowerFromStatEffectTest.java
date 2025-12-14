@@ -59,4 +59,6 @@ public class PowerFromStatEffectTest {
 
         // Verifica se o poder é incrementado corretamente com base no número total de destruições (neste caso 1 destruição == 3 de poder).
     }
+
 }
+

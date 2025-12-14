@@ -1,6 +1,5 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.selector;
 
-import dcsnap.ability.targeting.selector.MySideLocationTargetSelector;
 import dcsnap.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,6 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.condition;
 
 import dcsnap.ability.ComparisonType;
-import dcsnap.ability.targeting.condition.CompareCostTargetCondition;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;

@@ -1,6 +1,5 @@
-package dcsnap.ability.targeting;
+package dcsnap.ability.targeting.selector;
 
-import dcsnap.ability.targeting.selector.SelectSelf;
 import dcsnap.model.Card;
 import dcsnap.model.Game;
 import dcsnap.model.Target;
