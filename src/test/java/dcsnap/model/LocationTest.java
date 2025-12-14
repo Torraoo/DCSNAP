@@ -1,8 +1,5 @@
 package dcsnap.model;
 
-import dcsnap.model.Card;
-import dcsnap.model.Location;
-import dcsnap.model.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -116,5 +113,50 @@ class LocationTest {
 
         assertEquals(8, location.getPower(p1));
         assertEquals(0, location.getPower(p2));
+    }
+
+    @Test
+    void getWinner_P1WinsByPower() {
+        setupPowerForPlayer(p1, 5);
+        setupPowerForPlayer(p2, 3);
+
+        assertEquals(p1, location.getWinner(p1, p2));
+        // Verifica vitória simples do P1 por maior poder.
+    }
+
+    @Test
+    void getWinner_P2WinsByPower() {
+        setupPowerForPlayer(p1, 2);
+        setupPowerForPlayer(p2, 10);
+
+        assertEquals(p2, location.getWinner(p1, p2));
+        // Verifica vitória simples do P2 por maior poder.
+    }
+
+    @Test
+    void getWinner_Draw() {
+        setupPowerForPlayer(p1, 5);
+        setupPowerForPlayer(p2, 5);
+
+        assertNull(location.getWinner(p1, p2));
+
+        // Verifica se retorna empate (null) quando o poder é igual (mata mutação >=).
+    }
+
+    @Test
+    void getWinner_BoundaryDifference() {
+        setupPowerForPlayer(p1, 6);
+        setupPowerForPlayer(p2, 5);
+
+        assertEquals(p1, location.getWinner(p1, p2));
+
+        // Verifica a condição de vitória por diferença mínima (fronteira).
+    }
+
+    private void setupPowerForPlayer(Player p, int power) {
+        Card c = mock(Card.class);
+        when(c.getPower()).thenReturn(power);
+        when(c.isRevealed()).thenReturn(true);
+        location.playCard(p, c);
     }
 }
