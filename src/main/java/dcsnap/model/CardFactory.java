@@ -459,12 +459,99 @@ public class CardFactory {
 
     public static Card createHarleyQueen(){
         Ability cost = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,1)).selector(new OpponentHandTargetSelector()).
-                condition(new CompareCostTargetCondition(ComparisonType.LESS,2)).trigger(TriggerType.ON_GOING).build();
+                condition(new CompareCostTargetCondition(ComparisonType.LESS,2)).build();
         return new Card(
                 "Harley Queen",
-                "On Going: Give +1 cost for all 1 cost or less cards in your opponents deck",
+                "On Reveal: Give +1 cost for all 1 cost or less cards in your opponents deck",
                 0,3,
                 List.of(cost)
+        );
+    }
+
+
+    public static Card createCalendarMan(){
+        Ability giveJunkOnDeath = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Calendar Man",
+                "When destroyed Give another Junk.",
+                4, 2,
+                List.of(giveJunkOnDeath)
+        );
+    }
+
+    public static Card createMadHatter(){
+        Ability giveJunkHere = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true)).selector(new ThisLocationTargetSelector())
+                .build();
+
+        Ability givejunk =  AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk())).selector(new ThisLocationTargetSelector()).build();
+
+        return new Card(
+                "Mad Hatter",
+                "On Reveal: Give your opponent and yourself a Junk card here.",
+                1, 2,
+                List.of(giveJunkHere,givejunk)
+        );
+    }
+
+    public static Card createParademonToken(){
+        return new Card(
+                "Parademon",
+                "Token",
+                6, 0,
+                Ability.NO_ABILITY
+        );
+    }
+
+    public static Card createBoomTube(){
+        Ability summon = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createParademonToken()))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Boom Tube",
+                "On Reveal: Summon a Parademon (6 Power) to a random location.",
+                -3, 1,
+                List.of(summon)
+        );
+    }
+
+    public static Card createMirrorGate(){
+        Ability flip = AbilityBuilder
+                .with(new GoToOtherSideEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        return new Card(
+                "Mirror Gate",
+                "On Reveal: Send a random other allied card here to the other side.",
+                2, 2,
+                List.of(flip)
+        );
+    }
+
+    public static Card createLexLuthor(){
+        Ability debuff = AbilityBuilder
+                .with(new ChangePowerEffect(ChangeType.ADD, -1))
+                .selector(new OpponentSideTargetSelector())
+                .condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Lex Luthor",
+                "On Going: Enemy cards with reduced Power get -1 more Power.",
+                2, 5,
+                List.of(debuff)
         );
     }
 

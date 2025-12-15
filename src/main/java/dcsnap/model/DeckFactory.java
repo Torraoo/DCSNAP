@@ -28,7 +28,12 @@ public final class DeckFactory {
                         CardFactory.createPenguin(),
                         CardFactory.createPoisonivy(),
                         CardFactory.createHarleyQueen(),
-                        CardFactory.createJoker()
+                        CardFactory.createJoker(),
+                        CardFactory.createBoomTube(),
+                        CardFactory.createMirrorGate(),
+                        CardFactory.createMadHatter(),
+                        CardFactory.createCalendarMan(),
+                        CardFactory.createLexLuthor()
                 )
         );
     }
