@@ -471,15 +471,12 @@ public class CardFactory {
 
     public static Card createCalendarMan(){
         Ability giveJunkOnDeath = AbilityBuilder
-                .with(new SummonCardEffect(CardFactory.createJunk(), true))
-                .selector(new RandomEligibleLocationTargetSelector())
-                .trigger(TriggerType.ON_DESTROY)
-                .build();
+                .with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideTargetSelector()).build();
 
         return new Card(
                 "Calendar Man",
-                "When destroyed Give another Junk.",
-                4, 2,
+                "On reveal: Give -1 power for all opponents card",
+                3, 2,
                 List.of(giveJunkOnDeath)
         );
     }
@@ -554,6 +551,7 @@ public class CardFactory {
                 List.of(debuff)
         );
     }
+
 
 
 
