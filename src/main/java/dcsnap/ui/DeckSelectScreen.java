@@ -17,7 +17,7 @@ import java.util.List;
 public final class DeckSelectScreen {
 
     private static final int CARD_WIDTH  = 18;
-    private static final int CARD_HEIGHT = 6;   // slightly taller for nicer layout
+    private static final int CARD_HEIGHT = 6;
     private static final int CARD_SPACING = 3;
 
     // --- Palette ---
@@ -29,6 +29,15 @@ public final class DeckSelectScreen {
     private static final TextColor NEON_CYAN   = new TextColor.RGB(70, 220, 255);
     private static final TextColor NEON_PURPLE = new TextColor.RGB(185, 120, 255);
     private static final TextColor GOLD        = new TextColor.RGB(255, 210, 120);
+
+    // --- Starfield ---
+    private static final char[] STAR_CHARS = new char[]{'.', '·', '•', '✦'};
+    private static final TextColor[] STAR_COLORS = new TextColor[]{
+            new TextColor.RGB(55, 70, 90),
+            new TextColor.RGB(85, 100, 125),
+            new TextColor.RGB(120, 140, 175),
+            new TextColor.RGB(180, 195, 225)
+    };
 
     private static boolean inspecting = false;
     private static Card inspectedCard = null;
@@ -68,20 +77,21 @@ public final class DeckSelectScreen {
 
                 TextGraphics g = screen.newTextGraphics();
                 TerminalSize size = screen.getTerminalSize();
-
                 int width = size.getColumns();
                 int height = size.getRows();
                 int cx = width / 2;
 
                 boolean blink = (System.currentTimeMillis() / 450) % 2 == 0;
 
+                // Background + stars + frame
                 fillBackground(g, width, height);
+                drawStarfield(g, width, height);
                 drawOuterFrame(g, width, height);
 
                 Deck deck = decks.get(page);
                 List<Card> cards = deck.getCards();
 
-                // --- Header ---
+                // --- Header badge ---
                 String badge = "DECK SELECT";
                 drawBox(g, cx - (badge.length() + 10) / 2, 1, badge.length() + 10, 3, GOLD, BG);
                 putCentered(g, width, 2, badge, GOLD, BG);
@@ -93,14 +103,20 @@ public final class DeckSelectScreen {
                 drawDoubleBox(g, cx - (deckName.length() + 10) / 2, 7, deckName.length() + 10, 3, NEON_PURPLE, BG);
                 putCentered(g, width, 8, deckName, NEON_CYAN, BG);
 
-                // Description (wrapped)
+                // deck switch hint
+                String arrows = "◀   ▶";
+                putCentered(g, width, 10, arrows, MUTED, BG);
+
+
+                // --- Description (wrapped) ---
                 int descBoxW = Math.min(width - 10, 96);
                 int descX = Math.max(2, cx - descBoxW / 2);
                 int descY = 11;
                 int descH = 5;
 
                 drawBox(g, descX, descY, descBoxW, descH, FRAME, BG);
-                putStringWrapped(g, descX + 2, descY + 1, descBoxW - 4, descH - 2, deck.getDescription(), MUTED, BG);
+                putStringWrapped(g, descX + 2, descY + 1, descBoxW - 4, descH - 2,
+                        safe(deck.getDescription()), MUTED, BG);
 
                 // Cards label
                 String cardsLabel = "CARDS (" + cards.size() + ")";
@@ -111,8 +127,10 @@ public final class DeckSelectScreen {
                 // --- Cards grid ---
                 int gridTop = descY + descH + 3;
                 int usableW = width - 8;
+
                 int cardsPerRow = Math.max(1, usableW / (CARD_WIDTH + CARD_SPACING));
                 int gridW = cardsPerRow * CARD_WIDTH + (cardsPerRow - 1) * CARD_SPACING;
+
                 int startX = Math.max(2, (width - gridW) / 2);
                 int startY = gridTop;
 
@@ -123,27 +141,24 @@ public final class DeckSelectScreen {
                     int x = startX + col * (CARD_WIDTH + CARD_SPACING);
                     int y = startY + row * (CARD_HEIGHT + 1);
 
-                    // stop drawing if off-screen (avoid ugly overflow)
                     if (y + CARD_HEIGHT >= height - 4) break;
 
                     drawCard(g, cards.get(i), x, y, i == selectedCardIndex, blink);
                 }
 
-                // --- Footer (controls + page arrows) ---
+                // --- Footer controls ---
                 String footer = "←/→ Deck   ↑/↓ Card   I Inspect   ENTER Select   ESC Back";
                 drawDoubleBox(g, cx - (footer.length() + 8) / 2, height - 3, footer.length() + 8, 3, FRAME, BG);
                 putCentered(g, width, height - 2, footer, MUTED, BG);
 
-                // left/right hints near deck name
-                String arrows = (blink ? "◀" : " ") + "   " + (blink ? "▶" : " ");
-                putCentered(g, width, 10, arrows, MUTED, BG);
-
+                // Inspect popup
                 if (inspecting && inspectedCard != null) {
                     drawInspectPopup(g, size, inspectedCard);
                 }
 
                 screen.refresh();
 
+                // --- Input ---
                 KeyStroke key = screen.readInput();
                 if (key == null) continue;
 
@@ -154,36 +169,32 @@ public final class DeckSelectScreen {
                     selectedCardIndex = 0;
                     inspecting = false;
                     inspectedCard = null;
-                }
-
-                if (key.getKeyType() == KeyType.ArrowLeft) {
+                } else if (key.getKeyType() == KeyType.ArrowLeft) {
                     page = (page - 1 + decks.size()) % decks.size();
                     selectedCardIndex = 0;
                     inspecting = false;
                     inspectedCard = null;
-                }
-
-                if (key.getKeyType() == KeyType.ArrowDown) {
+                } else if (key.getKeyType() == KeyType.ArrowDown) {
                     selectedCardIndex = Math.min(cards.size() - 1, selectedCardIndex + 1);
-                }
-
-                if (key.getKeyType() == KeyType.ArrowUp) {
+                } else if (key.getKeyType() == KeyType.ArrowUp) {
                     selectedCardIndex = Math.max(0, selectedCardIndex - 1);
-                }
-
-                if (key.getKeyType() == KeyType.Enter) {
+                } else if (key.getKeyType() == KeyType.Enter) {
                     return deck;
-                }
-
-                if (key.getKeyType() == KeyType.Character) {
+                } else if (key.getKeyType() == KeyType.Character) {
                     char c = key.getCharacter();
                     if (c == 'i' || c == 'I') {
-                        if (inspecting && inspectedCard == cards.get(selectedCardIndex)) {
+                        if (cards.isEmpty()) {
                             inspecting = false;
                             inspectedCard = null;
                         } else {
-                            inspecting = true;
-                            inspectedCard = cards.get(selectedCardIndex);
+                            Card sel = cards.get(selectedCardIndex);
+                            if (inspecting && inspectedCard == sel) {
+                                inspecting = false;
+                                inspectedCard = null;
+                            } else {
+                                inspecting = true;
+                                inspectedCard = sel;
+                            }
                         }
                     }
                 }
@@ -198,11 +209,9 @@ public final class DeckSelectScreen {
 
     private static void drawCard(TextGraphics g, Card c, int x, int y, boolean selected, boolean blink) {
         TextColor border = selected ? NEON_CYAN : FRAME;
-        TextColor titleC = selected ? WHITE : WHITE;
         TextColor metaC  = selected ? GOLD : MUTED;
         TextColor descC  = selected ? WHITE : MUTED;
 
-        // border type
         boolean strong = selected && blink;
 
         String tl = strong ? "╔" : "┌";
@@ -215,30 +224,24 @@ public final class DeckSelectScreen {
         g.setBackgroundColor(BG);
         g.setForegroundColor(border);
 
-        // top
         g.putString(x, y, tl + hz.repeat(CARD_WIDTH - 2) + tr);
-        // middle lines
         for (int r = 1; r < CARD_HEIGHT - 1; r++) {
             g.putString(x, y + r, vt + " ".repeat(CARD_WIDTH - 2) + vt);
         }
-        // bottom
         g.putString(x, y + CARD_HEIGHT - 1, bl + hz.repeat(CARD_WIDTH - 2) + br);
 
-        // content
-        String name = shorten(c.getName(), CARD_WIDTH - 4);
-        g.setForegroundColor(titleC);
-        g.putString(x + 2, y + 1, name);
+        String name = shorten(safe(c.getName()), CARD_WIDTH - 4);
+        g.setForegroundColor(WHITE);
+        g.putString(x + 2, y + 1, pad(name, CARD_WIDTH - 4));
 
         String meta = "C:" + c.getCost() + "  P:" + c.getPowerWithoutOngoing();
-        meta = shorten(meta, CARD_WIDTH - 4);
         g.setForegroundColor(metaC);
-        g.putString(x + 2, y + 2, meta);
+        g.putString(x + 2, y + 2, pad(shorten(meta, CARD_WIDTH - 4), CARD_WIDTH - 4));
 
-        String desc = shorten(c.getDescription(), CARD_WIDTH - 4);
+        String desc = shorten(safe(c.getDescription()), CARD_WIDTH - 4);
         g.setForegroundColor(descC);
-        g.putString(x + 2, y + 3, desc);
+        g.putString(x + 2, y + 3, pad(desc, CARD_WIDTH - 4));
 
-        // selection marker
         if (selected) {
             g.setForegroundColor(NEON_PURPLE);
             g.putString(x + CARD_WIDTH - 2, y + 1, blink ? "◆" : "◇");
@@ -254,41 +257,83 @@ public final class DeckSelectScreen {
         int x = (size.getColumns() - w) / 2;
         int y = (size.getRows() - h) / 2;
 
-        // dim area (simple)
-        g.setBackgroundColor(BG);
-        g.setForegroundColor(MUTED);
-
         drawDoubleBox(g, x, y, w, h, NEON_PURPLE, BG);
 
-        String header = "CARD DETAILS";
-        putCenteredAt(g, x, y + 1, w, header, GOLD, BG);
+        putCenteredAt(g, x, y + 1, w, "CARD DETAILS", GOLD, BG);
 
-        String name = card.getName();
-        putCenteredAt(g, x, y + 3, w, name, WHITE, BG);
+        String name = safe(card.getName());
+        putCenteredAt(g, x, y + 3, w, shorten(name, w - 6), WHITE, BG);
 
         String stats = "Cost: " + card.getCost() + "    Power: " + card.getPowerWithoutOngoing();
-        putCenteredAt(g, x, y + 5, w, stats, MUTED, BG);
+        putCenteredAt(g, x, y + 5, w, shorten(stats, w - 6), MUTED, BG);
 
-        // Description box
         int dx = x + 3;
         int dy = y + 7;
         int dw = w - 6;
         int dh = h - 10;
 
         drawBox(g, dx, dy, dw, dh, FRAME, BG);
-        putStringWrapped(g, dx + 2, dy + 1, dw - 4, dh - 2, card.getDescription(), WHITE, BG);
 
-        String hint = "[I] close";
-        putCenteredAt(g, x, y + h - 2, w, hint, MUTED, BG);
+        String desc = safe(card.getDescription());
+        if (desc.isEmpty()) desc = "No ability";
+        putStringWrapped(g, dx + 2, dy + 1, dw - 4, dh - 2, desc, WHITE, BG);
+
+        putCenteredAt(g, x, y + h - 2, w, "[I] close", MUTED, BG);
     }
 
-    // ---------- Layout / drawing helpers ----------
+    // ---------- Background & layout helpers ----------
 
     private static void fillBackground(TextGraphics g, int width, int height) {
         g.setForegroundColor(WHITE);
         g.setBackgroundColor(BG);
         String line = " ".repeat(Math.max(0, width));
         for (int row = 0; row < height; row++) g.putString(0, row, line);
+    }
+
+    private static void drawStarfield(TextGraphics g, int width, int height) {
+        // two parallax layers
+        drawStarLayer(g, width, height, 1, 110, 35);
+        drawStarLayer(g, width, height, 2, 170, 55);
+    }
+
+    private static void drawStarLayer(TextGraphics g, int width, int height, int layer, int timeDiv, int densityDiv) {
+        int left = 1, top = 1, right = width - 2, bottom = height - 2;
+        if (right <= left || bottom <= top) return;
+
+        long t = System.currentTimeMillis() / timeDiv;
+
+        int stars = Math.max(30, (width * height) / densityDiv);
+
+        int spanX = (right - left + 1);
+        int spanY = (bottom - top + 1);
+
+        for (int i = 0; i < stars; i++) {
+            long seed = mix64((t + layer * 99991L) ^ (i * 2654435761L));
+
+            int baseX = (int) Math.floorMod(seed, spanX);
+            int baseY = (int) Math.floorMod(seed >>> 16, spanY);
+
+            int driftX = (int) Math.floorMod(t * layer, spanX);
+            int driftY = (int) Math.floorMod((t / 2) * (layer - 1), spanY);
+
+            int x = left + Math.floorMod(baseX - driftX, spanX);
+            int y = top + Math.floorMod(baseY + driftY, spanY);
+
+            int idx = (int) Math.floorMod(seed >>> 32, STAR_CHARS.length);
+            int col = (int) Math.floorMod(seed >>> 40, STAR_COLORS.length);
+
+            g.setForegroundColor(STAR_COLORS[col]);
+            g.setBackgroundColor(BG);
+            g.putString(x, y, String.valueOf(STAR_CHARS[idx]));
+        }
+    }
+
+    private static long mix64(long z) {
+        // SplitMix64
+        z += 0x9E3779B97F4A7C15L;
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
     }
 
     private static void drawOuterFrame(TextGraphics g, int width, int height) {
@@ -381,7 +426,6 @@ public final class DeckSelectScreen {
         g.setForegroundColor(fg);
         g.setBackgroundColor(bg);
 
-        if (text == null) text = "";
         List<String> lines = wrap(text, w);
         for (int i = 0; i < Math.min(h, lines.size()); i++) {
             g.putString(x, y + i, pad(lines.get(i), w));
@@ -409,7 +453,6 @@ public final class DeckSelectScreen {
                 if (w.length() <= width) {
                     line.append(w);
                 } else {
-                    // hard break very long words
                     int i = 0;
                     while (i < w.length()) {
                         int end = Math.min(i + width, w.length());
@@ -433,5 +476,9 @@ public final class DeckSelectScreen {
         if (s.length() <= max) return s;
         if (max <= 3) return s.substring(0, max);
         return s.substring(0, max - 3) + "...";
+    }
+
+    private static String safe(String s) {
+        return (s == null) ? "" : s;
     }
 }
