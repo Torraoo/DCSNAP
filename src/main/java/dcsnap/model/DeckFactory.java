@@ -14,9 +14,50 @@ public final class DeckFactory {
     private DeckFactory() {}
 
     public static List<Deck> getPrebuiltDecks() {
-        return List.of(createSpeedstersDeck());
+        return List.of(createSpeedstersDeck(),createDestroyDeck(),createClogDeck());
     }
 
+    public static Deck createClogDeck(){
+        return new Deck(
+                "Clog deck",
+                "Clog deck",
+                List.of(
+                        CardFactory.createToyman(),
+                        CardFactory.createRiddler(),
+                        CardFactory.createTwoFace(),
+                        CardFactory.createPenguin(),
+                        CardFactory.createPoisonivy(),
+                        CardFactory.createHarleyQueen(),
+                        CardFactory.createJoker(),
+                        CardFactory.createBoomTube(),
+                        CardFactory.createMirrorGate(),
+                        CardFactory.createMadHatter(),
+                        CardFactory.createCalendarMan(),
+                        CardFactory.createLexLuthor()
+                )
+        );
+    }
+
+    public static Deck createDestroyDeck(){
+        return new Deck(
+                "Destroy Deck",
+                "Destroy deck",
+                List.of(
+                        CardFactory.createLobo(),
+                        CardFactory.createKillerCroc(),
+                        CardFactory.createMartyr(),
+                        CardFactory.createExplosiveCorpse(),
+                        CardFactory.createLastLaugh(),
+                        CardFactory.createDoomsday(),
+                        CardFactory.createDeathstroke(),
+                        CardFactory.createParademonMedic(),
+                        CardFactory.createGothamJinx(),
+                        CardFactory.createBane(),
+                        CardFactory.createRasAlGhul(),
+                        CardFactory.createBlackMask()
+                )
+        );
+    }
 
     public static Deck createSpeedstersDeck() {
         return new Deck(

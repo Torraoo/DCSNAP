@@ -54,10 +54,10 @@ public class CardFactory {
 
     public static Card createDoctorFate(){
         Ability move = AbilityBuilder.with(new MoveHereEffect()).selector(new MySideTargetSelector())
-                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).filter(new RandomNFilter(1)).build();
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).build();
         return new Card(
                 "Doctor Fate",
-                "On Reveal: Pull a random 1 cost card here",
+                "On Reveal: Pull all 1 cost card here",
                 3,2,
                 List.of(move)
         );
@@ -75,7 +75,7 @@ public class CardFactory {
     }
 
     public static Card createFlash(){
-        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new BothSidesLocationTargetSelector())
+        Ability movehere = AbilityBuilder.with(new MoveHereEffect()).selector(new AllCardsTargetSelector())
                 .condition(new NotItselfTargetCondition()).build();
         return new Card(
                 "Flash",
@@ -159,6 +159,402 @@ public class CardFactory {
                 List.of(buffStat)
         );
     }
+
+    //destroy deck
+
+    public static Card createLobo(){
+        Ability doublePower = AbilityBuilder.with(new ChangePowerEffect(ChangeType.MULTIPLY,2)).trigger(TriggerType.ON_DESTROY).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).trigger(TriggerType.ON_DESTROY).build();
+        return new Card(
+                "Lobo",
+                "When destroyed return to your hand with double its power",
+                1,1,
+                List.of(bounce,doublePower)
+        );
+    }
+
+    public static Card createDestroyDummy(){
+        Ability doublePower = AbilityBuilder.with(new DestroyEffect()).selector(new MySideLocationTargetSelector()).build();
+        return new Card(
+                "Destroy dummy",
+                "Destroy all other cards here",
+                0,0,
+                List.of(doublePower)
+        );
+    }
+
+    public static Card createKillerCroc(){
+        Ability destroyOne = AbilityBuilder.with(new DestroyEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        Ability gain = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD, 3))
+                .build();
+
+        return new Card(
+                "Killer Croc",
+                "On Reveal: Destroy a random allied card here. Gain +3 Power.",
+                2, 2,
+                List.of(destroyOne, gain)
+        );
+    }
+    public static Card createMartyr(){
+        Ability buffAlliesHere = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD, 2))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Martyr",
+                "When destroyed: Give your other cards here +2 Power.",
+                2, 1,
+                List.of(buffAlliesHere)
+        );
+    }
+
+
+    public static Card createExplosiveCorpse(){
+        Ability popEnemy = AbilityBuilder.with(new DestroyEffect())
+                .selector(new OpponentSideLocationSelector())
+                .filter(new RandomNFilter(1))
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Explosive Corpse",
+                "When destroyed: Destroy a random enemy card here.",
+                4, 2,
+                List.of(popEnemy)
+        );
+    }
+
+    public static Card createLastLaugh(){
+        Ability draw = AbilityBuilder.with(new DrawCardEffect())
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Last Laugh",
+                "When destroyed: Draw a card.",
+                1, 1,
+                List.of(draw)
+        );
+    }
+
+    public static Card createDoomsday(){
+        Ability buff = AbilityBuilder.with(new PowerFromStatEffect(StatType.DESTROY,3)).trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Doomsday",
+                "On Going: gets 3 power for each Destroyed Card this game",
+                -1, 6,
+                List.of(buff)
+        );
+    }
+
+    public static Card createDeathstroke(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2)).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+        Ability destroy = AbilityBuilder.with(new DestroyEffect()).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+        return new Card(
+                "DeathStroke",
+                "On Reveal: +2 power for each card here, destroy them",
+                3,2,
+                List.of(buff,destroy)
+        );
+    }
+
+    public static Card createParademonMedic(){
+        Ability buffRandomAlly = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD, 2))
+                .selector(new MySideTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        Ability destroySelf = AbilityBuilder.with(new DestroyEffect())
+                .selector(new SelectSelf())
+                .build();
+
+        return new Card(
+                "Parademon Medic",
+                "On Reveal: Give a random allied card +2 Power. Destroy this.",
+                3, 2,
+                List.of(buffRandomAlly, destroySelf)
+        );
+    }
+
+    public static Card createGothamJinx(){
+        Ability maybeDestroySelf = AbilityBuilder.with(new DestroyEffect())
+                .selector(new SelectSelf())
+                .condition(new RandomizeTargetCondition(25))
+                .build();
+
+        return new Card(
+                "Gotham Jinx",
+                "On Reveal: 25% chance to destroy itself.",
+                5, 1,
+                List.of(maybeDestroySelf)
+        );
+    }
+
+    public static Card createBane(){
+        Ability destroyOne = AbilityBuilder.with(new DestroyEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        Ability buffAllies = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD, 2))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .build();
+
+        return new Card(
+                "Bane",
+                "On Reveal: Destroy a random allied card here. Give your other cards here +2 Power.",
+                6, 5,
+                List.of(destroyOne, buffAllies)
+        );
+    }
+
+    public static Card createRasAlGhul(){
+        Ability rebirth = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createRasAlGhulReborn()))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Ra's al Ghul",
+                "When destroyed: Summon Ra's al Ghul to a random location.",
+                5, 3,
+                List.of(rebirth)
+        );
+    }
+
+    public static Card createRasAlGhulReborn(){
+        Ability noab = Ability.NO_ABILITY;
+
+        return new Card(
+                "Ra's al Ghul Reborn",
+                "No ability",
+                3, 5,
+                List.of(noab)
+        );
+    }
+
+    public static Card createBlackMask(){
+        Ability destroyOne = AbilityBuilder.with(new DestroyEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        Ability drawOnDeath = AbilityBuilder.with(new DrawCardEffect())
+                .trigger(TriggerType.ON_DESTROY)
+                .build();
+
+        return new Card(
+                "Black Mask",
+                "On Reveal: Destroy a random allied card here. When destroyed: Draw a card.",
+                2, 2,
+                List.of(destroyOne, drawOnDeath)
+        );
+    }
+
+    // clog deck
+
+    public static Card createJunk(){
+        return new Card(
+                "Junk",
+                "Clog token",
+                0, 0,
+                List.of()
+        );
+    }
+
+    public static Card createToyman(){
+        Ability giveJunk = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Toyman",
+                "On Reveal: Give your opponent a Junk card at a random location.",
+                2, 2,
+                List.of(giveJunk)
+        );
+    }
+
+    public static Card createRiddler(){
+        Ability giveJunk1 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        Ability giveJunk2 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Riddler",
+                "On Reveal: Give your opponent 2 Junk cards at random locations.",
+                3, 3,
+                List.of(giveJunk1, giveJunk2)
+        );
+
+
+    }
+
+    public static Card createTwoFace(){
+        Ability switchside = AbilityBuilder.with(new GoToOtherSideEffect()).build();
+        return new Card(
+                "Two Face",
+                "Switch sides.",
+                -3,2,
+                List.of(switchside)
+        );
+    }
+
+    public static Card createPenguin(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-2)).selector(new OpponentSideTargetSelector())
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,0)).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Penguin",
+                "On Going: Gives -2 power for each 0-cost card",
+                1,4,
+                List.of(debuff)
+        );
+    }
+
+    public static Card createPoisonivy(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideLocationSelector())
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Poison Ivy",
+                "On Going: Gives -1 power for each of the opponets card here",
+                0,1,
+                List.of(debuff)
+        );
+    }
+
+    public static Card createJoker(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new AllCardsTargetSelector()).condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Joker",
+                "On Going: +2 power for each card with power reduced",
+                -1,6,
+                List.of(buff)
+        );
+    }
+
+    public static Card createHarleyQueen(){
+        Ability cost = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,1)).selector(new OpponentHandTargetSelector()).
+                condition(new CompareCostTargetCondition(ComparisonType.LESS,2)).build();
+        return new Card(
+                "Harley Queen",
+                "On Reveal: Give +1 cost for all 1 cost or less cards in your opponents deck",
+                0,3,
+                List.of(cost)
+        );
+    }
+
+
+    public static Card createCalendarMan(){
+        Ability giveJunkOnDeath = AbilityBuilder
+                .with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideTargetSelector()).build();
+
+        return new Card(
+                "Calendar Man",
+                "On reveal: Give -1 power for all opponents card",
+                3, 2,
+                List.of(giveJunkOnDeath)
+        );
+    }
+
+    public static Card createMadHatter(){
+        Ability giveJunkHere = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true)).selector(new ThisLocationTargetSelector())
+                .build();
+
+        Ability givejunk =  AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk())).selector(new ThisLocationTargetSelector()).build();
+
+        return new Card(
+                "Mad Hatter",
+                "On Reveal: Give your opponent and yourself a Junk card here.",
+                1, 2,
+                List.of(giveJunkHere,givejunk)
+        );
+    }
+
+    public static Card createParademonToken(){
+        return new Card(
+                "Parademon",
+                "Token",
+                6, 0,
+                Ability.NO_ABILITY
+        );
+    }
+
+    public static Card createBoomTube(){
+        Ability summon = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createParademonToken()))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Boom Tube",
+                "On Reveal: Summon a Parademon (6 Power) to a random location.",
+                -3, 1,
+                List.of(summon)
+        );
+    }
+
+    public static Card createMirrorGate(){
+        Ability flip = AbilityBuilder
+                .with(new GoToOtherSideEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        return new Card(
+                "Mirror Gate",
+                "On Reveal: Send a random other allied card here to the other side.",
+                2, 2,
+                List.of(flip)
+        );
+    }
+
+    public static Card createLexLuthor(){
+        Ability debuff = AbilityBuilder
+                .with(new ChangePowerEffect(ChangeType.ADD, -1))
+                .selector(new OpponentSideTargetSelector())
+                .condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Lex Luthor",
+                "On Going: Enemy cards with reduced Power get -1 more Power.",
+                2, 5,
+                List.of(debuff)
+        );
+    }
+
+
+
+
 }
 
 
