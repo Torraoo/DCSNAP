@@ -54,10 +54,10 @@ public class CardFactory {
 
     public static Card createDoctorFate(){
         Ability move = AbilityBuilder.with(new MoveHereEffect()).selector(new MySideTargetSelector())
-                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).filter(new RandomNFilter(1)).build();
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).build();
         return new Card(
                 "Doctor Fate",
-                "On Reveal: Pull a random 1 cost card here",
+                "On Reveal: Pull all 1 cost card here",
                 3,2,
                 List.of(move)
         );
@@ -366,6 +366,74 @@ public class CardFactory {
                 List.of(destroyOne, drawOnDeath)
         );
     }
+
+    // clog deck
+
+    public static Card createJunk(){
+        return new Card(
+                "Junk",
+                "Clog token",
+                0, 0,
+                List.of()
+        );
+    }
+
+    public static Card createToyman(){
+        Ability giveJunk = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Toyman",
+                "On Reveal: Give your opponent a Junk card at a random location.",
+                2, 2,
+                List.of(giveJunk)
+        );
+    }
+
+    public static Card createRiddler(){
+        Ability giveJunk1 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        Ability giveJunk2 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Riddler",
+                "On Reveal: Give your opponent 2 Junk cards at random locations.",
+                3, 3,
+                List.of(giveJunk1, giveJunk2)
+        );
+
+
+    }
+
+    public static Card createTwoFace(){
+        Ability switchside = AbilityBuilder.with(new GoToOtherSideEffect()).build();
+        return new Card(
+                "Two Face",
+                "Switch sides.",
+                -3,2,
+                List.of(switchside)
+        );
+    }
+
+    public static Card createPenguin(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-2)).selector(new OpponentSideTargetSelector())
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,0)).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Penguin",
+                "On Going: Gives -2 power for each 0-cost card",
+                1,4,
+                List.of(debuff)
+        );
+    }
+
 
 
 }
