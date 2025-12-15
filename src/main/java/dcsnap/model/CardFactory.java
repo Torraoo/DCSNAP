@@ -434,6 +434,40 @@ public class CardFactory {
         );
     }
 
+    public static Card createPoisonivy(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideLocationSelector())
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Poison Ivy",
+                "On Going: Gives -1 power for each of the opponets card here",
+                0,1,
+                List.of(debuff)
+        );
+    }
+
+    public static Card createJoker(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new AllCardsTargetSelector()).condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Joker",
+                "On Going: +2 power for each card with power reduced",
+                -1,6,
+                List.of(buff)
+        );
+    }
+
+    public static Card createHarleyQueen(){
+        Ability cost = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,1)).selector(new OpponentHandTargetSelector()).
+                condition(new CompareCostTargetCondition(ComparisonType.LESS,2)).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Harley Queen",
+                "On Going: Give +1 cost for all 1 cost or less cards in your opponents deck",
+                0,3,
+                List.of(cost)
+        );
+    }
+
 
 
 }
