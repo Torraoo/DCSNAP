@@ -76,13 +76,6 @@ public class StartScreen {
 
                     drawDoubleBox(g, panelX, panelY, panelW, panelH, NEON_PURPLE, BG);
 
-                    // Welcome badge (boxed, not “floating”)
-                    String badge = "WELCOME TO";
-                    int badgeW = badge.length() + 10;
-                    int badgeX = cx - badgeW / 2;
-                    int badgeY = panelY + 1;
-                    drawBox(g, badgeX, badgeY, badgeW, 3, GOLD, BG);
-                    putCenteredColored(g, width, badgeY + 1, badge, GOLD, BG);
 
                     // Logo with subtle shadow
                     int logoTop = panelY + 4;
