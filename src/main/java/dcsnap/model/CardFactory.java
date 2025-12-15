@@ -1,5 +1,6 @@
 package dcsnap.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import dcsnap.ability.*;
@@ -343,7 +344,7 @@ public class CardFactory {
         return new Card(
                 "Ra's al Ghul Reborn",
                 "No ability",
-                3, 5,
+                5, 3,
                 List.of(noab)
         );
     }
@@ -552,8 +553,74 @@ public class CardFactory {
         );
     }
 
+    // zoo
+
+    public static Card createMaia(){
+
+        Ability buffcards = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).trigger(TriggerType.ON_GOING)
+                .selector(new MySideTargetSelector()).condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Maia",
+                "On Going: Give +1 power for all your cards in play",
+                1,5,
+                List.of(buffcards)
+        );
+    }
 
 
+    public static Card createBot(){
+        return new Card(
+                "Bot",
+                "No Ability besides serving Braniac",
+                2,1,
+                List.of()
+        );
+    }
+
+
+    public static Card createBraniac(){
+        Ability summonbot = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot2 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot3 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot4 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot5 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot6 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot7= AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot8 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+
+        return new Card(
+                "Braniac",
+                "Fills the other location with bots (2 power)",
+                8,6,
+                List.of(summonbot,summonbot2,summonbot3,summonbot4,summonbot5,summonbot6,summonbot7,summonbot8)
+        );
+
+    }
+
+    public static Card createBoosterGold(){
+        Ability buffone = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).selector(new MySideTargetSelector())
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).trigger(TriggerType.ON_GOING).build();
+
+        return new Card(
+                "Booster Gold",
+                "On Going: +1 power for all your 1 cost cards",
+                5,4,
+                List.of(buffone)
+        );
+    }
+
+    public static Card createNightwing(){
+        Ability buff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).selector(new MySideLocationTargetSelector())
+                .trigger(TriggerType.ON_GOING).build();
+
+        return new Card(
+                "NightWing",
+                "On Going: +1 power for all power",
+                2,3,
+                List.of(buff)
+        );
+    }
 
 }
 
