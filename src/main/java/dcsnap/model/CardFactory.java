@@ -624,7 +624,7 @@ public class CardFactory {
 
 
     public static Card createRobin(){
-        Ability draw = AbilityBuilder.with(new DrawCardEffect())
+        Ability draw = AbilityBuilder.with(new DrawCardEffect()).selector(new MyPlayerTargetSelector())
                 .build();
 
         return new Card(

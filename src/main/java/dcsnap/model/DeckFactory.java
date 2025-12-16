@@ -14,7 +14,7 @@ public final class DeckFactory {
     private DeckFactory() {}
 
     public static List<Deck> getPrebuiltDecks() {
-        return List.of(createSpeedstersDeck(),createDestroyDeck(),createClogDeck(),createZooDeck());
+        return List.of(createSpeedstersDeck(),createDestroyDeck(),createClogDeck(),createZooDeck(),createBounceDeck());
     }
 
     public static Deck createBounceDeck(){
