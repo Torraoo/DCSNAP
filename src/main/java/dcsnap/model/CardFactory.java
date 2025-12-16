@@ -716,11 +716,131 @@ public class CardFactory {
                 List.of(draw)
         );
     }
+    // bounce deck
+
+    public static Card createBatman(){
+        Ability scale = AbilityBuilder
+                .with(new PowerFromStatEffect(StatType.BOUNCE, 2))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Batman",
+                "On Going: +2 Power for each card bounced this game.",
+                2, 4,
+                List.of(scale)
+        );
+    }
+
+    public static Card createAlfred(){
+        Ability scale = AbilityBuilder
+                .with(new PowerFromStatEffect(StatType.BOUNCE, 1))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Alfred Pennyworth",
+                "On Going: +1 Power for each card bounced this game.",
+                0, 2,
+                List.of(scale)
+        );
+    }
+
+    public static Card createAquaman(){
+
+        Ability ab = AbilityBuilder.with(new ChangePlayerMaxEnergyEffect(ChangeType.ADD,1)).selector(new MyPlayerTargetSelector()).build();
+        Ability otherab = AbilityBuilder.with(new ChangePlayerMaxEnergyEffect(ChangeType.ADD,1)).selector(new OtherPlayerTargetSelector()).build();
+
+        return new Card(
+                "Aquaman",
+                "On reveal: +1 Max Energy for both players",
+                2,1,
+                List.of(ab,otherab)
+        );
+    }
+
+
+    public static Card createSuperman(){
+        Ability reduce = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,-1))
+                .selector(new MySideLocationTargetSelector()).condition(new NotItselfTargetCondition()).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Superman",
+                "On Reveal: Bounce all your cards here to your hand, -1 cost for each",
+                5,3,
+                List.of(reduce,bounce)
+        );
+    }
+
+    public static Card createCyborg(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new MySideLocationTargetSelector()).condition( new NotItselfTargetCondition()).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Cyborg",
+                "On reveal: Bounce all cards here, gains +2 power for each card here",
+                0,2,
+                List.of(buff,bounce)
+        );
+    }
+
+
+    public static Card createJasonTodd() {
+
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new MyHandTargetSelector()).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Jason Todd",
+                "On Going: +2 power for each card in your hand",
+                3,5,
+                List.of(buff)
+        );
+    }
+
+
+    public static Card createBatarang(){
+        Ability ab = AbilityBuilder.with(new BounceEffect()).selector(new OpponentSideTargetSelector()).filter(new RandomNFilter(1)).build();
+        return new Card(
+                "Batarang",
+                "return a random opponent card to you hand",
+                -2,0,
+                List.of(ab)
+        );
+    }
+
+    public static Card createCommissionerGordon(){
+        Ability ab = AbilityBuilder.with(new AddToHandEffect(createBatarang())).selector(new MyPlayerTargetSelector()).build();
+        return new Card(
+                "Commissioner Gordon",
+                "On reveal: Adds a batarang to your hand",
+                2,2,
+                List.of(ab)
+        );
+    }
+
+
+    public static Card createCatwoman(){
+
+       Ability ab =  AbilityBuilder.with(new PowerFromStatEffect(StatType.BOUNCE,1)).build();
+
+
+        return new Card(
+                "Catwoman",
+                "On Reveal: gain +1 power for each card bounced this game",
+                1, 1,
+                List.of(ab)
+        );
+    }
+
 
 }
 
 
-    // bounce deck
+
 
 
 

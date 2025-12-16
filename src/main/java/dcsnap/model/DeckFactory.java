@@ -17,10 +17,31 @@ public final class DeckFactory {
         return List.of(createSpeedstersDeck(),createDestroyDeck(),createClogDeck(),createZooDeck());
     }
 
+    public static Deck createBounceDeck(){
+        return new Deck(
+                "Bounce Deck",
+                "Reuse your own cards by returning them to hand for value scaling power from bounces, drawing extra cards, reducing costs, and replaying strong on-reveal effects to snowball tempo and finish big.",
+                List.of(
+                        CardFactory.createBatman(),
+                        CardFactory.createAlfred(),
+                        CardFactory.createAquaman(),
+                        CardFactory.createSuperman(),
+                        CardFactory.createCyborg(),
+                        CardFactory.createJasonTodd(),
+                        CardFactory.createCommissionerGordon(),
+                        CardFactory.createCatwoman(),
+                        CardFactory.createBoomTube(),
+                        CardFactory.createAmbushBug(),
+                        CardFactory.createBlueBeetle(),
+                        CardFactory.createRobin()
+                )
+        );
+    }
+
     public static Deck createZooDeck(){
         return new Deck(
                 "Zoo Deck",
-                "Zoo deck",
+                "Floods locations with many cards and stacks ongoing buffs that scale with board presence.",
                 List.of(
                         CardFactory.createMaia(),
                         CardFactory.createBraniac(),
@@ -41,7 +62,7 @@ public final class DeckFactory {
     public static Deck createClogDeck(){
         return new Deck(
                 "Clog deck",
-                "Clog deck",
+                "Clogs enemy locations with Junk, swaps card sides, and applies ongoing debuffs to restrict space and power.",
                 List.of(
                         CardFactory.createToyman(),
                         CardFactory.createRiddler(),
@@ -62,7 +83,7 @@ public final class DeckFactory {
     public static Deck createDestroyDeck(){
         return new Deck(
                 "Destroy Deck",
-                "Destroy deck",
+                "Destroys allied cards to trigger power boosts, revives, summons, and card draw for explosive turns.",
                 List.of(
                         CardFactory.createLobo(),
                         CardFactory.createKillerCroc(),
