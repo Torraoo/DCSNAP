@@ -287,7 +287,6 @@ public class LanternaVisualizer implements GameVisualizer {
             drawBoardCardsInGrid(g, game, viewer, p1, loc.getCards(p1), colX, p1CardsNear, colW, false);
         }
 
-        putCentered(g, w, top, "LOCATIONS", MUTED, BG);
     }
 
     private void drawBoardCardsInGrid(TextGraphics g, Game game, Player viewer, Player owner, List<Card> cards,
@@ -318,12 +317,7 @@ public class LanternaVisualizer implements GameVisualizer {
         return cards.get(idx);
     }
 
-    /**
-     * Regras:
-     * - Se c.isRevealed() -> SEMPRE face (mesmo em reveal stage futura)
-     * - Se está em reveal stage e não está revelada -> back
-     * - Fora de reveal stage: dono vê face, adversário não vê nada
-     */
+
     private void drawBoardCard(TextGraphics g, Game game, Player viewer, Player owner, Card c, int x, int y) {
         boolean revealingStage = game.isRevealing();
         boolean viewerIsOwner = viewer != null && viewer.equals(owner);
