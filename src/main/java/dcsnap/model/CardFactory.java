@@ -622,6 +622,47 @@ public class CardFactory {
         );
     }
 
+
+    public static Card createRobin(){
+        Ability draw = AbilityBuilder.with(new DrawCardEffect())
+                .build();
+
+        return new Card(
+                "Robin",
+                "On Reveal: Draw a card.",
+                1, 1,
+                List.of(draw)
+        );
+    }
+
+    public static Card createWonderWoman(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,1))
+                .selector(new MySideTargetSelector()).condition(new ComparePowerToBaseTargetCondition(ComparisonType.MORE)).build();
+        return new Card(
+                "Wonder Woman",
+                "On Reveal: +1 power for each of your cards with buffed power",
+                4,5,
+                List.of(buff)
+        );
+    }
+
+    public static Card createSupergirl(){
+        Ability scale = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD, 1))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Supergirl",
+                "On Going: +1 Power for each other allied card here.",
+                3, 3,
+                List.of(scale)
+        );
+    }
+
+
+
 }
 
 
