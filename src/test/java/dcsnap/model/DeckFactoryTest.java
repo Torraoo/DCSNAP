@@ -1,7 +1,9 @@
 package dcsnap.model;
 
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DeckFactoryTest {
@@ -11,33 +13,56 @@ public class DeckFactoryTest {
     @Test
     void createSpeedstersDeck_ReturnsCorrectSizeAndName() {
         Deck deck = DeckFactory.createSpeedstersDeck();
-
         assertNotNull(deck);
         assertEquals("Speedsters", deck.getName());
         assertEquals(EXPECTED_DECK_SIZE, deck.getCards().size());
-
-        // Verifica se o deck de Speedsters tem o nome correto e contém 12 cartas.
     }
 
     @Test
     void createDestroyDeck_ReturnsCorrectSizeAndName() {
         Deck deck = DeckFactory.createDestroyDeck();
-
         assertNotNull(deck);
         assertEquals("Destroy Deck", deck.getName());
         assertEquals(EXPECTED_DECK_SIZE, deck.getCards().size());
-
-        // Verifica se o deck de Destroy tem o nome correto e contém 12 cartas.
     }
 
     @Test
-    void getPrebuiltDecks_ReturnsBothDecks() {
+    void createClogDeck_ReturnsCorrectSizeAndName() {
+        Deck deck = DeckFactory.createClogDeck();
+        assertNotNull(deck);
+        assertEquals("Clog deck", deck.getName());
+        assertEquals(EXPECTED_DECK_SIZE, deck.getCards().size());
+    }
+
+    @Test
+    void createZooDeck_ReturnsCorrectSizeAndName() {
+        Deck deck = DeckFactory.createZooDeck();
+        assertNotNull(deck);
+        assertEquals("Zoo Deck", deck.getName());
+        assertEquals(EXPECTED_DECK_SIZE, deck.getCards().size());
+    }
+
+    @Test
+    void createBounceDeck_ReturnsCorrectSizeAndName() {
+        Deck deck = DeckFactory.createBounceDeck();
+        assertNotNull(deck);
+        assertEquals("Bounce Deck", deck.getName());
+        assertEquals(EXPECTED_DECK_SIZE, deck.getCards().size());
+    }
+
+    @Test
+    void getPrebuiltDecks_ReturnsAllDecksInOrder() {
         List<Deck> decks = DeckFactory.getPrebuiltDecks();
 
-        assertEquals(2, decks.size());
+        assertEquals(5, decks.size());
         assertEquals("Speedsters", decks.get(0).getName());
         assertEquals("Destroy Deck", decks.get(1).getName());
+        assertEquals("Clog deck", decks.get(2).getName());
+        assertEquals("Zoo Deck", decks.get(3).getName());
+        assertEquals("Bounce Deck", decks.get(4).getName());
 
-        // Verifica se a lista de decks pré-construídos contém os dois decks esperados.
+        for (Deck d : decks) {
+            assertEquals(EXPECTED_DECK_SIZE, d.getCards().size());
+        }
     }
 }

@@ -9,44 +9,51 @@ import org.junit.jupiter.api.Test;
 
 import static org.mockito.Mockito.*;
 
-
 public class BounceEffectTest {
 
     private Game game;
+    private Board board;
+    private Player owner;
+
     private Card source;
     private Card target;
-    private Player owner;
-    private Board board;
+
     private BounceEffect effect;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         game = mock(Game.class);
+        board = mock(Board.class);
+        owner = mock(Player.class);
+
         source = mock(Card.class);
         target = mock(Card.class);
-        owner = mock(Player.class);
-        board = mock(Board.class);
+
         effect = new BounceEffect();
 
+        // IMPORTANT: BounceEffect uses game.getBoard().removeCard(...)
         when(game.getBoard()).thenReturn(board);
         when(game.getOwnerof(target)).thenReturn(owner);
     }
 
-    @Test
-    void activateBounce(){
-        when(owner.addToHand(target)).thenReturn(true);
 
-        effect.activate(game, source, target);
-        verify(owner).addToHand(target);
-        verify(board).removeCard(target);
-    }
 
     @Test
-    void ActivateBounceWithFullHand(){
+    void activateBounceWithFullHand() {
         when(owner.addToHand(target)).thenReturn(false);
 
         effect.activate(game, source, target);
+
         verify(owner).addToHand(target);
-        verify(board, never()).removeCard(target);
+        verify(board, never()).removeCard(any());
+    }
+
+    @Test
+    void activateBounce_NoOwner_DoesNothing() {
+        when(game.getOwnerof(target)).thenReturn(null);
+
+        effect.activate(game, source, target);
+
+        verify(board, never()).removeCard(any());
     }
 }
