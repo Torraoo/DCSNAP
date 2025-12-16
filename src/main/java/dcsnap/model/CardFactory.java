@@ -1,5 +1,6 @@
 package dcsnap.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import dcsnap.ability.*;
@@ -54,10 +55,10 @@ public class CardFactory {
 
     public static Card createDoctorFate(){
         Ability move = AbilityBuilder.with(new MoveHereEffect()).selector(new MySideTargetSelector())
-                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).filter(new RandomNFilter(1)).build();
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).build();
         return new Card(
                 "Doctor Fate",
-                "On Reveal: Pull a random 1 cost card here",
+                "On Reveal: Pull all 1 cost card here",
                 3,2,
                 List.of(move)
         );
@@ -343,7 +344,7 @@ public class CardFactory {
         return new Card(
                 "Ra's al Ghul Reborn",
                 "No ability",
-                3, 5,
+                5, 3,
                 List.of(noab)
         );
     }
@@ -367,8 +368,480 @@ public class CardFactory {
         );
     }
 
+    // clog deck
+
+    public static Card createJunk(){
+        return new Card(
+                "Junk",
+                "Clog token",
+                0, 0,
+                List.of()
+        );
+    }
+
+    public static Card createToyman(){
+        Ability giveJunk = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Toyman",
+                "On Reveal: Give your opponent a Junk card at a random location.",
+                2, 2,
+                List.of(giveJunk)
+        );
+    }
+
+    public static Card createRiddler(){
+        Ability giveJunk1 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        Ability giveJunk2 = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Riddler",
+                "On Reveal: Give your opponent 2 Junk cards at random locations.",
+                3, 3,
+                List.of(giveJunk1, giveJunk2)
+        );
+
+
+    }
+
+    public static Card createTwoFace(){
+        Ability switchside = AbilityBuilder.with(new GoToOtherSideEffect()).build();
+        return new Card(
+                "Two Face",
+                "Switch sides.",
+                -3,2,
+                List.of(switchside)
+        );
+    }
+
+    public static Card createPenguin(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-2)).selector(new OpponentSideTargetSelector())
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,0)).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Penguin",
+                "On Going: Gives -2 power for each 0-cost card",
+                1,4,
+                List.of(debuff)
+        );
+    }
+
+    public static Card createPoisonivy(){
+        Ability debuff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideLocationSelector())
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Poison Ivy",
+                "On Going: Gives -1 power for each of the opponets card here",
+                0,1,
+                List.of(debuff)
+        );
+    }
+
+    public static Card createJoker(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new AllCardsTargetSelector()).condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Joker",
+                "On Going: +2 power for each card with power reduced",
+                -1,6,
+                List.of(buff)
+        );
+    }
+
+    public static Card createHarleyQueen(){
+        Ability cost = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,1)).selector(new OpponentHandTargetSelector()).
+                condition(new CompareCostTargetCondition(ComparisonType.LESS,2)).build();
+        return new Card(
+                "Harley Queen",
+                "On Reveal: Give +1 cost for all 1 cost or less cards in your opponents deck",
+                0,3,
+                List.of(cost)
+        );
+    }
+
+
+    public static Card createCalendarMan(){
+        Ability giveJunkOnDeath = AbilityBuilder
+                .with(new ChangePowerEffect(ChangeType.ADD,-1)).selector(new OpponentSideTargetSelector()).build();
+
+        return new Card(
+                "Calendar Man",
+                "On reveal: Give -1 power for all opponents card",
+                3, 2,
+                List.of(giveJunkOnDeath)
+        );
+    }
+
+    public static Card createMadHatter(){
+        Ability giveJunkHere = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk(), true)).selector(new ThisLocationTargetSelector())
+                .build();
+
+        Ability givejunk =  AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createJunk())).selector(new ThisLocationTargetSelector()).build();
+
+        return new Card(
+                "Mad Hatter",
+                "On Reveal: Give your opponent and yourself a Junk card here.",
+                1, 2,
+                List.of(giveJunkHere,givejunk)
+        );
+    }
+
+    public static Card createParademonToken(){
+        return new Card(
+                "Parademon",
+                "Token",
+                6, 0,
+                Ability.NO_ABILITY
+        );
+    }
+
+    public static Card createBoomTube(){
+        Ability summon = AbilityBuilder
+                .with(new SummonCardEffect(CardFactory.createParademonToken()))
+                .selector(new RandomEligibleLocationTargetSelector())
+                .build();
+
+        return new Card(
+                "Boom Tube",
+                "On Reveal: Summon a Parademon (6 Power) to a random location.",
+                -3, 1,
+                List.of(summon)
+        );
+    }
+
+    public static Card createMirrorGate(){
+        Ability flip = AbilityBuilder
+                .with(new GoToOtherSideEffect())
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .filter(new RandomNFilter(1))
+                .build();
+
+        return new Card(
+                "Mirror Gate",
+                "On Reveal: Send a random other allied card here to the other side.",
+                2, 2,
+                List.of(flip)
+        );
+    }
+
+    public static Card createLexLuthor(){
+        Ability debuff = AbilityBuilder
+                .with(new ChangePowerEffect(ChangeType.ADD, -1))
+                .selector(new OpponentSideTargetSelector())
+                .condition(new ComparePowerToBaseTargetCondition(ComparisonType.LESS))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Lex Luthor",
+                "On Going: Enemy cards with reduced Power get -1 more Power.",
+                2, 5,
+                List.of(debuff)
+        );
+    }
+
+    // zoo
+
+    public static Card createMaia(){
+
+        Ability buffcards = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).trigger(TriggerType.ON_GOING)
+                .selector(new MySideTargetSelector()).condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Maia",
+                "On Going: Give +1 power for all your cards in play",
+                1,5,
+                List.of(buffcards)
+        );
+    }
+
+
+    public static Card createBot(){
+        return new Card(
+                "Bot",
+                "No Ability besides serving Braniac",
+                2,1,
+                List.of()
+        );
+    }
+
+
+    public static Card createBraniac(){
+        Ability summonbot = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot2 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot3 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot4 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot5 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot6 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot7= AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+        Ability summonbot8 = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new RandomEligibleLocationTargetSelector()).build();
+
+        return new Card(
+                "Braniac",
+                "Fills the other location with bots (2 power)",
+                8,6,
+                List.of(summonbot,summonbot2,summonbot3,summonbot4,summonbot5,summonbot6,summonbot7,summonbot8)
+        );
+
+    }
+
+    public static Card createBoosterGold(){
+        Ability buffone = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).selector(new MySideTargetSelector())
+                .condition(new CompareCostTargetCondition(ComparisonType.EQUAL,1)).trigger(TriggerType.ON_GOING).build();
+
+        return new Card(
+                "Booster Gold",
+                "On Going: +1 power for all your 1 cost cards",
+                5,4,
+                List.of(buffone)
+        );
+    }
+
+    public static Card createNightwing(){
+        Ability buff = AbilityBuilder.with(new ChangePowerEffect(ChangeType.ADD,1)).selector(new MySideLocationTargetSelector())
+                .trigger(TriggerType.ON_GOING).build();
+
+        return new Card(
+                "NightWing",
+                "On Going: +1 power for all power",
+                2,3,
+                List.of(buff)
+        );
+    }
+
+
+    public static Card createRobin(){
+        Ability draw = AbilityBuilder.with(new DrawCardEffect()).selector(new MyPlayerTargetSelector())
+                .build();
+
+        return new Card(
+                "Robin",
+                "On Reveal: Draw a card.",
+                1, 1,
+                List.of(draw)
+        );
+    }
+
+    public static Card createWonderWoman(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,1))
+                .selector(new MySideTargetSelector()).condition(new ComparePowerToBaseTargetCondition(ComparisonType.MORE)).build();
+        return new Card(
+                "Wonder Woman",
+                "On Reveal: +1 power for each of your cards with buffed power",
+                4,5,
+                List.of(buff)
+        );
+    }
+
+    public static Card createSupergirl(){
+        Ability scale = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD, 1))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Supergirl",
+                "On Going: +1 Power for each other allied card here.",
+                3, 3,
+                List.of(scale)
+        );
+    }
+
+    public static Card createBatgirl(){
+        Ability draw = AbilityBuilder
+                .with(new AddToHandEffect(createBot())).selector(new MyPlayerTargetSelector())
+                .build();
+
+        return new Card(
+                "Batgirl",
+                "On Reveal: Add a card to your hand.",
+                1, 2,
+                List.of(draw)
+        );
+    }
+
+
+    public static Card createBlueBeetle(){
+        Ability add = AbilityBuilder.with(new AddToHandEffect(createJunk()))
+                .selector(new MyPlayerTargetSelector())
+                .build();
+
+        return new Card(
+                "Blue Beetle",
+                "On Reveal: Add Junk to your hand",
+                4, 1,
+                List.of(add)
+        );
+    }
+
+    public static Card createSwampThing(){
+        Ability scale = AbilityBuilder
+                .with(new ChangePowerForEachEffect(ChangeType.ADD, 1))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Swamp Thing",
+                "On Going: +1 Power for each other allied card here.",
+                4, 4,
+                List.of(scale)
+        );
+    }
+
+
+
+    public static Card createAmbushBug(){
+        Ability draw = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new ThisLocationTargetSelector()).build();
+
+        return new Card(
+                "Ambush Bug",
+                "On Reveal: Summon a bot.",
+                2, 1,
+                List.of(draw)
+        );
+    }
+    // bounce deck
+
+    public static Card createBatman(){
+        Ability scale = AbilityBuilder
+                .with(new PowerFromStatEffect(StatType.BOUNCE, 2))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Batman",
+                "On Going: +2 Power for each card bounced this game.",
+                2, 4,
+                List.of(scale)
+        );
+    }
+
+    public static Card createAlfred(){
+        Ability scale = AbilityBuilder
+                .with(new PowerFromStatEffect(StatType.BOUNCE, 1))
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Alfred Pennyworth",
+                "On Going: +1 Power for each card bounced this game.",
+                0, 2,
+                List.of(scale)
+        );
+    }
+
+    public static Card createAquaman(){
+
+        Ability ab = AbilityBuilder.with(new ChangePlayerMaxEnergyEffect(ChangeType.ADD,1)).selector(new MyPlayerTargetSelector()).build();
+        Ability otherab = AbilityBuilder.with(new ChangePlayerMaxEnergyEffect(ChangeType.ADD,1)).selector(new OtherPlayerTargetSelector()).build();
+
+        return new Card(
+                "Aquaman",
+                "On reveal: +1 Max Energy for both players",
+                2,1,
+                List.of(ab,otherab)
+        );
+    }
+
+
+    public static Card createSuperman(){
+        Ability reduce = AbilityBuilder.with(new ChangeCostEffect(ChangeType.ADD,-1))
+                .selector(new MySideLocationTargetSelector()).condition(new NotItselfTargetCondition()).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Superman",
+                "On Reveal: Bounce all your cards here to your hand, -1 cost for each",
+                5,3,
+                List.of(reduce,bounce)
+        );
+    }
+
+    public static Card createCyborg(){
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new MySideLocationTargetSelector()).condition( new NotItselfTargetCondition()).build();
+        Ability bounce = AbilityBuilder.with(new BounceEffect()).selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition()).build();
+
+        return new Card(
+                "Cyborg",
+                "On reveal: Bounce all cards here, gains +2 power for each card here",
+                0,2,
+                List.of(buff,bounce)
+        );
+    }
+
+
+    public static Card createJasonTodd() {
+
+        Ability buff = AbilityBuilder.with(new ChangePowerForEachEffect(ChangeType.ADD,2))
+                .selector(new MyHandTargetSelector()).trigger(TriggerType.ON_GOING).build();
+        return new Card(
+                "Jason Todd",
+                "On Going: +2 power for each card in your hand",
+                3,5,
+                List.of(buff)
+        );
+    }
+
+
+    public static Card createBatarang(){
+        Ability ab = AbilityBuilder.with(new BounceEffect()).selector(new OpponentSideTargetSelector()).filter(new RandomNFilter(1)).build();
+        return new Card(
+                "Batarang",
+                "return a random opponent card to you hand",
+                -2,0,
+                List.of(ab)
+        );
+    }
+
+    public static Card createCommissionerGordon(){
+        Ability ab = AbilityBuilder.with(new AddToHandEffect(createBatarang())).selector(new MyPlayerTargetSelector()).build();
+        return new Card(
+                "Commissioner Gordon",
+                "On reveal: Adds a batarang to your hand",
+                2,2,
+                List.of(ab)
+        );
+    }
+
+
+    public static Card createCatwoman(){
+
+       Ability ab =  AbilityBuilder.with(new PowerFromStatEffect(StatType.BOUNCE,1)).build();
+
+
+        return new Card(
+                "Catwoman",
+                "On Reveal: gain +1 power for each card bounced this game",
+                1, 1,
+                List.of(ab)
+        );
+    }
+
 
 }
+
+
+
+
 
 
 

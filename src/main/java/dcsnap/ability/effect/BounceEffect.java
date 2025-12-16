@@ -15,7 +15,9 @@ public class BounceEffect implements Effect {
 
         if(owner.addToHand(t)){
             game.getBoard().removeCard(t);
+            game.getGameStats().onCardBounced(game.getOwnerof(t),t,game.getBoard().getLocationOf(t),game.getTurnManager().getRoundNumber());
         }
+
     }
 }
 

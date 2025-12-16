@@ -24,4 +24,18 @@ public class ChangePowerForEachEffect implements Effect {
             card.setPower(card.getPower()*amount);
         }
     }
+
+    @Override
+    public void applyOngoing(Game game, Card card, Target target) {
+        if (!(target instanceof Card t)) return;
+
+        if (type == ChangeType.SET) {
+            card.setOngoingPower(amount);
+        } else if (type == ChangeType.ADD) {
+            card.setOngoingPower(card.getOngoingPower() + amount);
+        } else {
+            card.setOngoingPower(card.getOngoingPower() * amount);
+        }
+    }
+
 }

@@ -161,6 +161,7 @@ public class Game {
         for (Card c : board.getAllCards()) {
             c.activate(this, TriggerType.ON_GOING);
         }
+
     }
 
 
