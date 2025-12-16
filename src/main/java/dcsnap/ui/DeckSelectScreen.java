@@ -11,13 +11,33 @@ import dcsnap.model.Deck;
 import dcsnap.model.DeckFactory;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public final class DeckSelectScreen {
 
-    private static final int CARD_WIDTH = 18;
-    private static final int CARD_HEIGHT = 5;
+    private static final int CARD_WIDTH  = 18;
+    private static final int CARD_HEIGHT = 6;
     private static final int CARD_SPACING = 3;
+
+    // --- Palette ---
+    private static final TextColor BG          = new TextColor.RGB(10, 12, 18);
+    private static final TextColor FRAME       = new TextColor.RGB(120, 135, 170);
+    private static final TextColor MUTED       = new TextColor.RGB(160, 170, 190);
+    private static final TextColor WHITE       = new TextColor.RGB(235, 240, 255);
+
+    private static final TextColor NEON_CYAN   = new TextColor.RGB(70, 220, 255);
+    private static final TextColor NEON_PURPLE = new TextColor.RGB(185, 120, 255);
+    private static final TextColor GOLD        = new TextColor.RGB(255, 210, 120);
+
+    // --- Starfield ---
+    private static final char[] STAR_CHARS = new char[]{'.', '·', '•', '✦'};
+    private static final TextColor[] STAR_COLORS = new TextColor[]{
+            new TextColor.RGB(55, 70, 90),
+            new TextColor.RGB(85, 100, 125),
+            new TextColor.RGB(120, 140, 175),
+            new TextColor.RGB(180, 195, 225)
+    };
 
     private static boolean inspecting = false;
     private static Card inspectedCard = null;
@@ -34,10 +54,10 @@ public final class DeckSelectScreen {
     }
 
     public static DeckSelection show(Screen screen) {
-        Deck d1 = showForPlayer(screen, "Player1");
+        Deck d1 = showForPlayer(screen, "Player 1");
         if (d1 == null) return null;
 
-        Deck d2 = showForPlayer(screen, "Player2");
+        Deck d2 = showForPlayer(screen, "Player 2");
         if (d2 == null) return null;
 
         return new DeckSelection(d1, d2);
@@ -48,33 +68,71 @@ public final class DeckSelectScreen {
         int page = 0;
         selectedCardIndex = 0;
         inspecting = false;
+        inspectedCard = null;
 
         while (true) {
             try {
-                screen.clear();
                 screen.doResizeIfNecessary();
+                screen.clear();
+
                 TextGraphics g = screen.newTextGraphics();
                 TerminalSize size = screen.getTerminalSize();
+                int width = size.getColumns();
+                int height = size.getRows();
+                int cx = width / 2;
+
+                boolean blink = (System.currentTimeMillis() / 450) % 2 == 0;
+
+                // Background + stars + frame
+                fillBackground(g, width, height);
+                drawStarfield(g, width, height);
+                drawOuterFrame(g, width, height);
 
                 Deck deck = decks.get(page);
                 List<Card> cards = deck.getCards();
 
-                int width = size.getColumns();
-                int height = size.getRows();
+                // --- Header badge ---
+                String badge = "DECK SELECT";
+                drawBox(g, cx - (badge.length() + 10) / 2, 1, badge.length() + 10, 3, GOLD, BG);
+                putCentered(g, width, 2, badge, GOLD, BG);
 
-                String title = "CHOOSE DECK - " + player.toUpperCase();
-                g.putString((width - title.length()) / 2, 1, title);
+                String title = "CHOOSE DECK • " + player.toUpperCase();
+                putCentered(g, width, 5, title, WHITE, BG);
 
-                String deckName = deck.getName() + " (" + (page + 1) + "/" + decks.size() + ")";
-                g.putString((width - deckName.length()) / 2, 3, deckName);
+                String deckName = deck.getName() + "   (" + (page + 1) + "/" + decks.size() + ")";
+                drawDoubleBox(g, cx - (deckName.length() + 10) / 2, 7, deckName.length() + 10, 3, NEON_PURPLE, BG);
+                putCentered(g, width, 8, deckName, NEON_CYAN, BG);
 
-                g.putString(4, 6, deck.getDescription());
+                // deck switch hint
+                String arrows = "◀   ▶";
+                putCentered(g, width, 10, arrows, MUTED, BG);
 
-                g.putString(4, 9, "Cards (12):");
 
-                int cardsPerRow = Math.max(1, (width - 8) / (CARD_WIDTH + CARD_SPACING));
-                int startX = (width - (cardsPerRow * CARD_WIDTH + (cardsPerRow - 1) * CARD_SPACING)) / 2;
-                int startY = 11;
+                // --- Description (wrapped) ---
+                int descBoxW = Math.min(width - 10, 96);
+                int descX = Math.max(2, cx - descBoxW / 2);
+                int descY = 11;
+                int descH = 5;
+
+                drawBox(g, descX, descY, descBoxW, descH, FRAME, BG);
+                putStringWrapped(g, descX + 2, descY + 1, descBoxW - 4, descH - 2,
+                        safe(deck.getDescription()), MUTED, BG);
+
+                // Cards label
+                String cardsLabel = "CARDS (" + cards.size() + ")";
+                g.setForegroundColor(GOLD);
+                g.setBackgroundColor(BG);
+                g.putString(descX, descY + descH + 1, cardsLabel);
+
+                // --- Cards grid ---
+                int gridTop = descY + descH + 3;
+                int usableW = width - 8;
+
+                int cardsPerRow = Math.max(1, usableW / (CARD_WIDTH + CARD_SPACING));
+                int gridW = cardsPerRow * CARD_WIDTH + (cardsPerRow - 1) * CARD_SPACING;
+
+                int startX = Math.max(2, (width - gridW) / 2);
+                int startY = gridTop;
 
                 for (int i = 0; i < cards.size(); i++) {
                     int row = i / cardsPerRow;
@@ -83,18 +141,24 @@ public final class DeckSelectScreen {
                     int x = startX + col * (CARD_WIDTH + CARD_SPACING);
                     int y = startY + row * (CARD_HEIGHT + 1);
 
-                    drawCard(g, cards.get(i), x, y, i == selectedCardIndex);
+                    if (y + CARD_HEIGHT >= height - 4) break;
+
+                    drawCard(g, cards.get(i), x, y, i == selectedCardIndex, blink);
                 }
 
-                String footer = "[↑/↓] Select card   [I] Inspect   [ENTER] Select deck   [ESC] Back";
-                g.putString((width - footer.length()) / 2, height - 2, footer);
+                // --- Footer controls ---
+                String footer = "←/→ Deck   ↑/↓ Card   I Inspect   ENTER Select   ESC Back";
+                drawDoubleBox(g, cx - (footer.length() + 8) / 2, height - 3, footer.length() + 8, 3, FRAME, BG);
+                putCentered(g, width, height - 2, footer, MUTED, BG);
 
+                // Inspect popup
                 if (inspecting && inspectedCard != null) {
                     drawInspectPopup(g, size, inspectedCard);
                 }
 
                 screen.refresh();
 
+                // --- Input ---
                 KeyStroke key = screen.readInput();
                 if (key == null) continue;
 
@@ -103,34 +167,34 @@ public final class DeckSelectScreen {
                 if (key.getKeyType() == KeyType.ArrowRight) {
                     page = (page + 1) % decks.size();
                     selectedCardIndex = 0;
-                }
-
-                if (key.getKeyType() == KeyType.ArrowLeft) {
+                    inspecting = false;
+                    inspectedCard = null;
+                } else if (key.getKeyType() == KeyType.ArrowLeft) {
                     page = (page - 1 + decks.size()) % decks.size();
                     selectedCardIndex = 0;
-                }
-
-                if (key.getKeyType() == KeyType.ArrowDown) {
+                    inspecting = false;
+                    inspectedCard = null;
+                } else if (key.getKeyType() == KeyType.ArrowDown) {
                     selectedCardIndex = Math.min(cards.size() - 1, selectedCardIndex + 1);
-                }
-
-                if (key.getKeyType() == KeyType.ArrowUp) {
+                } else if (key.getKeyType() == KeyType.ArrowUp) {
                     selectedCardIndex = Math.max(0, selectedCardIndex - 1);
-                }
-
-                if (key.getKeyType() == KeyType.Enter) {
+                } else if (key.getKeyType() == KeyType.Enter) {
                     return deck;
-                }
-
-                if (key.getKeyType() == KeyType.Character) {
+                } else if (key.getKeyType() == KeyType.Character) {
                     char c = key.getCharacter();
                     if (c == 'i' || c == 'I') {
-                        if (inspecting && inspectedCard == cards.get(selectedCardIndex)) {
+                        if (cards.isEmpty()) {
                             inspecting = false;
                             inspectedCard = null;
                         } else {
-                            inspecting = true;
-                            inspectedCard = cards.get(selectedCardIndex);
+                            Card sel = cards.get(selectedCardIndex);
+                            if (inspecting && inspectedCard == sel) {
+                                inspecting = false;
+                                inspectedCard = null;
+                            } else {
+                                inspecting = true;
+                                inspectedCard = sel;
+                            }
                         }
                     }
                 }
@@ -141,68 +205,280 @@ public final class DeckSelectScreen {
         }
     }
 
-    private static void drawCard(TextGraphics g, Card c, int x, int y, boolean selected) {
-        String border = selected ? "=" : "-";
-        String top = "+" + border.repeat(CARD_WIDTH - 2) + "+";
+    // ---------- Card rendering ----------
 
-        g.setForegroundColor(TextColor.ANSI.WHITE);
-        g.putString(x, y, top);
-        g.putString(x, y + 1, "|" + center(c.getName(), CARD_WIDTH - 2) + "|");
-        g.putString(x, y + 2, "|" + pad("C:" + c.getCost() + " P:" + c.getPowerWithoutOngoing(), CARD_WIDTH - 2) + "|");
-        g.putString(x, y + 3, "|" + pad(shorten(c.getDescription(), CARD_WIDTH - 2), CARD_WIDTH - 2) + "|");
-        g.putString(x, y + 4, top);
+    private static void drawCard(TextGraphics g, Card c, int x, int y, boolean selected, boolean blink) {
+        TextColor border = selected ? NEON_CYAN : FRAME;
+        TextColor metaC  = selected ? GOLD : MUTED;
+        TextColor descC  = selected ? WHITE : MUTED;
+
+        boolean strong = selected && blink;
+
+        String tl = strong ? "╔" : "┌";
+        String tr = strong ? "╗" : "┐";
+        String bl = strong ? "╚" : "└";
+        String br = strong ? "╝" : "┘";
+        String hz = strong ? "═" : "─";
+        String vt = strong ? "║" : "│";
+
+        g.setBackgroundColor(BG);
+        g.setForegroundColor(border);
+
+        g.putString(x, y, tl + hz.repeat(CARD_WIDTH - 2) + tr);
+        for (int r = 1; r < CARD_HEIGHT - 1; r++) {
+            g.putString(x, y + r, vt + " ".repeat(CARD_WIDTH - 2) + vt);
+        }
+        g.putString(x, y + CARD_HEIGHT - 1, bl + hz.repeat(CARD_WIDTH - 2) + br);
+
+        String name = shorten(safe(c.getName()), CARD_WIDTH - 4);
+        g.setForegroundColor(WHITE);
+        g.putString(x + 2, y + 1, pad(name, CARD_WIDTH - 4));
+
+        String meta = "C:" + c.getCost() + "  P:" + c.getPowerWithoutOngoing();
+        g.setForegroundColor(metaC);
+        g.putString(x + 2, y + 2, pad(shorten(meta, CARD_WIDTH - 4), CARD_WIDTH - 4));
+
+        String desc = shorten(safe(c.getDescription()), CARD_WIDTH - 4);
+        g.setForegroundColor(descC);
+        g.putString(x + 2, y + 3, pad(desc, CARD_WIDTH - 4));
+
+        if (selected) {
+            g.setForegroundColor(NEON_PURPLE);
+            g.putString(x + CARD_WIDTH - 2, y + 1, blink ? "◆" : "◇");
+        }
     }
 
+    // ---------- Inspect popup ----------
+
     private static void drawInspectPopup(TextGraphics g, TerminalSize size, Card card) {
-        int boxWidth = 60;
-        int boxHeight = 14;
+        int w = Math.min(72, size.getColumns() - 6);
+        int h = Math.min(18, size.getRows() - 6);
 
-        int x = (size.getColumns() - boxWidth) / 2;
-        int y = (size.getRows() - boxHeight) / 2;
+        int x = (size.getColumns() - w) / 2;
+        int y = (size.getRows() - h) / 2;
 
-        for (int r = 0; r < boxHeight; r++) {
-            g.putString(x, y + r, " ".repeat(boxWidth));
+        drawDoubleBox(g, x, y, w, h, NEON_PURPLE, BG);
+
+        putCenteredAt(g, x, y + 1, w, "CARD DETAILS", GOLD, BG);
+
+        String name = safe(card.getName());
+        putCenteredAt(g, x, y + 3, w, shorten(name, w - 6), WHITE, BG);
+
+        String stats = "Cost: " + card.getCost() + "    Power: " + card.getPowerWithoutOngoing();
+        putCenteredAt(g, x, y + 5, w, shorten(stats, w - 6), MUTED, BG);
+
+        int dx = x + 3;
+        int dy = y + 7;
+        int dw = w - 6;
+        int dh = h - 10;
+
+        drawBox(g, dx, dy, dw, dh, FRAME, BG);
+
+        String desc = safe(card.getDescription());
+        if (desc.isEmpty()) desc = "No ability";
+        putStringWrapped(g, dx + 2, dy + 1, dw - 4, dh - 2, desc, WHITE, BG);
+
+        putCenteredAt(g, x, y + h - 2, w, "[I] close", MUTED, BG);
+    }
+
+    // ---------- Background & layout helpers ----------
+
+    private static void fillBackground(TextGraphics g, int width, int height) {
+        g.setForegroundColor(WHITE);
+        g.setBackgroundColor(BG);
+        String line = " ".repeat(Math.max(0, width));
+        for (int row = 0; row < height; row++) g.putString(0, row, line);
+    }
+
+    private static void drawStarfield(TextGraphics g, int width, int height) {
+        // two parallax layers
+        drawStarLayer(g, width, height, 1, 110, 35);
+        drawStarLayer(g, width, height, 2, 170, 55);
+    }
+
+    private static void drawStarLayer(TextGraphics g, int width, int height, int layer, int timeDiv, int densityDiv) {
+        int left = 1, top = 1, right = width - 2, bottom = height - 2;
+        if (right <= left || bottom <= top) return;
+
+        long t = System.currentTimeMillis() / timeDiv;
+
+        int stars = Math.max(30, (width * height) / densityDiv);
+
+        int spanX = (right - left + 1);
+        int spanY = (bottom - top + 1);
+
+        for (int i = 0; i < stars; i++) {
+            long seed = mix64((t + layer * 99991L) ^ (i * 2654435761L));
+
+            int baseX = (int) Math.floorMod(seed, spanX);
+            int baseY = (int) Math.floorMod(seed >>> 16, spanY);
+
+            int driftX = (int) Math.floorMod(t * layer, spanX);
+            int driftY = (int) Math.floorMod((t / 2) * (layer - 1), spanY);
+
+            int x = left + Math.floorMod(baseX - driftX, spanX);
+            int y = top + Math.floorMod(baseY + driftY, spanY);
+
+            int idx = (int) Math.floorMod(seed >>> 32, STAR_CHARS.length);
+            int col = (int) Math.floorMod(seed >>> 40, STAR_COLORS.length);
+
+            g.setForegroundColor(STAR_COLORS[col]);
+            g.setBackgroundColor(BG);
+            g.putString(x, y, String.valueOf(STAR_CHARS[idx]));
         }
+    }
 
-        for (int i = 0; i < boxWidth; i++) {
-            g.putString(x + i, y, "-");
-            g.putString(x + i, y + boxHeight - 1, "-");
+    private static long mix64(long z) {
+        // SplitMix64
+        z += 0x9E3779B97F4A7C15L;
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
+    }
+
+    private static void drawOuterFrame(TextGraphics g, int width, int height) {
+        if (width < 4 || height < 4) return;
+
+        g.setForegroundColor(FRAME);
+        g.setBackgroundColor(BG);
+
+        for (int x = 0; x < width; x++) {
+            g.putString(x, 0, "─");
+            g.putString(x, height - 1, "─");
         }
-
-        for (int i = 0; i < boxHeight; i++) {
-            g.putString(x, y + i, "|");
-            g.putString(x + boxWidth - 1, y + i, "|");
+        for (int y = 0; y < height; y++) {
+            g.putString(0, y, "│");
+            g.putString(width - 1, y, "│");
         }
+        g.putString(0, 0, "┌");
+        g.putString(width - 1, 0, "┐");
+        g.putString(0, height - 1, "└");
+        g.putString(width - 1, height - 1, "┘");
 
-        g.putString(x + 2, y + 1, card.getName());
-        g.putString(x + 2, y + 3, "Cost: " + card.getCost() + "   Power: " + card.getPowerWithoutOngoing());
-
-        String desc = card.getDescription();
-        int dy = y + 5;
-
-        while (!desc.isEmpty() && dy < y + boxHeight - 2) {
-            int len = Math.min(boxWidth - 4, desc.length());
-            g.putString(x + 2, dy, desc.substring(0, len));
-            desc = desc.substring(len);
-            dy++;
+        if (width > 12 && height > 8) {
+            g.setForegroundColor(NEON_PURPLE);
+            g.putString(2, 1, "✦");
+            g.putString(width - 3, 1, "✦");
+            g.putString(2, height - 2, "✦");
+            g.putString(width - 3, height - 2, "✦");
         }
+    }
 
-        g.putString(x + 2, y + boxHeight - 2, "[I] close");
+    private static void putCentered(TextGraphics g, int width, int row, String s, TextColor fg, TextColor bg) {
+        int col = Math.max(0, (width - s.length()) / 2);
+        g.setForegroundColor(fg);
+        g.setBackgroundColor(bg);
+        g.putString(col, row, s);
+    }
+
+    private static void putCenteredAt(TextGraphics g, int x, int row, int w, String s, TextColor fg, TextColor bg) {
+        int col = x + Math.max(0, (w - s.length()) / 2);
+        g.setForegroundColor(fg);
+        g.setBackgroundColor(bg);
+        g.putString(col, row, s);
+    }
+
+    private static void drawBox(TextGraphics g, int x, int y, int w, int h, TextColor fg, TextColor bg) {
+        if (w < 2 || h < 2) return;
+        int x2 = x + w - 1;
+        int y2 = y + h - 1;
+
+        g.setForegroundColor(fg);
+        g.setBackgroundColor(bg);
+
+        for (int i = 1; i < w - 1; i++) {
+            g.putString(x + i, y,  "─");
+            g.putString(x + i, y2, "─");
+        }
+        for (int i = 1; i < h - 1; i++) {
+            g.putString(x,  y + i, "│");
+            g.putString(x2, y + i, "│");
+        }
+        g.putString(x,  y,  "┌");
+        g.putString(x2, y,  "┐");
+        g.putString(x,  y2, "└");
+        g.putString(x2, y2, "┘");
+    }
+
+    private static void drawDoubleBox(TextGraphics g, int x, int y, int w, int h, TextColor fg, TextColor bg) {
+        if (w < 2 || h < 2) return;
+        int x2 = x + w - 1;
+        int y2 = y + h - 1;
+
+        g.setForegroundColor(fg);
+        g.setBackgroundColor(bg);
+
+        for (int i = 1; i < w - 1; i++) {
+            g.putString(x + i, y,  "═");
+            g.putString(x + i, y2, "═");
+        }
+        for (int i = 1; i < h - 1; i++) {
+            g.putString(x,  y + i, "║");
+            g.putString(x2, y + i, "║");
+        }
+        g.putString(x,  y,  "╔");
+        g.putString(x2, y,  "╗");
+        g.putString(x,  y2, "╚");
+        g.putString(x2, y2, "╝");
+    }
+
+    private static void putStringWrapped(TextGraphics g, int x, int y, int w, int h, String text, TextColor fg, TextColor bg) {
+        g.setForegroundColor(fg);
+        g.setBackgroundColor(bg);
+
+        List<String> lines = wrap(text, w);
+        for (int i = 0; i < Math.min(h, lines.size()); i++) {
+            g.putString(x, y + i, pad(lines.get(i), w));
+        }
+    }
+
+    private static List<String> wrap(String s, int width) {
+        List<String> out = new ArrayList<>();
+        if (s == null) return out;
+
+        String[] words = s.replace("\n", " ").split("\\s+");
+        StringBuilder line = new StringBuilder();
+
+        for (String w : words) {
+            if (w.isEmpty()) continue;
+
+            if (line.length() == 0) {
+                line.append(w);
+            } else if (line.length() + 1 + w.length() <= width) {
+                line.append(" ").append(w);
+            } else {
+                out.add(line.toString());
+                line.setLength(0);
+
+                if (w.length() <= width) {
+                    line.append(w);
+                } else {
+                    int i = 0;
+                    while (i < w.length()) {
+                        int end = Math.min(i + width, w.length());
+                        out.add(w.substring(i, end));
+                        i = end;
+                    }
+                }
+            }
+        }
+        if (line.length() > 0) out.add(line.toString());
+        return out;
     }
 
     private static String pad(String s, int w) {
+        if (s == null) s = "";
         return s.length() >= w ? s.substring(0, w) : s + " ".repeat(w - s.length());
-    }
-
-    private static String center(String s, int w) {
-        if (s.length() >= w) return s.substring(0, w);
-        int l = (w - s.length()) / 2;
-        return " ".repeat(l) + s + " ".repeat(w - s.length() - l);
     }
 
     private static String shorten(String s, int max) {
         if (s == null) return "";
         if (s.length() <= max) return s;
+        if (max <= 3) return s.substring(0, max);
         return s.substring(0, max - 3) + "...";
+    }
+
+    private static String safe(String s) {
+        return (s == null) ? "" : s;
     }
 }
