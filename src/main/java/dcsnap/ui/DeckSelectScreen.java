@@ -251,18 +251,18 @@ public final class DeckSelectScreen {
     // ---------- Inspect popup ----------
 
     private static void drawInspectPopup(TextGraphics g, TerminalSize size, Card card) {
-        int w = Math.min(72, size.getColumns() - 6);
+        int w = Math.min(78, size.getColumns() - 6);
         int h = Math.min(18, size.getRows() - 6);
 
         int x = (size.getColumns() - w) / 2;
         int y = (size.getRows() - h) / 2;
 
+        // ✅ fundo opaco (isto é o que te falta)
+        fillRect(g, x, y, w, h, BG);
         drawDoubleBox(g, x, y, w, h, NEON_PURPLE, BG);
 
         putCenteredAt(g, x, y + 1, w, "CARD DETAILS", GOLD, BG);
-
-        String name = safe(card.getName());
-        putCenteredAt(g, x, y + 3, w, shorten(name, w - 6), WHITE, BG);
+        putCenteredAt(g, x, y + 3, w, shorten(safe(card.getName()), w - 6), WHITE, BG);
 
         String stats = "Cost: " + card.getCost() + "    Power: " + card.getPowerWithoutOngoing();
         putCenteredAt(g, x, y + 5, w, shorten(stats, w - 6), MUTED, BG);
@@ -272,6 +272,7 @@ public final class DeckSelectScreen {
         int dw = w - 6;
         int dh = h - 10;
 
+        fillRect(g, dx, dy, dw, dh, BG);
         drawBox(g, dx, dy, dw, dh, FRAME, BG);
 
         String desc = safe(card.getDescription());
@@ -280,6 +281,15 @@ public final class DeckSelectScreen {
 
         putCenteredAt(g, x, y + h - 2, w, "[I] close", MUTED, BG);
     }
+
+    private static void fillRect(TextGraphics g, int x, int y, int w, int h, TextColor bg) {
+        if (w <= 0 || h <= 0) return;
+        g.setBackgroundColor(bg);
+        g.setForegroundColor(WHITE);
+        String line = " ".repeat(Math.max(0, w));
+        for (int r = 0; r < h; r++) g.putString(x, y + r, line);
+    }
+
 
     // ---------- Background & layout helpers ----------
 
