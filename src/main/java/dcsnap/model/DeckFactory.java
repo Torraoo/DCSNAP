@@ -23,7 +23,17 @@ public final class DeckFactory {
                 "Zoo deck",
                 List.of(
                         CardFactory.createMaia(),
-                        CardFactory.createBraniac()
+                        CardFactory.createBraniac(),
+                        CardFactory.createBatgirl(),
+                        CardFactory.createNightwing(),
+                        CardFactory.createPoisonivy(),
+                        CardFactory.createSupergirl(),
+                        CardFactory.createBoosterGold(),
+                        CardFactory.createRobin(),
+                        CardFactory.createWonderWoman(),
+                        CardFactory.createBlueBeetle(),
+                        CardFactory.createSwampThing(),
+                        CardFactory.createAmbushBug()
                 )
         );
     }

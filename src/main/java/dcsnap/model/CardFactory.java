@@ -661,7 +661,61 @@ public class CardFactory {
         );
     }
 
+    public static Card createBatgirl(){
+        Ability draw = AbilityBuilder
+                .with(new AddToHandEffect(createBot())).selector(new MyPlayerTargetSelector())
+                .build();
 
+        return new Card(
+                "Batgirl",
+                "On Reveal: Add a card to your hand.",
+                1, 2,
+                List.of(draw)
+        );
+    }
+
+
+    public static Card createBlueBeetle(){
+        Ability add = AbilityBuilder.with(new AddToHandEffect(createJunk()))
+                .selector(new MyPlayerTargetSelector())
+                .build();
+
+        return new Card(
+                "Blue Beetle",
+                "On Reveal: Add Junk to your hand",
+                4, 1,
+                List.of(add)
+        );
+    }
+
+    public static Card createSwampThing(){
+        Ability scale = AbilityBuilder
+                .with(new ChangePowerForEachEffect(ChangeType.ADD, 1))
+                .selector(new MySideLocationTargetSelector())
+                .condition(new NotItselfTargetCondition())
+                .trigger(TriggerType.ON_GOING)
+                .build();
+
+        return new Card(
+                "Swamp Thing",
+                "On Going: +1 Power for each other allied card here.",
+                4, 4,
+                List.of(scale)
+        );
+    }
+
+
+
+    public static Card createAmbushBug(){
+        Ability draw = AbilityBuilder.with(new SummonCardEffect(createBot())).selector(new ThisLocationTargetSelector()).build();
+
+        return new Card(
+                "Ambush Bug",
+                "On Reveal: Summon a bot.",
+                2, 1,
+                List.of(draw)
+        );
+    }
 
 }
 
