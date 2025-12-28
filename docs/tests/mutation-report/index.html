@@ -1,101 +1,723 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <link rel="stylesheet" type="text/css" href="style.css">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Test Summary</title>
+<link href="css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="css/style.css" rel="stylesheet" type="text/css"/>
+<script src="js/report.js" type="text/javascript"></script>
 </head>
 <body>
-
-<h1>Pit Test Coverage Report</h1>
-
-<h3>Project Summary</h3>
+<div id="content">
+<h1>Test Summary</h1>
+<div id="summary">
 <table>
-    <thead>
-    <tr>
-        <th>Number of Classes</th>
-        <th>Line Coverage</th>
-        <th>Mutation Coverage</th>
-        <th>Test Strength</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>39</td>
-        <td>92% <div class="coverage_bar"><div class="coverage_complete width-92"></div><div class="coverage_legend">693/756</div></div></td>
-        <td>75% <div class="coverage_bar"><div class="coverage_complete width-75"></div><div class="coverage_legend">252/336</div></div></td>
-        <td>89% <div class="coverage_bar"><div class="coverage_complete width-89"></div><div class="coverage_legend">252/283</div></div></td>
-    </tr>
-    </tbody>
-</table>
-
-
-<h3>Breakdown by Package</h3>
+<tr>
+<td>
+<div class="summaryGroup">
 <table>
-    <thead>
-    <tr>
-        <th>Name</th>
-        <th>Number of Classes</th>
-        <th>Line Coverage</th>
-        <th>Mutation Coverage</th>
-        <th>Test Strength</th>
-    </tr>
-    </thead>
-    <tbody>
-
-    <tr>
-        <td><a href="./dcsnap.ability/index.html">dcsnap.ability</a></td>
-        <td>1</td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">13/13</div></div></td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">3/3</div></div></td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">3/3</div></div></td>
-    </tr>
-
-    <tr>
-        <td><a href="./dcsnap.ability.effect/index.html">dcsnap.ability.effect</a></td>
-        <td>10</td>
-        <td><div class="coverage_percentage">91% </div><div class="coverage_bar"><div class="coverage_complete width-91"></div><div class="coverage_legend">87/96</div></div></td>
-        <td><div class="coverage_percentage">83% </div><div class="coverage_bar"><div class="coverage_complete width-83"></div><div class="coverage_legend">40/48</div></div></td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">40/40</div></div></td>
-    </tr>
-
-    <tr>
-        <td><a href="./dcsnap.ability.targeting/index.html">dcsnap.ability.targeting</a></td>
-        <td>19</td>
-        <td><div class="coverage_percentage">97% </div><div class="coverage_bar"><div class="coverage_complete width-97"></div><div class="coverage_legend">174/179</div></div></td>
-        <td><div class="coverage_percentage">84% </div><div class="coverage_bar"><div class="coverage_complete width-84"></div><div class="coverage_legend">69/82</div></div></td>
-        <td><div class="coverage_percentage">88% </div><div class="coverage_bar"><div class="coverage_complete width-88"></div><div class="coverage_legend">69/78</div></div></td>
-    </tr>
-
-    <tr>
-        <td><a href="./dcsnap.input/index.html">dcsnap.input</a></td>
-        <td>1</td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">17/17</div></div></td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">10/10</div></div></td>
-        <td><div class="coverage_percentage">100% </div><div class="coverage_bar"><div class="coverage_complete width-100"></div><div class="coverage_legend">10/10</div></div></td>
-    </tr>
-
-    <tr>
-        <td><a href="./dcsnap.model/index.html">dcsnap.model</a></td>
-        <td>8</td>
-        <td><div class="coverage_percentage">89% </div><div class="coverage_bar"><div class="coverage_complete width-89"></div><div class="coverage_legend">402/451</div></div></td>
-        <td><div class="coverage_percentage">67% </div><div class="coverage_bar"><div class="coverage_complete width-67"></div><div class="coverage_legend">130/193</div></div></td>
-        <td><div class="coverage_percentage">86% </div><div class="coverage_bar"><div class="coverage_complete width-86"></div><div class="coverage_legend">130/152</div></div></td>
-    </tr>
-
-    </tbody>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">264</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1.280s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
 </table>
-<br/>
-
-
-
-<hr/>
-
-Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
-
-<br/>
-<br/>
-
-Enhanced functionality available at <a href='https://www.arcmutate.com/'>arcmutate.com</a>
-
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Packages</a>
+</li>
+<li>
+<a href="#tab1">Classes</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Packages</h2>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Ignored</th>
+<th>Duration</th>
+<th>Success rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.ability.html">dcsnap.ability</a>
+</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0.797s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.ability.effect.html">dcsnap.ability.effect</a>
+</td>
+<td>47</td>
+<td>0</td>
+<td>0</td>
+<td>0.281s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.ability.targeting.condition.html">dcsnap.ability.targeting.condition</a>
+</td>
+<td>29</td>
+<td>0</td>
+<td>0</td>
+<td>0.030s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.ability.targeting.filter.html">dcsnap.ability.targeting.filter</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.ability.targeting.selector.html">dcsnap.ability.targeting.selector</a>
+</td>
+<td>31</td>
+<td>0</td>
+<td>0</td>
+<td>0.075s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.input.html">dcsnap.input</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.model.html">dcsnap.model</a>
+</td>
+<td>126</td>
+<td>0</td>
+<td>0</td>
+<td>0.082s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="packages/dcsnap.stats.html">dcsnap.stats</a>
+</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>0.007s</td>
+<td class="success">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Classes</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Ignored</th>
+<th>Duration</th>
+<th>Success rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.AbilityBuilderTest.html">dcsnap.ability.AbilityBuilderTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.569s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.AbilityTest.html">dcsnap.ability.AbilityTest</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.228s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.AddToHandEffectTest.html">dcsnap.ability.effect.AddToHandEffectTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.031s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.BounceEffectTest.html">dcsnap.ability.effect.BounceEffectTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.035s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.ChangeCostEffectTest.html">dcsnap.ability.effect.ChangeCostEffectTest</a>
+</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0.014s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.ChangePlayerMaxEnergyEffectTest.html">dcsnap.ability.effect.ChangePlayerMaxEnergyEffectTest</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.007s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.ChangePowerEffectTest.html">dcsnap.ability.effect.ChangePowerEffectTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.ChangePowerForEachEffectTest.html">dcsnap.ability.effect.ChangePowerForEachEffectTest</a>
+</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0.006s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.DestroyEffectTest.html">dcsnap.ability.effect.DestroyEffectTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.063s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.DrawCardEffectTest.html">dcsnap.ability.effect.DrawCardEffectTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.GoToOtherSideEffectTest.html">dcsnap.ability.effect.GoToOtherSideEffectTest</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.048s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.MoveEffectTest.html">dcsnap.ability.effect.MoveEffectTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.031s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.MoveHereEffectTest.html">dcsnap.ability.effect.MoveHereEffectTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.006s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.PowerFromStatEffectTest.html">dcsnap.ability.effect.PowerFromStatEffectTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.031s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.effect.SummonCardEffectTest.html">dcsnap.ability.effect.SummonCardEffectTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.AlwaysTrueTargetConditionTest.html">dcsnap.ability.targeting.condition.AlwaysTrueTargetConditionTest</a>
+</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.CompareCostTargetConditionTest.html">dcsnap.ability.targeting.condition.CompareCostTargetConditionTest</a>
+</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>0.011s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.CompareCostToBaseTargetConditionTest.html">dcsnap.ability.targeting.condition.CompareCostToBaseTargetConditionTest</a>
+</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.ComparePowerTargetConditionTest.html">dcsnap.ability.targeting.condition.ComparePowerTargetConditionTest</a>
+</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.ComparePowerToBaseTargetConditionTest.html">dcsnap.ability.targeting.condition.ComparePowerToBaseTargetConditionTest</a>
+</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.NotItselfTargetConditionTest.html">dcsnap.ability.targeting.condition.NotItselfTargetConditionTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.condition.RandomizeTargetConditionTest.html">dcsnap.ability.targeting.condition.RandomizeTargetConditionTest</a>
+</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.filter.HighestCostFilterTest.html">dcsnap.ability.targeting.filter.HighestCostFilterTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.filter.LowestCostFilterTest.html">dcsnap.ability.targeting.filter.LowestCostFilterTest</a>
+</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.filter.NoFilterTest.html">dcsnap.ability.targeting.filter.NoFilterTest</a>
+</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.filter.RandomNFilterTest.html">dcsnap.ability.targeting.filter.RandomNFilterTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.AllCardsTargetSelectorTest.html">dcsnap.ability.targeting.selector.AllCardsTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.BothSidesLocationTargetSelectorTest.html">dcsnap.ability.targeting.selector.BothSidesLocationTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.MyHandTargetSelectorTest.html">dcsnap.ability.targeting.selector.MyHandTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.MyPlayerTargetSelectorTest.html">dcsnap.ability.targeting.selector.MyPlayerTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.MySideLocationTargetSelectorTest.html">dcsnap.ability.targeting.selector.MySideLocationTargetSelectorTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.MySideTargetSelectorTest.html">dcsnap.ability.targeting.selector.MySideTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.OpponentHandTargetSelectorTest.html">dcsnap.ability.targeting.selector.OpponentHandTargetSelectorTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.OpponentSideLocationSelectorTest.html">dcsnap.ability.targeting.selector.OpponentSideLocationSelectorTest</a>
+</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.OpponentSideTargetSelectorTest.html">dcsnap.ability.targeting.selector.OpponentSideTargetSelectorTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.OtherPlayerTargetSelectorTest.html">dcsnap.ability.targeting.selector.OtherPlayerTargetSelectorTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.RandomEligibleLocationTargetSelectorTest.html">dcsnap.ability.targeting.selector.RandomEligibleLocationTargetSelectorTest</a>
+</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0.051s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.SelectSelfTest.html">dcsnap.ability.targeting.selector.SelectSelfTest</a>
+</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.ability.targeting.selector.ThisLocationTargetSelectorTest.html">dcsnap.ability.targeting.selector.ThisLocationTargetSelectorTest</a>
+</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.input.UserActionTest.html">dcsnap.input.UserActionTest</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.BoardTest.html">dcsnap.model.BoardTest</a>
+</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+<td>0.015s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.CardFactoryTest.html">dcsnap.model.CardFactoryTest</a>
+</td>
+<td>61</td>
+<td>0</td>
+<td>0</td>
+<td>0.017s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.CardTest.html">dcsnap.model.CardTest</a>
+</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0.025s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.DeckFactoryTest.html">dcsnap.model.DeckFactoryTest</a>
+</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.DeckTest.html">dcsnap.model.DeckTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.GameTest.html">dcsnap.model.GameTest</a>
+</td>
+<td>14</td>
+<td>0</td>
+<td>0</td>
+<td>0.009s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.LocationTest.html">dcsnap.model.LocationTest</a>
+</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.PlayerTest.html">dcsnap.model.PlayerTest</a>
+</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.model.TurnManagerTest.html">dcsnap.model.TurnManagerTest</a>
+</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.stats.BounceStatsTest.html">dcsnap.stats.BounceStatsTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.stats.DestroyStatsTest.html">dcsnap.stats.DestroyStatsTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.stats.GameStatsTest.html">dcsnap.stats.GameStatsTest</a>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/dcsnap.stats.MovementStatsTest.html">dcsnap.stats.MovementStatsTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.5</a> at 28/12/2025, 17:52:12</p>
+</div>
+</div>
 </body>
 </html>
