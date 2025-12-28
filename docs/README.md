@@ -79,19 +79,19 @@ Below are several screenshots illustrating the game during different stages:
 
 #### **Start Screen**
 The initial menu where players choose the game mode.
-![Start Screen](img/StartScreen.png)
+![Start Screen](images/screenshots/StartScreen.png)
 
 #### **In-Game Board**
 Shows energy values, and the three locations during normal gameplay.
-![Game Board](img/Board.png)
+![Game Board](images/screenshots/Board.png)
 
 #### **Reveal Phase**
 Cards being revealed in order, triggering their abilities.
-![Reveal Phase](img/RevealStage.png)
+![Reveal Phase](images/screenshots/RevealStage.png)
 
 #### **Game Over Screen**
 Final board state and the winning player.
-![Game Over](img/GameOver.png)
+![Game Over](images/screenshots/GameOver.png)
 
 #### **ERROR- Not Enough Energy**
 Shown when the player tries to play a card without sufficient energy.
@@ -189,7 +189,7 @@ This separation helps us respect SOLID principles:
 
 **Implementation**
 
-![Architecture Diagram](diagrams/architecture.svg)
+![Architecture Diagram](images/UML/diagrams/architecture.svg)
 
 Main classes involved:
 
@@ -232,7 +232,7 @@ Each `Card` holds a list of `Ability` objects, allowing multi-part abilities (e.
 
 **Implementation**
 
-![Ability Strategy Diagram](diagrams/Ability.svg)
+![Ability Strategy Diagram](images/UML/diagrams/Ability.svg)
 
 Main classes:
 
@@ -281,7 +281,7 @@ This makes it easy to adjust card balance or abilities in one place and to reuse
 
 **Implementation**
 
-![Factory Diagram](diagrams/factories.svg)
+![Factory Diagram](images/UML/diagrams/factories.svg)
 
 Main classes:
 
@@ -325,7 +325,7 @@ We encapsulated this logic in `TurnManager`, which behaves like a small state ma
 
 **Implementation**
 
-![Turn Flow Diagram](diagrams/turn-sequence.svg)
+![Turn Flow Diagram](images/UML/diagrams/turn-sequence.svg)
 
 Main classes and methods:
 

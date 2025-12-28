@@ -38,11 +38,11 @@ This project was developed by *Luis Lima* (*up202407124@gmail.com*), *Gabriela F
 
 ### Screenshots
 
-![Start Screen](img/StartScreen.png)  
-![In-Game Board](img/Board.png)  
-![Reveal-Stage](img/RevealStage.png)  
-![How To Play](img/HowToPlay.png)  
-![Warning](img/Warning.png)
+![Start Screen](images/screenshots/StartScreen.png)  
+![In-Game Board](images/screenshots/Board.png)  
+![Reveal-Stage](images/screenshots/RevealStage.png)  
+![How To Play](images/screenshots/HowToPlay.png)  
+![Warning](images/screenshots/Warning.png)
 
 ---
 
@@ -77,7 +77,7 @@ We adopted an MVC-like structure and applied **Dependency Inversion** by introdu
 
 #### Implementation
 <p align="center" justify="center">
-  <img src="diagrams/MVC.png"/>
+  <img src="images/UML/MVC.png"/>
 </p>
 <p align="center">
   <b><i>Fig 1. MVC-like architecture and dependencies</i></b>
@@ -114,7 +114,7 @@ An `Ability` composes these strategies, and each `Card` holds a list of abilitie
 
 #### Implementation
 <p align="center" justify="center">
-  <img src="diagrams/AbilitySystem.png"/>
+  <img src="images/UML/abilityUML.png"/>
 </p>
 <p align="center">
   <b><i>Fig 2. Ability composition using Effect/Selector/Condition/Filter and Trigger</i></b>
@@ -145,7 +145,7 @@ We used a **Builder (fluent builder)** to construct `Ability` objects step-by-st
 
 #### Implementation
 <p align="center" justify="center">
-  <img src="images/UML/AbilityBuilder.png"/>
+  <img src="images/UML/abilitybuilder.png"/>
 </p>
 <p align="center">
   <b><i>Fig 3. AbilityBuilder used to assemble complex Ability instances</i></b>
@@ -175,7 +175,7 @@ We applied the **Factory pattern**:
 
 #### Implementation
 <p align="center" justify="center">
-  <img src="images/UML/Factories.png"/>
+  <img src="images/UML/carddeckfactory.png"/>
 </p>
 <p align="center">
   <b><i>Fig 4. CardFactory and DeckFactory centralizing game content</i></b>
@@ -203,7 +203,7 @@ We centralized phase transitions in `TurnManager`, which behaves like a small **
 
 #### Implementation
 <p align="center" justify="center">
-  <img src="images/UML/TurnFlow.png"/>
+  <img src="images/UML/turnflow.png"/>
 </p>
 <p align="center">
   <b><i>Fig 5. TurnManager controlling play phase, reveal phase, and round transitions</i></b>
@@ -222,11 +222,8 @@ Relevant files:
 
 ## Known-code smells
 
-- **Long `CardFactory`** - Many `createX()` methods in one file. This becomes harder to navigate as the roster grows.
 - **Repetition in Ability Wiring** - Multiple cards repeat similar selector/condition/filter combinations.
 - **Primitive Obsession for Energy/Rounds** - Energy and rounds are plain integers scattered across model code.
-- **Reveal Stage Flags** - Reveal is represented by a boolean flag and index counters instead of explicit phase/state classes.
-- **Reference-based Containment Checks** - Some location checks depend on reference equality (`==`) semantics.
 
 ---
 
