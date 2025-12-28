@@ -2,7 +2,7 @@
 
 DC SNAP is a two-player, turn-based, text-based card game inspired by *Marvel Snap*, re-themed with DC Comics characters. Two players compete across three locations over six rounds by spending Energy to play cards with **Cost** and **Power**. Each round, both players’ maximum Energy increases by 1 (starting at 1) and refills to the new maximum, while players draw cards up to a hand limit of 7. After both players finish their turns, the game enters a **Reveal Stage** where cards played that round are revealed one-by-one, triggering abilities such as **On Reveal**, **On Going** (always active while on board), **On Move**, and **On Destroy**. Only revealed cards contribute their Power when determining who wins a location. A location is won by having more total Power there; the match is won by controlling at least two of the three locations, and if locations are tied the total board Power is used as a tiebreaker (otherwise the match ends in a draw). Before the match starts, both players select a prebuilt deck in a dedicated deck selection screen, where they can browse decks and inspect cards to understand their strategies and ability text.
 
-This project was developed by *Luis Lima* (*up202407124@gmail.com*), *Gabriela Felgueiras* (*up202406159@edu.fe.up.pt*) and *Luis Torrão* (*up202406471@edu.fe.up.pt*) for the **Software Design and Testing Laboratory (LDTS)** course unit.
+This project was developed by *Luis Lima* (*up202407124@edu.fe.up.pt*), *Gabriela Felgueiras* (*up202406159@edu.fe.up.pt*) and *Luis Torrão* (*up202406471@edu.fe.up.pt*) for the **Software Design and Testing Laboratory (LDTS)** course unit.
 
 ---
 
