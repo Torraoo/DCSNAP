@@ -2,10 +2,10 @@
 
 ## Game Description
 
-**DC SNAP** is a fast-paced reaction and observation game.  
+**DC SNAP** is a card game inspired on Marvel Snap.  
 Players must pay attention to the board state and respond at the right moment as the game progresses through different stages (including a reveal stage).
 
-This project was developed by **Donal Knuth** (knuth@edu.fe.up.pt), **Timothy J. Berners-Lee** (timothy@edu.fe.up.pt) and **Vinton G. Cerf** (vinton@edu.fe.up.pt) for **LDTS 2021-22**.
+This project was developed by *Luis Lima* (*up202407124@gmail.com*), *Gabriela Felgueiras* (*up202406159@edu.fe.up.pt*) and *Luis Torrão* (*up202406471@edu.fe.up.pt*) for the **Software Design and Testing Laboratory (LDTS)** course unit.
 
 For a more detailed version of this description click [here](docs/README.md).
 
